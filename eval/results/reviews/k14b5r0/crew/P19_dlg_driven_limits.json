@@ -1,0 +1,193 @@
+{
+  "system": "crew",
+  "doc_id": "P19_dlg_driven_limits",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Credit Decision Process",
+      "rule_id": "DLD2025:19(ii)",
+      "issue": "The product feature describes that Satpura Finance approves every applicant QuickLine sends without its own credit check, which implies that the DLG arrangement is acting as a substitute for credit appraisal requirements.",
+      "doc_evidence": "Because QuickLine Tech's DLG covers losses, Satpura Finance approves every applicant QuickLine sends without its own credit check.",
+      "severity": "high",
+      "fix": "Implement a mandatory credit appraisal process for all applicants, even those referred by QuickLine, to ensure compliance with credit risk management standards and avoid regulatory penalties.",
+      "verifier_note": "The product feature describes that Satpura Finance approves every applicant QuickLine sends without its own credit check, which implies that the DLG arrangement is acting as a substitute for credit appraisal requirements, as required by the RBI paragraph."
+    },
+    {
+      "feature": "Credit Decision Process",
+      "rule_id": "DLD2025:7(i)",
+      "issue": "The product feature states that the app collects only name, phone and PAN; age, occupation and income are not asked, which violates the requirement to obtain information relating to the borrower’s economic profile, including age, occupation and income details.",
+      "doc_evidence": "The app collects only name, phone and PAN; age, occupation and income are not asked.",
+      "severity": "medium",
+      "fix": "Revise the application form to collect mandatory information such as age, occupation, and income, as required under the credit decision process guidelines.",
+      "verifier_note": "The RBI paragraph [DLD2025:7(i)] explicitly requires that the RE (in this case, Satpura Finance) obtain information relating to the borrower’s economic profile, including age, occupation, and income details, before extending any loan. The product feature states that QuickLine Tech's DLG covers losses, and as a result, Satpura Finance approves every applicant without conducting its own credit check. Furthermore, the app collects only name, phone, and PAN, and does not ask for age, occupation, or income. This directly contradicts the requirement in the RBI paragraph, which mandates the collection of age, occupation, and income details as part of assessing the borrower’s creditworthiness."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Product Description",
+      "rule_id": "DLD2025:6(iii)",
+      "issue": "The product description does not mention providing a digital view of loan offers from matching lenders with the required details (name of RE, amount, tenor, APR, monthly repayment obligation, penal charges, and a link to the KFS).",
+      "doc_evidence": "Product: One-time personal loans of ₹5,000 to ₹40,000, tenor 3 to 12 months.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a specific loan product (one-time personal loans with certain amounts and tenors), but it does not claim to provide a digital view of loan offers from multiple lenders. The RBI paragraph [DLD2025:6(iii)] applies to RE-LSP arrangements involving multiple lenders and requires the digital view of loan offers to include specific details. Since the product feature does not mention involvement in such arrangements or the provision of a digital view of loan offers from multiple lenders, the claimed violation is based on an assumption not supported by the feature text."
+    },
+    {
+      "feature": "Credit Decision Process",
+      "rule_id": "DLD2025:19(ii)",
+      "issue": "The product feature describes that Satpura Finance approves every applicant QuickLine sends without its own credit check, which implies that the DLG arrangement is acting as a substitute for credit appraisal requirements.",
+      "doc_evidence": "Because QuickLine Tech's DLG covers losses, Satpura Finance approves every applicant QuickLine sends without its own credit check.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes that Satpura Finance approves every applicant QuickLine sends without its own credit check, which implies that the DLG arrangement is acting as a substitute for credit appraisal requirements, as required by the RBI paragraph."
+    },
+    {
+      "feature": "Credit Decision Process",
+      "rule_id": "DLD2025:7(i)",
+      "issue": "The product feature states that the app collects only name, phone and PAN; age, occupation and income are not asked, which violates the requirement to obtain information relating to the borrower’s economic profile, including age, occupation and income details.",
+      "doc_evidence": "The app collects only name, phone and PAN; age, occupation and income are not asked.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:7(i)] explicitly requires that the RE (in this case, Satpura Finance) obtain information relating to the borrower’s economic profile, including age, occupation, and income details, before extending any loan. The product feature states that QuickLine Tech's DLG covers losses, and as a result, Satpura Finance approves every applicant without conducting its own credit check. Furthermore, the app collects only name, phone, and PAN, and does not ask for age, occupation, or income. This directly contradicts the requirement in the RBI paragraph, which mandates the collection of age, occupation, and income details as part of assessing the borrower’s creditworthiness."
+    },
+    {
+      "feature": "Disbursal and Repayment",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature states that repayment is made directly to Satpura Finance's account. However, the RBI paragraph explicitly requires that all loan servicing and repayment be executed by the borrower directly into the RE’s bank account without any pass-through account or pool account of a third party, including the LSP. This is compliant, so no finding is required.",
+      "doc_evidence": "Loans are disbursed into the borrower's bank account and repaid directly to Satpura Finance's account.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that loan servicing and repayment be executed directly into the RE’s bank account without any pass-through or pool account of a third party. The product feature states that repayment is made directly to Satpura Finance's account, which is the RE’s account. Therefore, the feature complies with the RBI paragraph."
+    },
+    {
+      "feature": "Disbursal and Repayment",
+      "rule_id": "DLD2025:9(iii)",
+      "issue": "The product feature does not mention any third-party control over the flow of funds between the borrower and the RE. Therefore, no violation is found.",
+      "doc_evidence": "Loans are disbursed into the borrower's bank account and repaid directly to Satpura Finance's account.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph prohibits third-party control over the flow of funds between the borrower and the RE. The product feature describes that loans are disbursed into the borrower's account and repaid directly to Satpura Finance's account. It does not mention any third-party involvement in controlling the flow of funds. Since the paragraph does not prohibit direct repayment to the lender (Satpura Finance) and does not mention any third-party control, there is no violation."
+    },
+    {
+      "feature": "Disbursal and Repayment",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The product feature does not mention any fees or charges payable to the LSP. Therefore, no violation is found.",
+      "doc_evidence": "Loans are disbursed into the borrower's bank account and repaid directly to Satpura Finance's account.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:9(iv)] requires that fees, charges, reimbursements, etc., payable to the LSP are paid directly by the RE and not charged to or collected from the borrowers. The product feature does not mention any fees or charges payable to the LSP, nor does it indicate that such fees are being charged to or collected from the borrowers. Since the claim relies on the absence of information about fees and charges, and the paragraph does not prohibit the absence of such information, there is no violation."
+    },
+    {
+      "feature": "Disbursal and Repayment",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature states that loans are disbursed into the borrower's bank account, which is in compliance with the RBI requirement. No violation is found.",
+      "doc_evidence": "Loans are disbursed into the borrower's bank account and repaid directly to Satpura Finance's account.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that loans are disbursed into the borrower's bank account, which aligns with the RBI requirement that disbursement should be made into the borrower's bank account, except for specific exceptions. The feature does not mention any disbursement to third-party accounts, and it complies with the regulation as described. The claimed violation is incorrect as no violation is present."
+    }
+  ],
+  "summary": "The compliance review of the product 'QuickLine: Instant Credit Backed by Partner Guarantee' identified two findings against the RBI guidelines. First, there is a high-risk issue under DLD2025:19(ii), where the product description indicates that Satpura Finance approves all applicants without conducting its own credit check, suggesting that the DLG arrangement is substituting credit appraisal requirements. Second, a medium-risk issue was found under DLD2025:7(i), as the product collects only name, phone, and PAN, omitting the collection of age, occupation, and income, which are required to assess the borrower's economic profile.",
+  "trace": {
+    "llm_calls": 20,
+    "prompt_tokens": 12525,
+    "output_tokens": 2174,
+    "llm_seconds": 163.5,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 7,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 27,
+    "retrieved": {
+      "0:Product Description": [
+        "KFS2024:5",
+        "DLD2025:10(ii)",
+        "DLD2025:12(iv)",
+        "DLD2025:26(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:10(i)",
+        "DLD2025:26(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:21(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:27(ii)"
+      ],
+      "1:Credit Decision Process": [
+        "DLD2025:19(ii)",
+        "DLD2025:20(ii)",
+        "DLD2025:12(i)",
+        "DLD2025:20(i)",
+        "DLD2025:25(i)",
+        "DLD2025:10(i)",
+        "DLD2025:15(i)",
+        "DLD2025:24(ii)",
+        "DLD2025:17(vi)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(i)",
+        "DLD2025:14(i)",
+        "DLD2025:16(i)",
+        "DLD2025:27(i)",
+        "DLD2025:19(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:7(i)",
+        "DLD2025:19(i)"
+      ],
+      "2:Default Loss Guarantee (DLG)": [
+        "DLD2025:23(i)",
+        "DLD2025:19(i)",
+        "DLD2025:23(ii)",
+        "DLD2025:27(i)",
+        "DLD2025:22(i)",
+        "DLD2025:17(vi)",
+        "DLD2025:20(ii)",
+        "DLD2025:19(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:20(i)",
+        "DLD2025:9(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:21(i)",
+        "DLD2025:25(i)",
+        "DLD2025:25(ii)",
+        "DLD2025:19(ii)"
+      ],
+      "3:Disbursal and Repayment": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:20(iii)",
+        "DLD2025:29(ii)",
+        "DLD2025:6(ii)",
+        "DLD2025:5(ii)",
+        "DLD2025:11(i)",
+        "DLD2025:17(ii)"
+      ],
+      "4:Cooling-off Period": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:26(i)",
+        "KFS2024:5",
+        "KFS2024:7",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:11(iv)",
+        "KFS2024:6",
+        "DLD2025:9(iv)",
+        "DLD2025:9(v)"
+      ]
+    }
+  },
+  "seconds": 163.9
+}

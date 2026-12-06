@@ -1,0 +1,200 @@
+{
+  "system": "crew",
+  "doc_id": "P13_payroll_advance",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Disbursal",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "Bridgework Labs deducts its service fee directly from the loan amount before it is credited to the worker's account. This implies that the LSP is collecting fees from the borrower directly, which is not allowed as per the rule that fees payable to LSPs should be paid directly by the RE and not charged to or collected from the borrower separately by the LSP.",
+      "doc_evidence": "The loan amount is credited to the worker's own salary bank account within 10 minutes. Bridgework Labs deducts its ₹150 service fee from the amount before it is credited, so the worker receives the loan minus the fee.",
+      "severity": "high",
+      "fix": "Modify the loan disbursal process to ensure that Bridgework Labs' service fee is not deducted directly from the loan amount. Instead, the fee should be collected directly by the RE from the LSP, in accordance with RBI guidelines.",
+      "verifier_note": "The feature describes that Bridgework Labs deducts its service fee directly from the loan amount before it is credited to the worker's account. This implies that the LSP (Bridgework Labs) is collecting the fee directly from the borrower (worker), which is explicitly forbidden by the RBI paragraph [DLD2025:9(iv)], which states that fees payable to LSPs should be paid directly by the RE and not charged to or collected from the borrower separately by the LSP."
+    },
+    {
+      "feature": "Repayment",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes repayment as being done in one instalment on salary day, but it does not specify whether this repayment is executed directly into the RE’s bank account, as required by the RBI guideline.",
+      "doc_evidence": "The loan is repaid in one instalment on salary day.",
+      "severity": "medium",
+      "fix": "Update the product documentation to explicitly state that repayment is made directly into the RE’s bank account on the salary day, as mandated by RBI guidelines.",
+      "verifier_note": "The feature does not specify whether the repayment is executed directly into the RE’s bank account, as required by the RBI guideline. The paragraph requires that all loan servicing and repayment be executed directly into the RE’s bank account without any pass-through account. Since the feature does not confirm this, it fails to meet the requirement stated in the paragraph."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The app reads the worker's SMS inbox for salary credit messages and bank alerts every week without explicit consent from the borrower, and there is no mention of a one-time access for such activity with explicit consent.",
+      "doc_evidence": "To check repayment capacity, the app reads the worker's SMS inbox for salary credit messages and bank alerts every week.",
+      "severity": "high",
+      "fix": "Implement a mechanism that requires explicit, one-time consent from the borrower before the app accesses the SMS inbox, and ensure that the app does not read the inbox on a recurring basis without such consent.",
+      "verifier_note": "The product feature describes the app reading the worker's SMS inbox weekly for repayment capacity assessment. This activity involves accessing private data (SMS inbox) without mentioning explicit consent from the borrower, which is required by the RBI paragraph. Additionally, the paragraph explicitly allows only one-time access for specific on-boarding/KYC purposes with explicit consent, which is not the case here. The feature does not comply with the requirement of need-based collection with explicit consent or the restriction on accessing mobile phone resources."
+    },
+    {
+      "feature": "KYC and Financial Services (KFS) Disclosure",
+      "rule_id": "KFS2024:4",
+      "issue": "The KFS is shown in the app in English only, without translation or a step to confirm understanding by the borrower.",
+      "doc_evidence": "4. KFS: The KFS is shown in the app in English only. Most users are Hindi- and Odia-speaking workers; there is no translation and no step to confirm the worker has understood it.",
+      "severity": "medium",
+      "fix": "Provide the KFS in multiple languages and include a step within the app where the borrower confirms understanding of the content before proceeding, in line with KFS2024:4 requirements.",
+      "verifier_note": "The RBI paragraph requires that the KFS be written in a language understood by the borrowers and that an acknowledgement be obtained that the borrower has understood the contents. The product feature states that the KFS is shown in English only, without translation, and there is no step to confirm understanding by the borrower. This directly violates the requirements outlined in the RBI paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The loan is disbursed into the worker's own salary bank account, which is compliant with the rule. However, the service fee is deducted by Bridgework Labs before crediting the loan amount to the worker's account. This implies that the LSP (Bridgework Labs) is involved in the disbursement process, which may violate the rule that disbursal should not be made to a third-party account, including the accounts of LSP, except as provided for in these Directions.",
+      "doc_evidence": "The loan amount is credited to the worker's own salary bank account within 10 minutes. Bridgework Labs deducts its ₹150 service fee from the amount before it is credited, so the worker receives the loan minus the fee.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature describes that the loan is credited to the worker's own salary bank account, which is explicitly allowed under the RBI paragraph. The deduction of a service fee by Bridgework Labs does not imply that the LSP is involved in the disbursement process, as the disbursement is still made directly to the borrower's account. The paragraph allows for deductions or fees as long as the loan is disbursed to the borrower's account. There is no indication that the LSP's account is used for disbursement, which would be the case if the fee was deducted from the LSP's account or if the LSP was involved in the disbursement mechanism. Therefore, the feature does not violate the RBI paragraph."
+    },
+    {
+      "feature": "Disbursal",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "Bridgework Labs deducts its service fee directly from the loan amount before it is credited to the worker's account. This implies that the LSP is collecting fees from the borrower directly, which is not allowed as per the rule that fees payable to LSPs should be paid directly by the RE and not charged to or collected from the borrower separately by the LSP.",
+      "doc_evidence": "The loan amount is credited to the worker's own salary bank account within 10 minutes. Bridgework Labs deducts its ₹150 service fee from the amount before it is credited, so the worker receives the loan minus the fee.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature describes that Bridgework Labs deducts its service fee directly from the loan amount before it is credited to the worker's account. This implies that the LSP (Bridgework Labs) is collecting the fee directly from the borrower (worker), which is explicitly forbidden by the RBI paragraph [DLD2025:9(iv)], which states that fees payable to LSPs should be paid directly by the RE and not charged to or collected from the borrower separately by the LSP."
+    },
+    {
+      "feature": "Repayment",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes repayment as being done in one instalment on salary day, but it does not specify whether this repayment is executed directly into the RE’s bank account, as required by the RBI guideline.",
+      "doc_evidence": "The loan is repaid in one instalment on salary day.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature does not specify whether the repayment is executed directly into the RE’s bank account, as required by the RBI guideline. The paragraph requires that all loan servicing and repayment be executed directly into the RE’s bank account without any pass-through account. Since the feature does not confirm this, it fails to meet the requirement stated in the paragraph."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The app reads the worker's SMS inbox for salary credit messages and bank alerts every week without explicit consent from the borrower, and there is no mention of a one-time access for such activity with explicit consent.",
+      "doc_evidence": "To check repayment capacity, the app reads the worker's SMS inbox for salary credit messages and bank alerts every week.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes the app reading the worker's SMS inbox weekly for repayment capacity assessment. This activity involves accessing private data (SMS inbox) without mentioning explicit consent from the borrower, which is required by the RBI paragraph. Additionally, the paragraph explicitly allows only one-time access for specific on-boarding/KYC purposes with explicit consent, which is not the case here. The feature does not comply with the requirement of need-based collection with explicit consent or the restriction on accessing mobile phone resources."
+    },
+    {
+      "feature": "KYC and Financial Services (KFS) Disclosure",
+      "rule_id": "KFS2024:4",
+      "issue": "The KFS is shown in the app in English only, without translation or a step to confirm understanding by the borrower.",
+      "doc_evidence": "4. KFS: The KFS is shown in the app in English only. Most users are Hindi- and Odia-speaking workers; there is no translation and no step to confirm the worker has understood it.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the KFS be written in a language understood by the borrowers and that an acknowledgement be obtained that the borrower has understood the contents. The product feature states that the KFS is shown in English only, without translation, and there is no step to confirm understanding by the borrower. This directly violates the requirements outlined in the RBI paragraph."
+    }
+  ],
+  "summary": "The compliance review of the PayDay Bridge: Salary Advance for Factory Workers product identified several gaps against RBI rules. A high-risk issue was found under DLD2025:9(iv), where Bridgework Labs deducts its service fee directly from the loan amount before crediting the worker's account, which violates the rule that fees payable to LSPs should be paid directly by the RE. Another high-risk issue was identified under DLD2025:12(i), where the app accesses the worker's SMS inbox without explicit consent and lacks a one-time access mechanism with consent. Medium-risk issues were found under DLD2025:9(ii), where repayment is described as a single instalment on salary day but does not specify if it is executed directly into the RE’s bank account, and under KFS2024:4, where the KFS is displayed only in English without translation or confirmation of understanding.",
+  "trace": {
+    "llm_calls": 20,
+    "prompt_tokens": 13374,
+    "output_tokens": 2253,
+    "llm_seconds": 160.0,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 5,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 29,
+    "retrieved": {
+      "0:Disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:10(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:11(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:7(i)",
+        "DLD2025:25(ii)",
+        "DLD2025:26(i)"
+      ],
+      "1:Repayment": [
+        "KFS2024:5",
+        "DLD2025:27(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:10(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:10(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:9(ii)",
+        "DLD2025:12(i)"
+      ],
+      "2:Data Collection": [
+        "DLD2025:12(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:12(iii)",
+        "DLD2025:7(i)",
+        "DLD2025:12(i)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:7(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:17(ii)"
+      ],
+      "3:Grievance Redressal": [
+        "DLD2025:11(ii)",
+        "DLD2025:11(i)",
+        "DLD2025:17(iv)",
+        "KFS2024:7",
+        "DLD2025:11(iii)",
+        "DLD2025:11(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:17(v)",
+        "KFS2024:10",
+        "KFS2024:6"
+      ],
+      "4:Cooling-off Period": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:26(i)",
+        "KFS2024:5",
+        "DLD2025:11(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(ii)",
+        "KFS2024:7",
+        "DLD2025:9(iv)",
+        "DLD2025:9(v)"
+      ],
+      "5:KYC and Financial Services (KFS) Disclosure": [
+        "KFS2024:4",
+        "KFS2024:6",
+        "KFS2024:8",
+        "KFS2024:5",
+        "DLD2025:13(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:8(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:12(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:7(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:19(iv)",
+        "KFS2024:9"
+      ]
+    }
+  },
+  "seconds": 160.6
+}

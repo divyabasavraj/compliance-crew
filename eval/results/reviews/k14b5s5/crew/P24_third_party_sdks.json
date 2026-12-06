@@ -1,0 +1,126 @@
+{
+  "system": "crew",
+  "doc_id": "P24_third_party_sdks",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:14(ii)",
+      "issue": "The privacy policy on the website does not name these third parties.",
+      "doc_evidence": "The privacy policy on the website does not name these third parties.",
+      "severity": "medium",
+      "fix": "Update the privacy policy to explicitly name all third parties that receive data from the borrower.",
+      "verifier_note": "The paragraph requires that details of third parties allowed to collect personal information through the DLA be disclosed in the privacy policy. The product feature states that the privacy policy does not name these third parties, which are explicitly mentioned as being included in the app. This omission constitutes a failure to comply with the requirement stated in the paragraph."
+    },
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The app scans the list of installed apps and reads files in the download folder.",
+      "doc_evidence": "For fraud checks, the app scans the list of installed apps and reads files in the download folder.",
+      "severity": "high",
+      "fix": "Discontinue the app's ability to scan installed apps and access the download folder, as this poses a significant data privacy and security risk.",
+      "verifier_note": "The RBI paragraph explicitly forbids DLA (Data Lead Agent) of RE/LSP from accessing mobile phone resources such as the contact list, call logs, telephony functions, etc. The feature describes that the app scans the list of installed apps and reads files in the download folder, which falls under accessing mobile phone resources. This is not allowed under the RBI guidelines unless it is for on-boarding/KYC purposes with explicit consent. However, the feature does not state that this access is for on-boarding/KYC or that explicit consent was obtained. Therefore, the feature violates the RBI paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:14(ii)",
+      "issue": "The privacy policy on the website does not name these third parties.",
+      "doc_evidence": "The privacy policy on the website does not name these third parties.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The paragraph requires that details of third parties allowed to collect personal information through the DLA be disclosed in the privacy policy. The product feature states that the privacy policy does not name these third parties, which are explicitly mentioned as being included in the app. This omission constitutes a failure to comply with the requirement stated in the paragraph."
+    },
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The app scans the list of installed apps and reads files in the download folder.",
+      "doc_evidence": "For fraud checks, the app scans the list of installed apps and reads files in the download folder.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly forbids DLA (Data Lead Agent) of RE/LSP from accessing mobile phone resources such as the contact list, call logs, telephony functions, etc. The feature describes that the app scans the list of installed apps and reads files in the download folder, which falls under accessing mobile phone resources. This is not allowed under the RBI guidelines unless it is for on-boarding/KYC purposes with explicit consent. However, the feature does not state that this access is for on-boarding/KYC or that explicit consent was obtained. Therefore, the feature violates the RBI paragraph."
+    }
+  ],
+  "summary": "During the compliance review of the SwiftLoan: App Analytics and Partners product, two findings were identified. First, the privacy policy on the website does not name the third parties involved, which is a medium severity issue under DLD2025:14(ii). Second, the app scans the list of installed apps and reads files in the download folder, which is a high severity issue under DLD2025:12(i).",
+  "trace": {
+    "llm_calls": 13,
+    "prompt_tokens": 8459,
+    "output_tokens": 987,
+    "llm_seconds": 74.6,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 2,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 19,
+    "retrieved": {
+      "0:data_collection": [
+        "DLD2025:14(ii)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:17(vi)",
+        "KFS2024:7",
+        "DLD2025:12(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(v)",
+        "DLD2025:15(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:14(i)",
+        "DLD2025:16(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:13(ii)",
+        "DLD2025:16(ii)",
+        "DLD2025:13(iii)"
+      ],
+      "1:data_storage": [
+        "DLD2025:13(iv)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:13(i)",
+        "DLD2025:17(v)",
+        "DLD2025:17(iv)",
+        "DLD2025:17(iii)",
+        "DLD2025:17(ii)",
+        "DLD2025:12(ii)"
+      ],
+      "2:grievance_redressal": [
+        "DLD2025:11(ii)",
+        "DLD2025:11(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:11(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:11(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:17(v)",
+        "KFS2024:6",
+        "DLD2025:9(v)"
+      ],
+      "3:1. Product": [
+        "DLD2025:14(ii)",
+        "DLD2025:12(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:9(i)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:6(i)",
+        "DLD2025:9(v)",
+        "DLD2025:20(iii)",
+        "DLD2025:6(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:27(ii)"
+      ]
+    }
+  },
+  "seconds": 75.0
+}

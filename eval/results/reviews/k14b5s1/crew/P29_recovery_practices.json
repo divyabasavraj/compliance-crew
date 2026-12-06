@@ -1,0 +1,163 @@
+{
+  "system": "crew",
+  "doc_id": "P29_recovery_practices",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Recovery Process",
+      "rule_id": "DLD2025:8(v)",
+      "issue": "The product feature does not disclose the recovery agent's particulars to the borrower before the first contact, which is a requirement under the RBI guidelines.",
+      "doc_evidence": "Recovery agents: When a borrower misses two EMIs, DriveFin assigns a recovery agency, which calls and visits the borrower. Borrowers are not sent the agency's name or the agent's details before the first contact.",
+      "severity": "medium",
+      "fix": "Update the product documentation and user interface to clearly disclose the recovery agent's details to the borrower prior to the first contact, ensuring full transparency as mandated by RBI guidelines.",
+      "verifier_note": "The RBI paragraph [DLD2025:8(v)] requires that the particulars of the recovery agent be communicated to the borrower through email/SMS before the recovery agent contacts the borrower. The product feature explicitly states that borrowers are not sent the agency's name or the agent's details before the first contact, which directly contradicts the requirement in the RBI guideline."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The product feature allows the app to read the phone's contact list during the loan period for recovery purposes, which violates the RBI requirement that RE/LSP DLA should not access mobile phone resources like contact lists except for one-time access during on-boarding/KYC with explicit consent.",
+      "doc_evidence": "During the loan, the app reads the phone's contact list so agents can reach family members if the borrower cannot be contacted.",
+      "severity": "high",
+      "fix": "Immediately disable the app's ability to access the phone's contact list during the loan period. Restrict such access to only the on-boarding/KYC phase with explicit user consent, as per RBI requirements.",
+      "verifier_note": "The product feature allows the app to read the phone's contact list during the loan period for recovery purposes, which is not permitted under the RBI paragraph. The RBI explicitly prohibits access to mobile phone resources like contact lists, except for one-time access during on-boarding/KYC with explicit consent. The feature described here is for recovery purposes, not on-boarding/KYC, and does not mention obtaining explicit consent for this activity."
+    },
+    {
+      "feature": "Repayment Mechanism",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes that EMIs are debited from the borrower's account to Shivalik Bank by NACH, which implies that the repayment is being processed through a third-party (LSP) mechanism. This may violate the requirement that all loan servicing and repayment must be executed directly in the RE’s bank account without any pass-through account or pool account of a third party, including the accounts of LSP.",
+      "doc_evidence": "5. Repayment: EMIs are debited from the borrower's account to Shivalik Bank by NACH.",
+      "severity": "high",
+      "fix": "Revise the repayment mechanism to ensure that all EMIs are directly credited to the RE’s bank account, eliminating the use of any third-party (LSP) pass-through or pool accounts in the repayment process.",
+      "verifier_note": "The product feature states that EMIs are debited from the borrower's account to Shivalik Bank by NACH. The RBI paragraph explicitly prohibits the use of any pass-through or pool account of a third party, including LSP, for loan servicing or repayment. The feature implies that a third party (possibly the LSP) is involved in the process, as NACH is typically facilitated by a third-party service provider. This aligns with the claimed violation, as the repayment is not being executed directly into the RE’s bank account."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Recovery Process",
+      "rule_id": "DLD2025:8(v)",
+      "issue": "The product feature does not disclose the recovery agent's particulars to the borrower before the first contact, which is a requirement under the RBI guidelines.",
+      "doc_evidence": "Recovery agents: When a borrower misses two EMIs, DriveFin assigns a recovery agency, which calls and visits the borrower. Borrowers are not sent the agency's name or the agent's details before the first contact.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:8(v)] requires that the particulars of the recovery agent be communicated to the borrower through email/SMS before the recovery agent contacts the borrower. The product feature explicitly states that borrowers are not sent the agency's name or the agent's details before the first contact, which directly contradicts the requirement in the RBI guideline."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The product feature allows the app to read the phone's contact list during the loan period for recovery purposes, which violates the RBI requirement that RE/LSP DLA should not access mobile phone resources like contact lists except for one-time access during on-boarding/KYC with explicit consent.",
+      "doc_evidence": "During the loan, the app reads the phone's contact list so agents can reach family members if the borrower cannot be contacted.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature allows the app to read the phone's contact list during the loan period for recovery purposes, which is not permitted under the RBI paragraph. The RBI explicitly prohibits access to mobile phone resources like contact lists, except for one-time access during on-boarding/KYC with explicit consent. The feature described here is for recovery purposes, not on-boarding/KYC, and does not mention obtaining explicit consent for this activity."
+    },
+    {
+      "feature": "Repayment Mechanism",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes that EMIs are debited from the borrower's account to Shivalik Bank by NACH, which implies that the repayment is being processed through a third-party (LSP) mechanism. This may violate the requirement that all loan servicing and repayment must be executed directly in the RE’s bank account without any pass-through account or pool account of a third party, including the accounts of LSP.",
+      "doc_evidence": "5. Repayment: EMIs are debited from the borrower's account to Shivalik Bank by NACH.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that EMIs are debited from the borrower's account to Shivalik Bank by NACH. The RBI paragraph explicitly prohibits the use of any pass-through or pool account of a third party, including LSP, for loan servicing or repayment. The feature implies that a third party (possibly the LSP) is involved in the process, as NACH is typically facilitated by a third-party service provider. This aligns with the claimed violation, as the repayment is not being executed directly into the RE’s bank account."
+    }
+  ],
+  "summary": "The compliance review of the AutoCredit Recovery Process identified three findings against the RBI guidelines. First, the product does not disclose the recovery agent's particulars to the borrower before the first contact, violating DLD2025:8(v). Second, the app reads the phone's contact list during the loan period for recovery purposes, which is not permitted under DLD2025:12(i) as it violates the restriction on accessing mobile phone resources except during on-boarding/KYC with explicit consent. Third, the repayment process involves debiting EMIs to Shivalik Bank via NACH, implying the use of a third-party (LSP) mechanism, which may violate DLD2025:9(ii) as it requires all repayments to be processed directly in the RE’s bank account without any pass-through or pool account of a third party.",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 11048,
+    "output_tokens": 1517,
+    "llm_seconds": 119.0,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 23,
+    "retrieved": {
+      "0:Product Description": [
+        "KFS2024:5",
+        "DLD2025:6(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:8(i)",
+        "DLD2025:9(v)",
+        "DLD2025:15(i)",
+        "DLD2025:24(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:5(v)",
+        "DLD2025:9(ii)",
+        "DLD2025:26(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:29(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:9(iv)"
+      ],
+      "1:Recovery Process": [
+        "DLD2025:8(v)",
+        "DLD2025:9(v)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(i)",
+        "DLD2025:5(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:6(ii)",
+        "DLD2025:11(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:24(iii)",
+        "DLD2025:7(i)"
+      ],
+      "2:Loan Documents Distribution": [
+        "DLD2025:8(iii)",
+        "KFS2024:5",
+        "KFS2024:6",
+        "KFS2024:7",
+        "KFS2024:4",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:6",
+        "DLD2025:5(ii)",
+        "DLD2025:6(iii)",
+        "KFS2024:8",
+        "DLD2025:8(i)",
+        "DLD2025:17(iv)"
+      ],
+      "3:Data Collection": [
+        "DLD2025:12(ii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:13(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:7(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:6(i)"
+      ],
+      "4:Repayment Mechanism": [
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:29(i)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:5(v)",
+        "DLD2025:13(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:11(iv)",
+        "DLD2025:17(iv)"
+      ]
+    }
+  },
+  "seconds": 119.3
+}

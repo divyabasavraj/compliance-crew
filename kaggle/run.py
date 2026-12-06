@@ -22,6 +22,7 @@ WORK = Path("/kaggle/working")
 SRC = Path("/tmp/compliance-crew")
 OUT = WORK / "results"
 MODEL = "qwen3:14b"
+OLLAMA_VERSION = "0.40.15"  # the version run 4 used
 # one queue per GPU: (port, gpu, [(tag, temperature, seed), ...]); v3 retrieval depth (code default)
 QUEUES = [
     (11434, "0", [("k14b5r0", 0, 0), ("k14b5s1", 0.7, 1), ("k14b5s2", 0.7, 2)]),
@@ -41,7 +42,8 @@ def main() -> None:
     sh(f"git clone -q {REPO} {SRC} && cd {SRC} && git checkout -q {COMMIT}")
     # the installer needs zstd (releases ship as .tar.zst); keep its output visible
     sh("apt-get update -qq && apt-get install -y -qq zstd pciutils lshw > /dev/null")
-    sh("curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -5")
+    # pinned: run 4 showed temperature-0 reviews change between runs when the Ollama version can float
+    sh(f"curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION={OLLAMA_VERSION} sh 2>&1 | tail -5")
     sh("ollama --version || true")
     sh("pip install -q uv")
 

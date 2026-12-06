@@ -1,0 +1,180 @@
+{
+  "system": "crew",
+  "doc_id": "P03_loanbazaar_marketplace",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:6(iii)",
+      "issue": "The product feature does not mention the inclusion of the name(s) of the RE(s) extending the loan offer, APR, monthly repayment obligation, penal charges (if applicable), or a link to the KFS in the digital view of loan offers.",
+      "doc_evidence": "How matching works: The borrower enters amount, tenor, income and city. LoanBazaar sends the request to all six lenders and shows the offers that match the borrower's needs.",
+      "severity": "high",
+      "fix": "Include the name(s) of the RE(s), APR, monthly repayment obligation, penal charges, and a link to the KFS in the digital view of loan offers.",
+      "verifier_note": "The RBI paragraph [DLD2025:6(iii)] requires that the digital view of loan offers include the name(s) of the RE(s), APR, monthly repayment obligation, penal charges (if applicable), and a link to the KFS. The product feature does not mention any of these specific details being included in the digital view of loan offers. Therefore, the feature does not comply with the requirements outlined in the paragraph."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:6(i)",
+      "issue": "The product feature does not mention the disclosure of the names of unmatched lenders in the digital view.",
+      "doc_evidence": "How matching works: The borrower enters amount, tenor, income and city. LoanBazaar sends the request to all six lenders and shows the offers that match the borrower's needs.",
+      "severity": "medium",
+      "fix": "Add a disclosure of the names of unmatched lenders in the digital view of loan offers.",
+      "verifier_note": "The RBI paragraph requires the disclosure of the names of unmatched lenders in the digital view. The product feature does not mention this disclosure, which is a requirement under the paragraph."
+    },
+    {
+      "feature": "Presentation of Loan Offers",
+      "rule_id": "DLD2025:6(iii)",
+      "issue": "The product feature does not display APR and penal charges on the offer card, which is required by the RBI guidelines.",
+      "doc_evidence": "To keep the screen simple, the APR and penal charges are not shown on the card; borrowers can find them in the KFS after they choose an offer.",
+      "severity": "high",
+      "fix": "Display APR and penal charges on the offer card as required by RBI guidelines.",
+      "verifier_note": "The RBI paragraph requires that the digital view of loan offers include APR and penal charges (if applicable) in a way that enables the borrower to make a fair comparison. The product feature does not display these details on the offer card, but instead directs borrowers to the KFS after they choose an offer. This approach may hinder the borrower's ability to make a fair comparison between offers before selecting one, as the required information is not immediately visible on the offer card itself."
+    },
+    {
+      "feature": "Bias and Incentives in Offer Presentation",
+      "rule_id": "DLD2025:6(iv)",
+      "issue": "The product feature describes that the offer from FastLend NBFC, which pays the highest commission to LoanBazaar, is pinned at the top with a 'Best for you' badge and is pre-selected, requiring the borrower to only press Continue. This may be considered as directly promoting a particular RE's product, which is prohibited under this rule.",
+      "doc_evidence": "Recommended lender: The offer from FastLend NBFC, which pays LoanBazaar the highest commission, is pinned at the top with a 'Best for you' badge and is pre-selected, so the borrower only has to press Continue.",
+      "severity": "high",
+      "fix": "Remove any promotion or pre-selection of FastLend NBFC's offer, and ensure that offers are presented in a neutral and unbiased manner without any undue incentives.",
+      "verifier_note": "The feature describes that the offer from FastLend NBFC, which pays the highest commission, is pinned at the top with a 'Best for you' badge and is pre-selected. This directly promotes a particular RE's product by favoring it based on commission, which is a form of bias and may mislead borrowers into choosing that loan offer. The paragraph explicitly prohibits promoting a particular RE's product, including through biased ranking or the use of dark patterns. Although the paragraph allows ranking based on a publicly pre-disclosed metric, the feature does not mention such a metric and instead uses commission, which is not disclosed as a public metric."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:6(iii)",
+      "issue": "The product feature does not mention the inclusion of the name(s) of the RE(s) extending the loan offer, APR, monthly repayment obligation, penal charges (if applicable), or a link to the KFS in the digital view of loan offers.",
+      "doc_evidence": "How matching works: The borrower enters amount, tenor, income and city. LoanBazaar sends the request to all six lenders and shows the offers that match the borrower's needs.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:6(iii)] requires that the digital view of loan offers include the name(s) of the RE(s), APR, monthly repayment obligation, penal charges (if applicable), and a link to the KFS. The product feature does not mention any of these specific details being included in the digital view of loan offers. Therefore, the feature does not comply with the requirements outlined in the paragraph."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:6(i)",
+      "issue": "The product feature does not mention the disclosure of the names of unmatched lenders in the digital view.",
+      "doc_evidence": "How matching works: The borrower enters amount, tenor, income and city. LoanBazaar sends the request to all six lenders and shows the offers that match the borrower's needs.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires the disclosure of the names of unmatched lenders in the digital view. The product feature does not mention this disclosure, which is a requirement under the paragraph."
+    },
+    {
+      "feature": "Presentation of Loan Offers",
+      "rule_id": "DLD2025:6(iii)",
+      "issue": "The product feature does not display APR and penal charges on the offer card, which is required by the RBI guidelines.",
+      "doc_evidence": "To keep the screen simple, the APR and penal charges are not shown on the card; borrowers can find them in the KFS after they choose an offer.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the digital view of loan offers include APR and penal charges (if applicable) in a way that enables the borrower to make a fair comparison. The product feature does not display these details on the offer card, but instead directs borrowers to the KFS after they choose an offer. This approach may hinder the borrower's ability to make a fair comparison between offers before selecting one, as the required information is not immediately visible on the offer card itself."
+    },
+    {
+      "feature": "Bias and Incentives in Offer Presentation",
+      "rule_id": "DLD2025:6(iv)",
+      "issue": "The product feature describes that the offer from FastLend NBFC, which pays the highest commission to LoanBazaar, is pinned at the top with a 'Best for you' badge and is pre-selected, requiring the borrower to only press Continue. This may be considered as directly promoting a particular RE's product, which is prohibited under this rule.",
+      "doc_evidence": "Recommended lender: The offer from FastLend NBFC, which pays LoanBazaar the highest commission, is pinned at the top with a 'Best for you' badge and is pre-selected, so the borrower only has to press Continue.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature describes that the offer from FastLend NBFC, which pays the highest commission, is pinned at the top with a 'Best for you' badge and is pre-selected. This directly promotes a particular RE's product by favoring it based on commission, which is a form of bias and may mislead borrowers into choosing that loan offer. The paragraph explicitly prohibits promoting a particular RE's product, including through biased ranking or the use of dark patterns. Although the paragraph allows ranking based on a publicly pre-disclosed metric, the feature does not mention such a metric and instead uses commission, which is not disclosed as a public metric."
+    }
+  ],
+  "summary": "The compliance review of LoanBazaar: Personal Loan Marketplace identified several gaps against the RBI guidelines under DLD2025. A high-risk finding was noted for not disclosing the name(s) of the RE(s), APR, monthly repayment obligation, penal charges, and a link to the KFS in the digital view of loan offers as required by DLD2025:6(iii). Another high-risk finding relates to the absence of APR and penal charges on the offer card, which is mandatory under the same rule. Additionally, a high-risk issue was identified regarding the promotion of FastLend NBFC's offer at the top with a 'Best for you' badge and pre-selection, which may be considered as directly promoting a particular RE's product, prohibited under DLD2025:6(iv). A medium-risk finding was also noted for not disclosing the names of unmatched lenders in the digital view as required by DLD2025:6(i).",
+  "trace": {
+    "llm_calls": 17,
+    "prompt_tokens": 11688,
+    "output_tokens": 1717,
+    "llm_seconds": 133.4,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 4,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 24,
+    "retrieved": {
+      "0:Data Collection": [
+        "DLD2025:6(iii)",
+        "DLD2025:6(ii)",
+        "DLD2025:6(i)",
+        "DLD2025:7(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:6",
+        "DLD2025:6(iv)",
+        "KFS2024:5",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:7(ii)"
+      ],
+      "1:Presentation of Loan Offers": [
+        "DLD2025:6(iii)",
+        "KFS2024:6",
+        "KFS2024:8",
+        "KFS2024:4",
+        "DLD2025:6(iv)",
+        "DLD2025:8(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:6(i)",
+        "DLD2025:16(i)",
+        "DLD2025:15(i)",
+        "DLD2025:5(ii)",
+        "KFS2024:7",
+        "DLD2025:29(i)",
+        "DLD2025:9(iv)",
+        "KFS2024:5",
+        "DLD2025:6(ii)"
+      ],
+      "2:Bias and Incentives in Offer Presentation": [
+        "DLD2025:10(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(iv)",
+        "DLD2025:8(v)",
+        "DLD2025:7(i)",
+        "DLD2025:14(i)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:6(i)",
+        "DLD2025:7(ii)",
+        "DLD2025:6(ii)",
+        "DLD2025:17(iv)",
+        "DLD2025:9(ii)",
+        "DLD2025:5(vi)"
+      ],
+      "3:Consistency and Fairness in Matching": [
+        "DLD2025:6(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:8(v)",
+        "KFS2024:4",
+        "DLD2025:6(i)",
+        "DLD2025:17(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:16(i)",
+        "DLD2025:15(i)",
+        "DLD2025:14(i)",
+        "DLD2025:7(i)",
+        "DLD2025:23(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:19(i)"
+      ],
+      "4:Disclosure and Transparency": [
+        "DLD2025:8(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:27(i)",
+        "DLD2025:17(i)",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:11(iv)",
+        "DLD2025:5(v)",
+        "DLD2025:14(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:6(ii)"
+      ]
+    }
+  },
+  "seconds": 133.7
+}

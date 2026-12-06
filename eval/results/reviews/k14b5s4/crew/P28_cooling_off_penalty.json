@@ -1,0 +1,153 @@
+{
+  "system": "crew",
+  "doc_id": "P28_cooling_off_penalty",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Cooling-off Period",
+      "rule_id": "DLD2025:10(i)",
+      "issue": "The product feature imposes a 4% foreclosure charge during the cooling-off period, which violates the requirement that borrowers must be allowed to exit during the cooling-off period without any penalty.",
+      "doc_evidence": "2. Cooling-off: Borrowers who want to exit within 3 days must repay the principal plus the full first month's interest and a 4% foreclosure charge.",
+      "severity": "high",
+      "fix": "Remove the 4% foreclosure charge during the cooling-off period and ensure that borrowers can exit the loan without any penalty during this period as per the regulation.",
+      "verifier_note": "The RBI paragraph explicitly states that during the cooling-off period, the borrower must be allowed to exit without any penalty. However, the product feature imposes a 4% foreclosure charge during this period, which constitutes a penalty. This directly violates the requirement stated in the RBI paragraph."
+    },
+    {
+      "feature": "Unlisted Charges",
+      "rule_id": "KFS2024:8",
+      "issue": "Any fees, charges, etc. which are not mentioned in the KFS, cannot be charged by the REs to the borrower at any stage during the term of the loan, without explicit consent of the borrower.",
+      "doc_evidence": "3. Unlisted charges: After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "high",
+      "fix": "Ensure that all fees and charges are explicitly listed in the KFS and obtain explicit consent from borrowers before charging any additional fees not mentioned in the KFS.",
+      "verifier_note": "The feature describes a ₹199 'credit insights subscription' being added to every EMI after disbursal. This charge is not mentioned in the KFS, and borrowers are not asked to agree to it. According to the RBI paragraph, any fees not mentioned in the KFS cannot be charged without explicit consent from the borrower. Since the charge is not in the KFS and explicit consent is not obtained, this violates the RBI rule."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Cooling-off Period",
+      "rule_id": "DLD2025:10(i)",
+      "issue": "The product feature imposes a 4% foreclosure charge during the cooling-off period, which violates the requirement that borrowers must be allowed to exit during the cooling-off period without any penalty.",
+      "doc_evidence": "2. Cooling-off: Borrowers who want to exit within 3 days must repay the principal plus the full first month's interest and a 4% foreclosure charge.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly states that during the cooling-off period, the borrower must be allowed to exit without any penalty. However, the product feature imposes a 4% foreclosure charge during this period, which constitutes a penalty. This directly violates the requirement stated in the RBI paragraph."
+    },
+    {
+      "feature": "Unlisted Charges",
+      "rule_id": "KFS2024:8",
+      "issue": "Any fees, charges, etc. which are not mentioned in the KFS, cannot be charged by the REs to the borrower at any stage during the term of the loan, without explicit consent of the borrower.",
+      "doc_evidence": "3. Unlisted charges: After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature describes a ₹199 'credit insights subscription' being added to every EMI after disbursal. This charge is not mentioned in the KFS, and borrowers are not asked to agree to it. According to the RBI paragraph, any fees not mentioned in the KFS cannot be charged without explicit consent from the borrower. Since the charge is not in the KFS and explicit consent is not obtained, this violates the RBI rule."
+    },
+    {
+      "feature": "Know Your Customer (KYC) and Loan Sanction Form (KFS)",
+      "rule_id": "KFS2024:5",
+      "issue": "The validity period of the KFS is stated as 3 working days, which is less than the minimum required by the RBI for loans with a tenor of seven days or more. The RBI mandates a validity period of at least three working days for such loans, but does not specify an upper limit, and the product feature does not clarify if this applies only to loans with a tenor of less than seven days.",
+      "doc_evidence": "4. KFS: The KFS has a unique proposal number and is valid for 3 working days.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph states that for loans with a tenor of seven days or more, the KFS must have a validity period of at least three working days. The product feature states that the KFS is valid for 3 working days, which meets the minimum requirement. There is no indication in the product feature that this validity period applies only to loans with a tenor of less than seven days, but the RBI paragraph does not prohibit a validity period of exactly three working days for loans with a tenor of seven days or more. Therefore, the product feature complies with the RBI requirement."
+    }
+  ],
+  "summary": "The compliance review of the product 'RupeeRush: Instant Personal Loans' identified two high-severity gaps. First, the product imposes a 4% foreclosure charge during the cooling-off period, which violates the requirement under DLD2025:10(i) that borrowers must be allowed to exit during this period without any penalty. Second, the product charges fees not mentioned in the KFS without explicit borrower consent, which violates KFS2024:8.",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 10312,
+    "output_tokens": 1354,
+    "llm_seconds": 100.5,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 23,
+    "retrieved": {
+      "0:Product Terms": [
+        "DLD2025:12(ii)",
+        "KFS2024:5",
+        "DLD2025:12(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:8(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:9(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:10(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:20(iii)"
+      ],
+      "1:Cooling-off Period": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "KFS2024:5",
+        "DLD2025:26(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "KFS2024:7",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)"
+      ],
+      "2:Unlisted Charges": [
+        "DLD2025:9(iv)",
+        "DLD2025:29(i)",
+        "KFS2024:7",
+        "DLD2025:9(v)",
+        "KFS2024:8",
+        "DLD2025:6(iii)",
+        "DLD2025:16(i)",
+        "DLD2025:8(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:19(iv)",
+        "KFS2024:10",
+        "KFS2024:5",
+        "DLD2025:16(ii)"
+      ],
+      "3:Know Your Customer (KYC) and Loan Sanction Form (KFS)": [
+        "KFS2024:5",
+        "KFS2024:4",
+        "KFS2024:9",
+        "DLD2025:27(ii)",
+        "KFS2024:6",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:10(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:10(ii)",
+        "DLD2025:16(i)",
+        "KFS2024:8",
+        "KFS2024:10",
+        "KFS2024:7",
+        "DLD2025:26(i)",
+        "DLD2025:8(i)"
+      ],
+      "4:Disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:20(ii)",
+        "KFS2024:10"
+      ]
+    }
+  },
+  "seconds": 101.0
+}

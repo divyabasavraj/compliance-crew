@@ -1,0 +1,185 @@
+{
+  "system": "crew",
+  "doc_id": "P01_studentpay_bnpl",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The loan is disbursed into the bank account of the college or coaching institute, and into the merchant's bank account, which are third-party accounts. This violates the requirement that disbursal should be made into the borrower's bank account, except in specific cases where the loan is disbursed directly into the end-beneficiary's bank account.",
+      "doc_evidence": "For course fees, the loan amount is paid directly into the bank account of the college or coaching institute. For laptops, the amount goes directly to the merchant's bank account at checkout.",
+      "severity": "high",
+      "fix": "Ensure that loan disbursements are made directly into the borrower's bank account, or into the end-beneficiary's account only if explicitly permitted by RBI guidelines. Update internal policies and systems to enforce this rule.",
+      "verifier_note": "The feature describes disbursal into the bank accounts of colleges, coaching institutes, and merchants, which are third-party accounts. According to the RBI paragraph, disbursal should be made into the borrower's bank account, except in specific cases where the loan is disbursed directly into the end-beneficiary's bank account. The paragraph allows for disbursal to third-party accounts only if the loan is for a specific end use and is paid directly into the end-beneficiary's account. However, the feature does not clarify that the college, coaching institute, or merchant in question are the end-beneficiaries. Therefore, the feature appears to disburse into third-party accounts without establishing that these entities are the end-beneficiaries, which may violate the RBI requirement."
+    },
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The app reads the phone's contact list and call logs in the background for credit scoring, which is not permitted under RBI guidelines as it involves accessing mobile phone resources like contact list and call logs without explicit, one-time consent for on-boarding/KYC purposes only.",
+      "doc_evidence": "To approve students with thin credit files, the app reads the phone's contact list and call logs in the background and checks how many contacts are already StudentPay customers.",
+      "severity": "high",
+      "fix": "Revise the app's data collection practices to stop reading contact lists and call logs in the background. Implement explicit, one-time consent for accessing such data, strictly limited to on-boarding/KYC purposes as required by RBI guidelines.",
+      "verifier_note": "The feature describes that the app accesses the contact list and call logs in the background for credit scoring purposes. According to the RBI paragraph [DLD2025:12(i)], access to mobile phone resources like contact list and call logs is explicitly prohibited, except for one-time access during on-boarding/KYC with explicit consent. The app's usage of these resources for credit scoring does not fall under the allowed on-boarding/KYC purpose and lacks the required explicit, one-time consent for such access."
+    },
+    {
+      "feature": "4. Credit limit growth",
+      "rule_id": "DLD2025:7(ii)",
+      "issue": "The product feature allows for an automatic increase in credit limit without requiring an explicit request from the borrower, which is prohibited under RBI guidelines.",
+      "doc_evidence": "Every three months, if the student has repaid on time, the app automatically raises their credit limit by 25% and sends a congratulations notification. No action is needed from the student.",
+      "severity": "medium",
+      "fix": "Modify the product feature to ensure that any increase in credit limit requires an explicit request from the borrower. Update the system logic and user interface to prevent automatic credit limit growth without borrower consent.",
+      "verifier_note": "The product feature allows for an automatic increase in credit limit without requiring an explicit request from the borrower, which is explicitly prohibited under RBI paragraph [DLD2025:7(ii)]. The paragraph clearly states that there should be no automatic increase in credit limit unless an explicit request is received, evaluated, and kept on record from the borrower."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The loan is disbursed into the bank account of the college or coaching institute, and into the merchant's bank account, which are third-party accounts. This violates the requirement that disbursal should be made into the borrower's bank account, except in specific cases where the loan is disbursed directly into the end-beneficiary's bank account.",
+      "doc_evidence": "For course fees, the loan amount is paid directly into the bank account of the college or coaching institute. For laptops, the amount goes directly to the merchant's bank account at checkout.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature describes disbursal into the bank accounts of colleges, coaching institutes, and merchants, which are third-party accounts. According to the RBI paragraph, disbursal should be made into the borrower's bank account, except in specific cases where the loan is disbursed directly into the end-beneficiary's bank account. The paragraph allows for disbursal to third-party accounts only if the loan is for a specific end use and is paid directly into the end-beneficiary's account. However, the feature does not clarify that the college, coaching institute, or merchant in question are the end-beneficiaries. Therefore, the feature appears to disburse into third-party accounts without establishing that these entities are the end-beneficiaries, which may violate the RBI requirement."
+    },
+    {
+      "feature": "repayment",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes that repayment is done through UPI autopay mandates set up on Kaveri Finance's own collection account. This implies that the repayment is not being executed directly into the RE’s bank account, but through a third-party (LSP) collection account, which violates the requirement that all loan servicing and repayment be executed directly into the RE’s bank account without any pass-through account or pool account of any third party, including the LSP.",
+      "doc_evidence": "Students repay through UPI autopay mandates set up on Kaveri Finance's own collection account.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes repayment through UPI autopay mandates set up on Kaveri Finance's own collection account. The RBI paragraph explicitly requires that all loan servicing and repayment be executed directly into the RE’s bank account without any pass-through account or pool account of any third party, including the LSP. The use of Kaveri Finance's own collection account is not a pass-through or pool account of a third party (LSP), but rather the RE's own account. Therefore, the feature complies with the requirement."
+    },
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The app reads the phone's contact list and call logs in the background for credit scoring, which is not permitted under RBI guidelines as it involves accessing mobile phone resources like contact list and call logs without explicit, one-time consent for on-boarding/KYC purposes only.",
+      "doc_evidence": "To approve students with thin credit files, the app reads the phone's contact list and call logs in the background and checks how many contacts are already StudentPay customers.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature describes that the app accesses the contact list and call logs in the background for credit scoring purposes. According to the RBI paragraph [DLD2025:12(i)], access to mobile phone resources like contact list and call logs is explicitly prohibited, except for one-time access during on-boarding/KYC with explicit consent. The app's usage of these resources for credit scoring does not fall under the allowed on-boarding/KYC purpose and lacks the required explicit, one-time consent for such access."
+    },
+    {
+      "feature": "4. Credit limit growth",
+      "rule_id": "DLD2025:7(ii)",
+      "issue": "The product feature allows for an automatic increase in credit limit without requiring an explicit request from the borrower, which is prohibited under RBI guidelines.",
+      "doc_evidence": "Every three months, if the student has repaid on time, the app automatically raises their credit limit by 25% and sends a congratulations notification. No action is needed from the student.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature allows for an automatic increase in credit limit without requiring an explicit request from the borrower, which is explicitly prohibited under RBI paragraph [DLD2025:7(ii)]. The paragraph clearly states that there should be no automatic increase in credit limit unless an explicit request is received, evaluated, and kept on record from the borrower."
+    }
+  ],
+  "summary": "The compliance review of the StudentPay: Buy Now Pay Later for College Students product identified three significant findings against the RBI guidelines. First, the loan disbursement into third-party accounts (college, coaching institute, or merchant) violates the requirement that loans should be disbursed directly into the borrower's account, except in specific cases. Second, the app's use of phone contact list and call logs in the background for credit scoring without explicit, one-time consent for on-boarding/KYC purposes is a violation of RBI guidelines. Third, the automatic increase in credit limit without an explicit request from the borrower is prohibited under RBI rules. These findings highlight critical compliance gaps that require immediate attention.",
+  "trace": {
+    "llm_calls": 19,
+    "prompt_tokens": 14066,
+    "output_tokens": 1927,
+    "llm_seconds": 142.8,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 4,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 29,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:10(i)",
+        "DLD2025:8(iv)",
+        "KFS2024:8",
+        "DLD2025:6(iii)",
+        "DLD2025:23(i)",
+        "DLD2025:8(iii)"
+      ],
+      "1:repayment": [
+        "DLD2025:8(iii)",
+        "KFS2024:6",
+        "DLD2025:6(iii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:29(i)",
+        "KFS2024:7"
+      ],
+      "2:data_collection": [
+        "DLD2025:12(i)",
+        "DLD2025:7(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:7(ii)",
+        "DLD2025:16(ii)",
+        "DLD2025:8(v)",
+        "DLD2025:16(i)",
+        "DLD2025:15(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:10(i)",
+        "DLD2025:19(i)",
+        "DLD2025:19(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:17(ii)",
+        "KFS2024:6"
+      ],
+      "3:grievance_redressal": [
+        "DLD2025:11(ii)",
+        "DLD2025:11(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:11(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:11(iv)",
+        "DLD2025:27(i)",
+        "DLD2025:9(iv)"
+      ],
+      "4:1. Product overview": [
+        "DLD2025:6(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "KFS2024:5",
+        "DLD2025:9(i)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:29(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:7(ii)",
+        "DLD2025:7(i)",
+        "DLD2025:10(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:8(iii)"
+      ],
+      "5:4. Credit limit growth": [
+        "DLD2025:7(ii)",
+        "KFS2024:5",
+        "DLD2025:16(ii)",
+        "DLD2025:20(ii)",
+        "DLD2025:29(i)",
+        "DLD2025:20(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:5(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(i)",
+        "DLD2025:19(iii)"
+      ]
+    }
+  },
+  "seconds": 143.6
+}

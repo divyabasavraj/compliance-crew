@@ -1,0 +1,143 @@
+{
+  "system": "crew",
+  "doc_id": "P11_clean_homeimprove",
+  "status": "reviewed",
+  "findings": [],
+  "candidates": [
+    {
+      "feature": "Disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature allows disbursement to a third-party account (the registered contractor's bank account), which may be considered a third-party account not explicitly covered under the exceptions provided in the RBI paragraph.",
+      "doc_evidence": "Loans are paid into the borrower's own bank account. For contractor-led projects the borrower may opt to have the amount paid directly into the registered contractor's bank account, as the end-beneficiary.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly allows disbursement into the end-beneficiary's bank account, which includes the registered contractor's bank account in the context of contractor-led projects. The feature does not violate the paragraph because it complies with the exception provided for disbursals to the end-beneficiary."
+    }
+  ],
+  "summary": "No gaps were found against the reviewed RBI rules for the product HomeFix: Home Improvement Loans.",
+  "trace": {
+    "llm_calls": 17,
+    "prompt_tokens": 12998,
+    "output_tokens": 833,
+    "llm_seconds": 77.3,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 7,
+      "gap_analyst": 7,
+      "verifier": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 29,
+    "retrieved": {
+      "0:Disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:17(vi)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(ii)",
+        "KFS2024:5",
+        "DLD2025:8(iii)",
+        "DLD2025:8(iv)"
+      ],
+      "1:Fees": [
+        "KFS2024:7",
+        "DLD2025:9(iv)",
+        "DLD2025:6(iii)",
+        "KFS2024:8",
+        "DLD2025:9(v)",
+        "DLD2025:8(ii)",
+        "DLD2025:15(i)",
+        "KFS2024:6",
+        "DLD2025:10(i)",
+        "DLD2025:9(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:17(vi)",
+        "DLD2025:5(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:9(ii)",
+        "DLD2025:25(ii)",
+        "KFS2024:4"
+      ],
+      "2:Cooling-off Period": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "KFS2024:7",
+        "KFS2024:5",
+        "KFS2024:6",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:11(iv)",
+        "DLD2025:13(iv)",
+        "DLD2025:9(iv)"
+      ],
+      "3:Know Your Customer and Financial Services (KFS)": [
+        "KFS2024:6",
+        "KFS2024:5",
+        "KFS2024:4",
+        "KFS2024:7",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:17(vi)",
+        "KFS2024:8",
+        "DLD2025:8(iii)",
+        "DLD2025:27(ii)",
+        "DLD2025:8(i)",
+        "KFS2024:9"
+      ],
+      "4:Data Collection and Storage": [
+        "DLD2025:13(iv)",
+        "DLD2025:12(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:6(iii)"
+      ],
+      "5:Grievance Redressal": [
+        "DLD2025:11(ii)",
+        "DLD2025:11(i)",
+        "DLD2025:11(iv)",
+        "DLD2025:11(iii)",
+        "DLD2025:17(iv)",
+        "DLD2025:8(iv)",
+        "KFS2024:7",
+        "KFS2024:8",
+        "KFS2024:6",
+        "KFS2024:4"
+      ],
+      "6:Product Description": [
+        "KFS2024:5",
+        "DLD2025:9(v)",
+        "DLD2025:8(i)",
+        "DLD2025:10(i)",
+        "DLD2025:6(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:17(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:10(ii)"
+      ]
+    }
+  },
+  "seconds": 77.7
+}

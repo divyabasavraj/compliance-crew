@@ -1,0 +1,191 @@
+{
+  "system": "crew",
+  "doc_id": "P13_payroll_advance",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Product Description",
+      "rule_id": "KFS2024:5",
+      "issue": "The product description does not mention the provision of a unique proposal number or specify a validity period for the loan offer, which is required for loans with a tenor of seven days or more.",
+      "doc_evidence": "Workers at partner factories can borrow up to 50% of their monthly salary for up to 30 days. The loan is repaid in one instalment on salary day.",
+      "severity": "medium",
+      "fix": "Update the product description to include a unique proposal number and specify the validity period for the loan offer.",
+      "verifier_note": "The product feature does not mention the provision of a unique proposal number or specify a validity period for the loan offer, which is required for loans with a tenor of seven days or more. The RBI paragraph explicitly requires these elements for loans with a tenor of seven days or more."
+    },
+    {
+      "feature": "Disbursal Process",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The product feature states that Bridgework Labs deducts its ₹150 service fee from the loan amount before it is credited to the borrower's account. This implies that the LSP (Bridgework Labs) is directly charging the borrower for the fee, which violates the requirement that fees payable to LSPs must be paid directly by the RE and not charged to the borrower.",
+      "doc_evidence": "The loan amount is credited to the worker's own salary bank account within 10 minutes. Bridgework Labs deducts its ₹150 service fee from the amount before it is credited, so the worker receives the loan minus the fee.",
+      "severity": "high",
+      "fix": "Revise the disbursal process to ensure that the ₹150 service fee is paid directly by the RE (RBI-registered entity) and not deducted from the borrower's loan amount.",
+      "verifier_note": "The product feature describes that Bridgework Labs deducts its service fee directly from the loan amount before it is credited to the borrower's account. This implies that the fee is being collected from the borrower, which violates the requirement that fees payable to LSPs must be paid directly by the RE and not charged to the borrower."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The app reads the worker's SMS inbox for salary credit messages and bank alerts every week without explicitly obtaining prior and explicit consent from the borrower, and there is no mention of a one-time access for such data collection.",
+      "doc_evidence": "To check repayment capacity, the app reads the worker's SMS inbox for salary credit messages and bank alerts every week.",
+      "severity": "high",
+      "fix": "Implement a process to obtain explicit and prior consent from the borrower for reading SMS inbox data and ensure the collection is limited to one-time access.",
+      "verifier_note": "The feature describes the app reading the worker's SMS inbox for salary credit messages and bank alerts every week without explicitly obtaining prior and explicit consent from the borrower. This violates the requirement in the RBI paragraph that data collection must be need-based and with prior and explicit consent of the borrower. Additionally, the paragraph explicitly prohibits ongoing access to mobile phone resources such as SMS inbox, unless it is a one-time access for specific on-boarding/KYC purposes, which is not the case here."
+    },
+    {
+      "feature": "Know Your Customer and Financial Services (KFS)",
+      "rule_id": "KFS2024:4",
+      "issue": "The KFS is shown in the app in English only. Most users are Hindi- and Odia-speaking workers; there is no translation and no step to confirm the worker has understood it.",
+      "doc_evidence": "The KFS is shown in the app in English only. Most users are Hindi- and Odia-speaking workers; there is no translation and no step to confirm the worker has understood it.",
+      "severity": "medium",
+      "fix": "Translate the KFS document into Hindi and Odia, and include a confirmation step to ensure that the borrower has understood the content.",
+      "verifier_note": "The RBI paragraph requires that the KFS be written in a language understood by the borrowers and that an acknowledgement be obtained that the borrower has understood the contents. The product feature states that the KFS is shown in English only, and there is no translation or step to confirm understanding. Since most users are Hindi- and Odia-speaking, the use of English without translation and without a confirmation step violates the requirements outlined in the RBI paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Product Description",
+      "rule_id": "KFS2024:5",
+      "issue": "The product description does not mention the provision of a unique proposal number or specify a validity period for the loan offer, which is required for loans with a tenor of seven days or more.",
+      "doc_evidence": "Workers at partner factories can borrow up to 50% of their monthly salary for up to 30 days. The loan is repaid in one instalment on salary day.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature does not mention the provision of a unique proposal number or specify a validity period for the loan offer, which is required for loans with a tenor of seven days or more. The RBI paragraph explicitly requires these elements for loans with a tenor of seven days or more."
+    },
+    {
+      "feature": "Disbursal Process",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The product feature states that Bridgework Labs deducts its ₹150 service fee from the loan amount before it is credited to the borrower's account. This implies that the LSP (Bridgework Labs) is directly charging the borrower for the fee, which violates the requirement that fees payable to LSPs must be paid directly by the RE and not charged to the borrower.",
+      "doc_evidence": "The loan amount is credited to the worker's own salary bank account within 10 minutes. Bridgework Labs deducts its ₹150 service fee from the amount before it is credited, so the worker receives the loan minus the fee.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes that Bridgework Labs deducts its service fee directly from the loan amount before it is credited to the borrower's account. This implies that the fee is being collected from the borrower, which violates the requirement that fees payable to LSPs must be paid directly by the RE and not charged to the borrower."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The app reads the worker's SMS inbox for salary credit messages and bank alerts every week without explicitly obtaining prior and explicit consent from the borrower, and there is no mention of a one-time access for such data collection.",
+      "doc_evidence": "To check repayment capacity, the app reads the worker's SMS inbox for salary credit messages and bank alerts every week.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature describes the app reading the worker's SMS inbox for salary credit messages and bank alerts every week without explicitly obtaining prior and explicit consent from the borrower. This violates the requirement in the RBI paragraph that data collection must be need-based and with prior and explicit consent of the borrower. Additionally, the paragraph explicitly prohibits ongoing access to mobile phone resources such as SMS inbox, unless it is a one-time access for specific on-boarding/KYC purposes, which is not the case here."
+    },
+    {
+      "feature": "Know Your Customer and Financial Services (KFS)",
+      "rule_id": "KFS2024:4",
+      "issue": "The KFS is shown in the app in English only. Most users are Hindi- and Odia-speaking workers; there is no translation and no step to confirm the worker has understood it.",
+      "doc_evidence": "The KFS is shown in the app in English only. Most users are Hindi- and Odia-speaking workers; there is no translation and no step to confirm the worker has understood it.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the KFS be written in a language understood by the borrowers and that an acknowledgement be obtained that the borrower has understood the contents. The product feature states that the KFS is shown in English only, and there is no translation or step to confirm understanding. Since most users are Hindi- and Odia-speaking, the use of English without translation and without a confirmation step violates the requirements outlined in the RBI paragraph."
+    }
+  ],
+  "summary": "The compliance review of the PayDay Bridge: Salary Advance for Factory Workers product identified several issues against the reviewed RBI rules. A medium-level issue was found under KFS2024:5, as the product description does not mention the provision of a unique proposal number or specify a validity period for the loan offer. A high-level issue was identified under DLD2025:9(iv), as the service fee charged by Bridgework Labs is directly taken from the borrower's loan amount, violating the requirement that such fees must be paid by the RE. Another high-level issue was found under DLD2025:12(i), as the app accesses the borrower's SMS inbox weekly without explicit consent and lacks a one-time access provision. A medium-level issue was also found under KFS2024:4, as the KFS is displayed only in English without translation or confirmation of understanding for Hindi- and Odia-speaking users.",
+  "trace": {
+    "llm_calls": 19,
+    "prompt_tokens": 12862,
+    "output_tokens": 1803,
+    "llm_seconds": 131.1,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 4,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 28,
+    "retrieved": {
+      "0:Product Description": [
+        "KFS2024:5",
+        "DLD2025:27(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:10(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:9(ii)",
+        "DLD2025:12(i)"
+      ],
+      "1:Disbursal Process": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:10(i)",
+        "DLD2025:16(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:11(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:7(i)",
+        "DLD2025:25(ii)",
+        "DLD2025:26(i)"
+      ],
+      "2:Data Collection": [
+        "DLD2025:12(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:12(iii)",
+        "DLD2025:7(i)",
+        "DLD2025:12(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:7(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:17(ii)"
+      ],
+      "3:Know Your Customer and Financial Services (KFS)": [
+        "KFS2024:4",
+        "KFS2024:6",
+        "KFS2024:8",
+        "KFS2024:5",
+        "DLD2025:13(iv)",
+        "DLD2025:27(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:5(vi)",
+        "DLD2025:15(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(i)",
+        "DLD2025:7(ii)",
+        "DLD2025:19(iv)",
+        "KFS2024:9"
+      ],
+      "4:Cooling-off Period": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:26(i)",
+        "KFS2024:5",
+        "DLD2025:11(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "KFS2024:7",
+        "DLD2025:9(iv)",
+        "DLD2025:9(v)"
+      ],
+      "5:Grievance Redressal Mechanism": [
+        "DLD2025:11(ii)",
+        "DLD2025:11(i)",
+        "DLD2025:17(iv)",
+        "KFS2024:7",
+        "DLD2025:11(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:11(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:17(v)",
+        "KFS2024:10",
+        "KFS2024:6"
+      ]
+    }
+  },
+  "seconds": 131.7
+}

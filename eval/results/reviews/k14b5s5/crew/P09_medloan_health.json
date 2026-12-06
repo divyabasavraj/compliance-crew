@@ -1,0 +1,175 @@
+{
+  "system": "crew",
+  "doc_id": "P09_medloan_health",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The loan is disbursed directly into the hospital's bank account, which is a third-party account, and the feature does not specify that this is covered under a statutory or regulatory mandate or that it is a specific end-use disbursal directly into the end-beneficiary's account.",
+      "doc_evidence": "The loan is paid directly into the hospital's bank account against the final bill.",
+      "severity": "medium",
+      "fix": "Amend the product feature to explicitly state that the disbursal into the hospital's account is in compliance with a statutory or regulatory mandate, or clarify that it is a specific end-use disbursal as per the applicable guidelines.",
+      "verifier_note": "The paragraph allows disbursement into the end-beneficiary's account for specific end use. The product feature describes disbursement into the hospital's bank account, which could be considered a specific end-use disbursal if the hospital is the end-beneficiary. However, the feature does not confirm that the hospital is the end-beneficiary or that the disbursal is under a statutory or regulatory mandate. Therefore, the feature may be in violation because it does not explicitly confirm that the disbursal meets one of the allowed exceptions."
+    },
+    {
+      "feature": "apr_and_charges",
+      "rule_id": "KFS2024:7",
+      "issue": "The product feature states that the health insurance premium is collected separately and is not included in the APR. However, RBI's KFS2024:7 mandates that charges recovered by the RE on behalf of third-party service providers, such as insurance charges, must be included in the APR and disclosed separately.",
+      "doc_evidence": "The APR shown in the KFS covers interest and processing fee. Health insurance premium, which is mandatory and recovered by Arogya Finance on behalf of the insurer, is collected separately and is not included in the APR.",
+      "severity": "high",
+      "fix": "Revise the APR calculation to include the health insurance premium as a separate charge under the APR and ensure it is disclosed in accordance with KFS2024:7 to avoid potential RBI penalties and ensure transparency.",
+      "verifier_note": "The RBI paragraph [KFS2024:7] explicitly states that charges recovered by REs on behalf of third-party service providers, such as insurance charges, must be included in the APR and disclosed separately. The product feature claims that the health insurance premium is collected separately and is not included in the APR, which directly contradicts the RBI requirement."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "The LSP is storing more than the minimal required data (medical records, bank statements, and credit bureau reports) which is not allowed unless explicitly required for operations within the RE-LSP agreement.",
+      "doc_evidence": "HealthPay Systems keeps a full copy of each borrower's medical records, bank statements and credit bureau report on its own servers to speed up repeat loans.",
+      "severity": "high",
+      "fix": "Immediately review and restrict the data stored by the LSP to only the minimal required data (medical records, bank statements, and credit bureau reports) unless there is explicit contractual justification under the RE-LSP agreement for storing additional data.",
+      "verifier_note": "The RBI paragraph explicitly prohibits the LSP from storing personal information of borrowers except for some basic minimal data (name, address, contact details). The product feature describes the LSP storing medical records, bank statements, and credit bureau reports, which are not considered minimal data as defined in the paragraph. These data types are not necessary for the basic operations of the RE-LSP agreement as outlined in the paragraph, and the feature does not mention any exception that would allow such storage."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The loan is disbursed directly into the hospital's bank account, which is a third-party account, and the feature does not specify that this is covered under a statutory or regulatory mandate or that it is a specific end-use disbursal directly into the end-beneficiary's account.",
+      "doc_evidence": "The loan is paid directly into the hospital's bank account against the final bill.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The paragraph allows disbursement into the end-beneficiary's account for specific end use. The product feature describes disbursement into the hospital's bank account, which could be considered a specific end-use disbursal if the hospital is the end-beneficiary. However, the feature does not confirm that the hospital is the end-beneficiary or that the disbursal is under a statutory or regulatory mandate. Therefore, the feature may be in violation because it does not explicitly confirm that the disbursal meets one of the allowed exceptions."
+    },
+    {
+      "feature": "apr_and_charges",
+      "rule_id": "KFS2024:7",
+      "issue": "The product feature states that the health insurance premium is collected separately and is not included in the APR. However, RBI's KFS2024:7 mandates that charges recovered by the RE on behalf of third-party service providers, such as insurance charges, must be included in the APR and disclosed separately.",
+      "doc_evidence": "The APR shown in the KFS covers interest and processing fee. Health insurance premium, which is mandatory and recovered by Arogya Finance on behalf of the insurer, is collected separately and is not included in the APR.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [KFS2024:7] explicitly states that charges recovered by REs on behalf of third-party service providers, such as insurance charges, must be included in the APR and disclosed separately. The product feature claims that the health insurance premium is collected separately and is not included in the APR, which directly contradicts the RBI requirement."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "The LSP is storing more than the minimal required data (medical records, bank statements, and credit bureau reports) which is not allowed unless explicitly required for operations within the RE-LSP agreement.",
+      "doc_evidence": "HealthPay Systems keeps a full copy of each borrower's medical records, bank statements and credit bureau report on its own servers to speed up repeat loans.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly prohibits the LSP from storing personal information of borrowers except for some basic minimal data (name, address, contact details). The product feature describes the LSP storing medical records, bank statements, and credit bureau reports, which are not considered minimal data as defined in the paragraph. These data types are not necessary for the basic operations of the RE-LSP agreement as outlined in the paragraph, and the feature does not mention any exception that would allow such storage."
+    }
+  ],
+  "summary": "The compliance review of the MedLoan: Hospital Bill Financing product identified three key findings. First, the loan disbursement into a third-party hospital account does not specify if it is mandated by statute or regulatory requirement, which may not align with DLD2025:9(i). Second, the exclusion of health insurance premiums from the APR contradicts KFS2024:7, which requires such charges to be included in the APR and disclosed separately. Third, the LSP is storing more data than necessary, violating DLD2025:13(i) unless explicitly justified under the RE-LSP agreement.",
+  "trace": {
+    "llm_calls": 18,
+    "prompt_tokens": 12251,
+    "output_tokens": 1515,
+    "llm_seconds": 112.9,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 27,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:17(vi)",
+        "DLD2025:11(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:24(ii)",
+        "DLD2025:10(i)",
+        "KFS2024:7"
+      ],
+      "1:apr_and_charges": [
+        "KFS2024:7",
+        "KFS2024:6",
+        "DLD2025:6(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:10(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:10(i)",
+        "DLD2025:16(ii)",
+        "KFS2024:8",
+        "KFS2024:10",
+        "KFS2024:9",
+        "DLD2025:23(ii)"
+      ],
+      "2:data_storage": [
+        "DLD2025:13(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:13(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:9(v)",
+        "DLD2025:13(iii)",
+        "DLD2025:14(i)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:12(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:6(iii)"
+      ],
+      "3:cooling_off": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:26(i)",
+        "KFS2024:5",
+        "DLD2025:11(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:8(iv)",
+        "KFS2024:7",
+        "KFS2024:6",
+        "DLD2025:27(ii)",
+        "DLD2025:9(iv)"
+      ],
+      "4:consent": [
+        "DLD2025:12(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:5(ii)",
+        "KFS2024:7",
+        "DLD2025:13(i)",
+        "DLD2025:8(v)",
+        "DLD2025:13(iii)",
+        "DLD2025:21(i)"
+      ],
+      "5:product_description": [
+        "KFS2024:5",
+        "DLD2025:8(ii)",
+        "DLD2025:29(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:29(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:10(ii)",
+        "DLD2025:23(ii)",
+        "DLD2025:25(ii)"
+      ]
+    }
+  },
+  "seconds": 113.5
+}

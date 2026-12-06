@@ -1,0 +1,214 @@
+{
+  "system": "crew",
+  "doc_id": "P07_dlg_partnership",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "default_loss_guarantee",
+      "rule_id": "DLD2025:23(i)",
+      "issue": "The DLG cover provided by CredBridge is set at 10% of the total amount disbursed in each quarterly portfolio, which exceeds the RBI-mandated cap of 5%.",
+      "doc_evidence": "DLG cover: CredBridge will cover losses up to 10% of the total amount disbursed in each quarterly portfolio.",
+      "severity": "high",
+      "fix": "Reduce the DLG cover from 10% to 5% of the total amount disbursed in each quarterly portfolio to comply with RBI's mandated cap.",
+      "verifier_note": "The RBI paragraph [DLD2025:23(i)] explicitly states that the total amount of DLG cover on any outstanding portfolio shall not exceed five per cent of the total amount disbursed out of that loan portfolio at any given time. The product feature indicates that CredBridge provides a DLG cover of 10% of the total amount disbursed in each quarterly portfolio, which exceeds the 5% cap specified in the RBI paragraph."
+    },
+    {
+      "feature": "default_loss_guarantee (3. Form of DLG)",
+      "rule_id": "DLD2025:21(i)",
+      "issue": "The DLG arrangement is not explicitly described as being backed by an explicit and legally enforceable contract between the RE and the DLG provider, as required by the RBI guidelines.",
+      "doc_evidence": "3. Form of DLG: The DLG will be given as a corporate guarantee from CredBridge's parent company, rather than cash or a bank guarantee.",
+      "severity": "medium",
+      "fix": "Amend the DLG arrangement documentation to explicitly state that it is backed by a legally enforceable contract between the RE and the DLG provider.",
+      "verifier_note": "The product feature does not mention whether there is an explicit and legally enforceable contract between the RE and the DLG provider. The RBI paragraph explicitly requires such a contract to be in place. Since the feature does not confirm the existence of this contract, the claimed violation is valid."
+    },
+    {
+      "feature": "default_loss_guarantee (3. Form of DLG)",
+      "rule_id": "DLD2025:22(i)",
+      "issue": "The DLG is provided as a corporate guarantee from CredBridge's parent company, which is not one of the acceptable forms of DLG as specified by RBI.",
+      "doc_evidence": "3. Form of DLG: The DLG will be given as a corporate guarantee from CredBridge's parent company, rather than cash or a bank guarantee.",
+      "severity": "high",
+      "fix": "Revise the DLG structure to use an acceptable form as specified by RBI, such as a bank guarantee or insurance-backed guarantee, instead of a corporate guarantee from CredBridge's parent company.",
+      "verifier_note": "The RBI paragraph [DLD2025:22(i)] specifies that acceptable forms of DLG include cash, fixed deposits with a lien, or bank guarantees. The product feature describes the DLG as a corporate guarantee from CredBridge's parent company, which is not listed as an acceptable form in the RBI paragraph. Therefore, the feature does something the paragraph explicitly forbids."
+    },
+    {
+      "feature": "default_loss_guarantee (3. Form of DLG)",
+      "rule_id": "DLD2025:26(i)",
+      "issue": "The DLG is to be invoked once a loan has been overdue for 180 days, which exceeds the maximum overdue period of 120 days specified by RBI.",
+      "doc_evidence": "4. Invocation: Coastal Finance will invoke the DLG once a loan has been overdue for 180 days.",
+      "severity": "high",
+      "fix": "Adjust the DLG invocation period to 120 days overdue, as mandated by RBI, to ensure compliance with regulatory timelines.",
+      "verifier_note": "The RBI paragraph specifies that the DLG must be invoked within a maximum overdue period of 120 days. The product feature states that the DLG will be invoked once a loan has been overdue for 180 days, which exceeds the 120-day limit specified in the RBI paragraph. Therefore, the feature does something the paragraph explicitly forbids."
+    },
+    {
+      "feature": "default_loss_guarantee (5. Board policy and due diligence)",
+      "rule_id": "DLD2025:21(i)",
+      "issue": "The product feature does not explicitly mention that the DLG arrangement is backed by an explicit and legally enforceable contract, as required by the RBI directive.",
+      "doc_evidence": "5. Board policy and due diligence: Coastal Finance's Board approved a DLG policy covering eligibility of DLG providers, extent of cover, monitoring and fees. CredBridge gives an auditor-certified declaration of its total DLG outstanding and past default rates at signing and at every renewal.",
+      "severity": "medium",
+      "fix": "Update the product documentation to explicitly mention that the DLG arrangement is backed by a legally enforceable contract, as required by RBI guidelines.",
+      "verifier_note": "The RBI paragraph explicitly requires that DLG arrangements be backed by an explicit and legally enforceable contract. However, the product feature does not mention the existence of such a contract. While the feature describes aspects like the DLG policy, tenor, and disclosure requirements, it does not confirm the presence of a legally enforceable contract between the RE and the DLG provider as mandated by the RBI directive."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "default_loss_guarantee",
+      "rule_id": "DLD2025:23(i)",
+      "issue": "The DLG cover provided by CredBridge is set at 10% of the total amount disbursed in each quarterly portfolio, which exceeds the RBI-mandated cap of 5%.",
+      "doc_evidence": "DLG cover: CredBridge will cover losses up to 10% of the total amount disbursed in each quarterly portfolio.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:23(i)] explicitly states that the total amount of DLG cover on any outstanding portfolio shall not exceed five per cent of the total amount disbursed out of that loan portfolio at any given time. The product feature indicates that CredBridge provides a DLG cover of 10% of the total amount disbursed in each quarterly portfolio, which exceeds the 5% cap specified in the RBI paragraph."
+    },
+    {
+      "feature": "default_loss_guarantee (3. Form of DLG)",
+      "rule_id": "DLD2025:21(i)",
+      "issue": "The DLG arrangement is not explicitly described as being backed by an explicit and legally enforceable contract between the RE and the DLG provider, as required by the RBI guidelines.",
+      "doc_evidence": "3. Form of DLG: The DLG will be given as a corporate guarantee from CredBridge's parent company, rather than cash or a bank guarantee.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature does not mention whether there is an explicit and legally enforceable contract between the RE and the DLG provider. The RBI paragraph explicitly requires such a contract to be in place. Since the feature does not confirm the existence of this contract, the claimed violation is valid."
+    },
+    {
+      "feature": "default_loss_guarantee (3. Form of DLG)",
+      "rule_id": "DLD2025:22(i)",
+      "issue": "The DLG is provided as a corporate guarantee from CredBridge's parent company, which is not one of the acceptable forms of DLG as specified by RBI.",
+      "doc_evidence": "3. Form of DLG: The DLG will be given as a corporate guarantee from CredBridge's parent company, rather than cash or a bank guarantee.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:22(i)] specifies that acceptable forms of DLG include cash, fixed deposits with a lien, or bank guarantees. The product feature describes the DLG as a corporate guarantee from CredBridge's parent company, which is not listed as an acceptable form in the RBI paragraph. Therefore, the feature does something the paragraph explicitly forbids."
+    },
+    {
+      "feature": "default_loss_guarantee (3. Form of DLG)",
+      "rule_id": "DLD2025:26(i)",
+      "issue": "The DLG is to be invoked once a loan has been overdue for 180 days, which exceeds the maximum overdue period of 120 days specified by RBI.",
+      "doc_evidence": "4. Invocation: Coastal Finance will invoke the DLG once a loan has been overdue for 180 days.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph specifies that the DLG must be invoked within a maximum overdue period of 120 days. The product feature states that the DLG will be invoked once a loan has been overdue for 180 days, which exceeds the 120-day limit specified in the RBI paragraph. Therefore, the feature does something the paragraph explicitly forbids."
+    },
+    {
+      "feature": "default_loss_guarantee (5. Board policy and due diligence)",
+      "rule_id": "DLD2025:23(i)",
+      "issue": "The product feature does not mention any cap on the DLG cover, which is required by the RBI directive.",
+      "doc_evidence": "5. Board policy and due diligence: Coastal Finance's Board approved a DLG policy covering eligibility of DLG providers, extent of cover, monitoring and fees. CredBridge gives an auditor-certified declaration of its total DLG outstanding and past default rates at signing and at every renewal.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:23(i)] specifies a cap on DLG cover, requiring that it does not exceed five per cent of the total amount disbursed from the loan portfolio. However, the product feature does not explicitly mention a cap on DLG cover. The claim relies on the absence of such a mention, but the RBI directive does not require the feature to explicitly state the cap if it is already covered by other policies or procedures. Since the feature does not mention the cap, but the claim relies on this omission, the violation is not confirmed."
+    },
+    {
+      "feature": "default_loss_guarantee (5. Board policy and due diligence)",
+      "rule_id": "DLD2025:21(i)",
+      "issue": "The product feature does not explicitly mention that the DLG arrangement is backed by an explicit and legally enforceable contract, as required by the RBI directive.",
+      "doc_evidence": "5. Board policy and due diligence: Coastal Finance's Board approved a DLG policy covering eligibility of DLG providers, extent of cover, monitoring and fees. CredBridge gives an auditor-certified declaration of its total DLG outstanding and past default rates at signing and at every renewal.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly requires that DLG arrangements be backed by an explicit and legally enforceable contract. However, the product feature does not mention the existence of such a contract. While the feature describes aspects like the DLG policy, tenor, and disclosure requirements, it does not confirm the presence of a legally enforceable contract between the RE and the DLG provider as mandated by the RBI directive."
+    },
+    {
+      "feature": "default_loss_guarantee (5. Board policy and due diligence)",
+      "rule_id": "DLD2025:26(ii)",
+      "issue": "The DLG agreement is stated to stay in force for 5 years, which is longer than the longest loan tenor in the portfolio (3 years). However, the RBI directive requires that the DLG agreement period should not be less than the longest tenor of the loan in the underlying loan portfolio. This is not a violation, as the agreement period is longer than required.",
+      "doc_evidence": "6. Tenor: The DLG agreement stays in force for 5 years, longer than the longest loan tenor in the portfolio (3 years).",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:26(ii)] states that the DLG agreement period should not be less than the longest tenor of the loan in the underlying loan portfolio. The product feature indicates that the DLG agreement stays in force for 5 years, which is longer than the longest loan tenor of 3 years. Since the agreement period is longer than required, it complies with the RBI directive."
+    }
+  ],
+  "summary": "The compliance review of the Partnership Term Sheet between Coastal Finance and CredBridge (DLG arrangement) identified several gaps against RBI guidelines. A high-risk finding indicates that the DLG cover is set at 10% of the total amount disbursed in each quarterly portfolio, exceeding the RBI-mandated cap of 5%. Another high-risk issue is that the DLG is provided as a corporate guarantee from CredBridge's parent company, which is not an acceptable form of DLG as per RBI. Additionally, the DLG is to be invoked after 180 days of overdue, which exceeds the RBI-mandated 120-day limit. Medium-risk findings include the lack of explicit mention of an explicit and legally enforceable contract between the RE and the DLG provider, as required by RBI guidelines.",
+  "trace": {
+    "llm_calls": 18,
+    "prompt_tokens": 12374,
+    "output_tokens": 2245,
+    "llm_seconds": 168.8,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 7,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 26,
+    "retrieved": {
+      "0:default_loss_guarantee": [
+        "DLD2025:20(ii)",
+        "DLD2025:23(i)",
+        "DLD2025:25(i)",
+        "DLD2025:23(ii)",
+        "DLD2025:25(ii)",
+        "DLD2025:27(i)",
+        "DLD2025:21(i)",
+        "DLD2025:19(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:16(i)",
+        "DLD2025:9(i)",
+        "DLD2025:17(vi)",
+        "DLD2025:9(iii)",
+        "DLD2025:19(iii)",
+        "DLD2025:13(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:8(i)",
+        "DLD2025:19(i)",
+        "DLD2025:24(i)",
+        "DLD2025:26(ii)"
+      ],
+      "1:default_loss_guarantee (3. Form of DLG)": [
+        "DLD2025:22(i)",
+        "DLD2025:23(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:21(i)",
+        "DLD2025:19(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:26(ii)",
+        "DLD2025:24(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:20(i)",
+        "DLD2025:17(v)",
+        "DLD2025:20(iii)",
+        "DLD2025:18(i)",
+        "DLD2025:23(ii)",
+        "DLD2025:19(i)",
+        "DLD2025:27(i)",
+        "KFS2024:5",
+        "DLD2025:24(iii)",
+        "DLD2025:24(ii)"
+      ],
+      "2:default_loss_guarantee (5. Board policy and due diligence)": [
+        "DLD2025:19(i)",
+        "DLD2025:19(iii)",
+        "DLD2025:19(ii)",
+        "DLD2025:23(i)",
+        "DLD2025:21(i)",
+        "DLD2025:26(ii)",
+        "KFS2024:5",
+        "DLD2025:26(i)",
+        "DLD2025:23(ii)",
+        "DLD2025:18(i)",
+        "DLD2025:17(v)",
+        "DLD2025:25(ii)",
+        "DLD2025:19(iv)",
+        "DLD2025:5(vii)",
+        "DLD2025:27(i)",
+        "DLD2025:25(i)",
+        "KFS2024:6"
+      ],
+      "3:default_loss_guarantee (7. Disclosure)": [
+        "DLD2025:27(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:23(i)",
+        "DLD2025:19(iii)",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:23(ii)",
+        "KFS2024:5",
+        "DLD2025:21(i)",
+        "DLD2025:25(ii)",
+        "DLD2025:8(iv)"
+      ]
+    }
+  },
+  "seconds": 169.1
+}

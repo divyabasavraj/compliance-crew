@@ -1,0 +1,176 @@
+{
+  "system": "crew",
+  "doc_id": "P05_facefin_biometric",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Data Collection and Biometric Authentication",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "Storage of biometric data",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "high",
+      "fix": "Implement secure, encrypted storage solutions within India for biometric data and ensure compliance with data localization laws.",
+      "verifier_note": "The product feature explicitly states that FaceFin stores each customer's face template and fingerprint data on its servers. This constitutes the storage of biometric data. The RBI paragraph [DLD2025:13(iii)] prohibits the storage or collection of biometric data unless allowed under extant statutory guidelines. The feature does not mention that such storage is permitted under any statutory guidelines, and therefore, it violates the paragraph."
+    },
+    {
+      "feature": "Data Collection and Biometric Authentication",
+      "rule_id": "DLD2025:12(ii)",
+      "issue": "No option to deny consent for data collection and use",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "high",
+      "fix": "Introduce an option for borrowers to opt out of data collection and use, ensuring compliance with consent principles under the DPI Act.",
+      "verifier_note": "The product feature describes that FaceFin stores and uses face template and fingerprint data for login and loan approval, and collects and keeps on record personal data such as age, occupation, employer, and monthly income. These actions do not mention providing the borrower with an option to give or deny consent for data collection and use, which is explicitly required by the RBI paragraph. Therefore, the feature fails to comply with the requirement stated in the paragraph."
+    },
+    {
+      "feature": "Data Collection and Biometric Authentication",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "No explicit consent for data collection with audit trail",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "high",
+      "fix": "Mandate explicit consent for data collection, along with an audit trail system to track consent and data usage for regulatory compliance.",
+      "verifier_note": "The product feature describes the collection and storage of face template and fingerprint data for login and loan approval, but it does not explicitly mention obtaining prior and explicit consent from the borrower with an audit trail, as required by the RBI paragraph. Additionally, the feature mentions collecting age, occupation, employer, and monthly income from salary slips, but again, does not state that this was done with explicit consent and an audit trail. Since the RBI paragraph mandates explicit consent and audit trail for data collection, and the feature does not confirm this, it appears to violate the requirement."
+    },
+    {
+      "feature": "Data Hosting and Storage",
+      "rule_id": "DLD2025:13(iv)",
+      "issue": "Data is stored outside India and not brought back within 24 hours of processing.",
+      "doc_evidence": "Data hosting: Our analytics and core lending systems run on a cloud provider's Singapore data centre, chosen for lower cost. A copy of the data is synced to India every quarter.",
+      "severity": "high",
+      "fix": "Ensure all data processing occurs within India, and any data hosted abroad is brought back within 24 hours, in compliance with data localization requirements.",
+      "verifier_note": "The feature states that data is stored in a Singapore data centre and synced to India every quarter. This implies that data is stored outside India and not brought back within 24 hours of processing, which violates the requirement in the RBI paragraph that data processed outside India must be deleted from servers outside India and brought back to India within 24 hours of processing."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Data Collection and Biometric Authentication",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "Storage of biometric data",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature explicitly states that FaceFin stores each customer's face template and fingerprint data on its servers. This constitutes the storage of biometric data. The RBI paragraph [DLD2025:13(iii)] prohibits the storage or collection of biometric data unless allowed under extant statutory guidelines. The feature does not mention that such storage is permitted under any statutory guidelines, and therefore, it violates the paragraph."
+    },
+    {
+      "feature": "Data Collection and Biometric Authentication",
+      "rule_id": "DLD2025:12(ii)",
+      "issue": "No option to deny consent for data collection and use",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes that FaceFin stores and uses face template and fingerprint data for login and loan approval, and collects and keeps on record personal data such as age, occupation, employer, and monthly income. These actions do not mention providing the borrower with an option to give or deny consent for data collection and use, which is explicitly required by the RBI paragraph. Therefore, the feature fails to comply with the requirement stated in the paragraph."
+    },
+    {
+      "feature": "Data Collection and Biometric Authentication",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "No explicit consent for data collection with audit trail",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes the collection and storage of face template and fingerprint data for login and loan approval, but it does not explicitly mention obtaining prior and explicit consent from the borrower with an audit trail, as required by the RBI paragraph. Additionally, the feature mentions collecting age, occupation, employer, and monthly income from salary slips, but again, does not state that this was done with explicit consent and an audit trail. Since the RBI paragraph mandates explicit consent and audit trail for data collection, and the feature does not confirm this, it appears to violate the requirement."
+    },
+    {
+      "feature": "Data Hosting and Storage",
+      "rule_id": "DLD2025:13(iv)",
+      "issue": "Data is stored outside India and not brought back within 24 hours of processing.",
+      "doc_evidence": "Data hosting: Our analytics and core lending systems run on a cloud provider's Singapore data centre, chosen for lower cost. A copy of the data is synced to India every quarter.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature states that data is stored in a Singapore data centre and synced to India every quarter. This implies that data is stored outside India and not brought back within 24 hours of processing, which violates the requirement in the RBI paragraph that data processed outside India must be deleted from servers outside India and brought back to India within 24 hours of processing."
+    }
+  ],
+  "summary": "The compliance review of the product 'FaceFin: One-Look Personal Loans' identified several gaps against the RBI rules. Key findings include the improper storage of biometric data, lack of an option to deny consent for data collection and use, absence of explicit consent with an audit trail, and storage of data outside India without bringing it back within 24 hours of processing. These issues require immediate attention to ensure compliance with the relevant regulations.",
+  "trace": {
+    "llm_calls": 17,
+    "prompt_tokens": 10507,
+    "output_tokens": 1489,
+    "llm_seconds": 108.3,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 4,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 25,
+    "retrieved": {
+      "0:Product Terms and Conditions": [
+        "DLD2025:6(iv)",
+        "KFS2024:5",
+        "DLD2025:12(ii)",
+        "DLD2025:16(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:14(i)",
+        "DLD2025:20(i)",
+        "DLD2025:9(v)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:6(iii)"
+      ],
+      "1:Data Collection and Biometric Authentication": [
+        "DLD2025:13(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:13(iv)",
+        "DLD2025:7(i)",
+        "DLD2025:7(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(iii)",
+        "DLD2025:14(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:12(i)",
+        "KFS2024:4",
+        "KFS2024:6",
+        "DLD2025:9(i)",
+        "KFS2024:7"
+      ],
+      "2:Data Hosting and Storage": [
+        "DLD2025:13(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:13(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:15(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:12(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:8(iii)"
+      ],
+      "3:Consent Management and Data Controls": [
+        "DLD2025:12(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:14(ii)",
+        "DLD2025:13(iv)",
+        "DLD2025:13(iii)"
+      ],
+      "4:Privacy Policy and Transparency": [
+        "DLD2025:14(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:12(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:13(i)",
+        "DLD2025:15(i)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:12(i)",
+        "DLD2025:8(iii)"
+      ]
+    }
+  },
+  "seconds": 108.8
+}

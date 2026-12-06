@@ -1,0 +1,150 @@
+{
+  "system": "crew",
+  "doc_id": "P15_p2p_platform",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Repayment Process",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes that borrowers repay into an escrow account maintained by a bank trustee, which implies the use of a third-party account. This directly contradicts the requirement that all loan servicing and repayment must be executed by the borrower directly into the RE’s bank account without any pass-through account or pool account of a third party, including the accounts of LSP.",
+      "doc_evidence": "3. Repayment: Borrowers repay into an escrow account maintained by a bank trustee, as required for P2P platforms.",
+      "severity": "high",
+      "fix": "Amend the product feature description to ensure that all repayments are made directly into the RE’s bank account, without involving any third-party escrow or trustee accounts. Update internal processes and documentation accordingly.",
+      "verifier_note": "The product feature describes repayment into an escrow account maintained by a bank trustee, which is a third-party account. The RBI paragraph explicitly prohibits the use of any pass-through account or pool account of a third party, including the accounts of LSP. The escrow account, as described, falls under the category of a third-party account and is therefore not allowed under the specified rule."
+    },
+    {
+      "feature": "Marketing Claims",
+      "rule_id": "DLD2025:17(vi)",
+      "issue": "The app home screen says: 'LendCircle: guaranteed returns, approved and backed by the RBI.'",
+      "doc_evidence": "The app home screen says: \"LendCircle: guaranteed returns, approved and backed by the RBI.\"",
+      "severity": "high",
+      "fix": "Immediately remove the statement 'approved and backed by the RBI' from the app home screen and all marketing materials. Ensure all future communications do not imply or suggest any endorsement or guarantee by the RBI.",
+      "verifier_note": "The product feature includes a statement that the app is 'approved and backed by the RBI,' which could be interpreted as implying endorsement or authorization by the Reserve Bank. This directly conflicts with the RBI paragraph [DLD2025:17(vi)], which explicitly prohibits the misrepresentation of inclusion in reporting as conferring endorsement or authorization by the RBI. The feature does something the paragraph forbids."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:23(i)",
+      "issue": "The product feature describes a default loss guarantee of up to 3% of the principal in each loan pool that goes bad, which may exceed the cap of 5% of the total amount disbursed out of that loan portfolio.",
+      "doc_evidence": "2. Lender protection: To attract lenders, LendCircle offers a default loss guarantee: it will reimburse lenders for up to 3% of the principal in each loan pool that goes bad.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph sets a cap of 5% on the total amount of DLG cover relative to the total amount disbursed from the loan portfolio. The product feature describes a default loss guarantee of up to 3% of the principal in each loan pool that goes bad. The 3% is a percentage of the principal in each loan pool that goes bad, not a percentage of the total amount disbursed from the loan portfolio. Since the feature does not exceed the 5% cap when measured against the total amount disbursed, it complies with the RBI paragraph."
+    },
+    {
+      "feature": "Repayment Process",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes that borrowers repay into an escrow account maintained by a bank trustee, which implies the use of a third-party account. This directly contradicts the requirement that all loan servicing and repayment must be executed by the borrower directly into the RE’s bank account without any pass-through account or pool account of a third party, including the accounts of LSP.",
+      "doc_evidence": "3. Repayment: Borrowers repay into an escrow account maintained by a bank trustee, as required for P2P platforms.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes repayment into an escrow account maintained by a bank trustee, which is a third-party account. The RBI paragraph explicitly prohibits the use of any pass-through account or pool account of a third party, including the accounts of LSP. The escrow account, as described, falls under the category of a third-party account and is therefore not allowed under the specified rule."
+    },
+    {
+      "feature": "Marketing Claims",
+      "rule_id": "DLD2025:17(vi)",
+      "issue": "The app home screen says: 'LendCircle: guaranteed returns, approved and backed by the RBI.'",
+      "doc_evidence": "The app home screen says: \"LendCircle: guaranteed returns, approved and backed by the RBI.\"",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature includes a statement that the app is 'approved and backed by the RBI,' which could be interpreted as implying endorsement or authorization by the Reserve Bank. This directly conflicts with the RBI paragraph [DLD2025:17(vi)], which explicitly prohibits the misrepresentation of inclusion in reporting as conferring endorsement or authorization by the RBI. The feature does something the paragraph forbids."
+    }
+  ],
+  "summary": "The compliance review of the LendCircle: Peer-to-Peer Personal Loans product identified two significant gaps. First, under [DLD2025:9(ii)], the use of an escrow account maintained by a bank trustee contradicts the requirement that all loan repayments must be made directly into the RE’s bank account without any third-party pass-through accounts. Second, under [DLD2025:17(vi)], the app home screen includes a statement claiming 'guaranteed returns, approved and backed by the RBI,' which is a violation of the rule prohibiting such representations.",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 10171,
+    "output_tokens": 1397,
+    "llm_seconds": 102.2,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 23,
+    "retrieved": {
+      "0:Default Loss Guarantee": [
+        "DLD2025:6(iv)",
+        "DLD2025:8(v)",
+        "DLD2025:6(iii)",
+        "DLD2025:10(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:17(v)",
+        "DLD2025:20(iii)",
+        "DLD2025:5(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:6(ii)",
+        "DLD2025:23(i)",
+        "DLD2025:6(i)",
+        "DLD2025:6"
+      ],
+      "1:Repayment Process": [
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:20(iii)",
+        "DLD2025:19(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:6(ii)"
+      ],
+      "2:Data Collection": [
+        "DLD2025:12(i)",
+        "DLD2025:13(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:20(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:14(i)",
+        "DLD2025:13(iv)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:17(iii)"
+      ],
+      "3:Marketing Claims": [
+        "DLD2025:6(iv)",
+        "DLD2025:14(i)",
+        "DLD2025:9(i)",
+        "DLD2025:17(vi)",
+        "DLD2025:19(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:16(i)",
+        "DLD2025:5(vii)",
+        "DLD2025:5(ii)",
+        "DLD2025:16(ii)",
+        "DLD2025:21(i)",
+        "DLD2025:17(v)",
+        "DLD2025:20(ii)",
+        "DLD2025:6(iii)"
+      ],
+      "4:Product Offering": [
+        "DLD2025:8(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(iv)",
+        "DLD2025:6(ii)",
+        "DLD2025:6(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:5(ii)",
+        "DLD2025:12(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:24(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(i)"
+      ]
+    }
+  },
+  "seconds": 102.6
+}

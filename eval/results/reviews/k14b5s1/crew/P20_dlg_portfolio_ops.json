@@ -1,0 +1,180 @@
+{
+  "system": "crew",
+  "doc_id": "P20_dlg_portfolio_ops",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "DLG Invocation and Reinstatement",
+      "rule_id": "DLD2025:24(iv)",
+      "issue": "The product feature allows for the reinstatement of the DLG after recovery of funds, which is explicitly prohibited by RBI guidelines.",
+      "doc_evidence": "When Meridian later recovers money from a loan on which DLG was invoked, the recovered amount is used to top the DLG back up to its original level.",
+      "severity": "high",
+      "fix": "Revise the product feature to explicitly prohibit reinstatement of the DLG after recovery of funds, aligning with RBI guidelines.",
+      "verifier_note": "The product feature allows for the reinstatement of the DLG after recovery of funds, which directly contradicts the RBI paragraph that explicitly states that once the DLG amount is invoked by the RE, it shall not be reinstated, including through loan recovery."
+    },
+    {
+      "feature": "Borrower Account Treatment",
+      "rule_id": "DLD2025:24(ii)",
+      "issue": "The product feature states that 'Meridian marks the borrower's outstanding as reduced by the invoked amount.' This directly contradicts the requirement in [DLD2025:24(ii)] that 'the amount of DLG invoked shall not be set off against the underlying individual loans, i.e. the liability of the borrowers in respect of the underlying loan shall remain unaffected.'",
+      "doc_evidence": "Once DLG is invoked for a loan, Meridian marks the borrower's outstanding as reduced by the invoked amount.",
+      "severity": "high",
+      "fix": "Amend the product documentation to ensure that the DLG invoked amount is not set off against the underlying individual loans, preserving the borrower's liability as per RBI guidelines.",
+      "verifier_note": "The product feature describes a process where invoking DLG results in the borrower's outstanding being reduced, which effectively sets off the DLG amount against the underlying loan. This directly contradicts the requirement in [DLD2025:24(ii)] that the DLG amount shall not be set off against the underlying individual loans, and that the borrower's liability remains unaffected."
+    },
+    {
+      "feature": "DLG Agreement Tenor",
+      "rule_id": "DLD2025:26(ii)",
+      "issue": "The DLG agreement tenor is 12 months, while the loans in the portfolio have tenors of up to 24 months. This violates the requirement that the DLG agreement period must not be less than the longest tenor of the loan in the underlying portfolio.",
+      "doc_evidence": "4. Tenor: The DLG agreement runs for 12 months, while loans in the portfolio have tenors of up to 24 months.",
+      "severity": "high",
+      "fix": "Adjust the DLG agreement tenor to be at least 24 months, matching the longest tenor of the loans in the portfolio, to comply with RBI requirements.",
+      "verifier_note": "The RBI paragraph requires that the DLG agreement period must not be less than the longest tenor of the loans in the underlying portfolio. The product feature states that the DLG agreement runs for 12 months, while the loans in the portfolio have tenors of up to 24 months. This means the DLG agreement period is shorter than the longest loan tenor in the portfolio, which violates the requirement."
+    },
+    {
+      "feature": "Disclosure Requirements",
+      "rule_id": "DLD2025:27(i)",
+      "issue": "The product feature does not fully comply with the requirement that LSPs must publish the total number of portfolios and the respective amount of each portfolio on which DLG has been offered. The feature only mentions that PayNest publishes the number of DLG portfolios and the amount covered once every quarter, but does not specify that the 'respective amount of each portfolio' is disclosed.",
+      "doc_evidence": "PayNest publishes the number of DLG portfolios and the amount covered on its website once every quarter.",
+      "severity": "medium",
+      "fix": "Update the disclosure feature to explicitly mention the 'respective amount of each portfolio' on which DLG has been offered, in addition to the total number of portfolios and total amount.",
+      "verifier_note": "The RBI paragraph requires LSPs to publish the 'total number of portfolios' and the 'respective amount of each portfolio' on which DLG has been offered. The product feature only mentions that PayNest publishes the 'number of DLG portfolios' and the 'amount covered', but does not specify that the 'respective amount of each portfolio' is disclosed. This omission means the feature does not fully comply with the requirement."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Default Loss Guarantee (DLG) Coverage",
+      "rule_id": "DLD2025:23(i)",
+      "issue": "The DLG cover provided by PayNest is 4% of each quarterly portfolio, but the RBI mandates that the total DLG cover on any outstanding portfolio shall not exceed five per cent of the total amount disbursed out of that loan portfolio at any given time. This feature may comply, but the description does not clarify whether the 4% is applied to the total disbursed amount or the quarterly portfolio, which could potentially lead to a violation if the quarterly portfolio is not representative of the total disbursed amount.",
+      "doc_evidence": "Cover: PayNest provides DLG cover of 4% of each quarterly portfolio as a bank guarantee in favour of Meridian Finance.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The paragraph specifies that the DLG cover on any outstanding portfolio must not exceed five percent of the total amount disbursed out of that loan portfolio at any given time. The product feature states that PayNest provides DLG cover of 4% of each quarterly portfolio as a bank guarantee. However, the feature does not explicitly clarify whether the 4% is applied to the total disbursed amount or the quarterly portfolio. The claimed violation points out that the description may not clarify this, which could potentially lead to a violation if the quarterly portfolio is not representative of the total disbursed amount. Since the feature does not confirm whether the 4% is applied to the total disbursed amount, it is not clear whether it complies with the RBI requirement. Therefore, the potential for a violation exists due to ambiguity in the feature description."
+    },
+    {
+      "feature": "DLG Invocation and Reinstatement",
+      "rule_id": "DLD2025:24(iv)",
+      "issue": "The product feature allows for the reinstatement of the DLG after recovery of funds, which is explicitly prohibited by RBI guidelines.",
+      "doc_evidence": "When Meridian later recovers money from a loan on which DLG was invoked, the recovered amount is used to top the DLG back up to its original level.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature allows for the reinstatement of the DLG after recovery of funds, which directly contradicts the RBI paragraph that explicitly states that once the DLG amount is invoked by the RE, it shall not be reinstated, including through loan recovery."
+    },
+    {
+      "feature": "Borrower Account Treatment",
+      "rule_id": "DLD2025:24(ii)",
+      "issue": "The product feature states that 'Meridian marks the borrower's outstanding as reduced by the invoked amount.' This directly contradicts the requirement in [DLD2025:24(ii)] that 'the amount of DLG invoked shall not be set off against the underlying individual loans, i.e. the liability of the borrowers in respect of the underlying loan shall remain unaffected.'",
+      "doc_evidence": "Once DLG is invoked for a loan, Meridian marks the borrower's outstanding as reduced by the invoked amount.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a process where invoking DLG results in the borrower's outstanding being reduced, which effectively sets off the DLG amount against the underlying loan. This directly contradicts the requirement in [DLD2025:24(ii)] that the DLG amount shall not be set off against the underlying individual loans, and that the borrower's liability remains unaffected."
+    },
+    {
+      "feature": "DLG Agreement Tenor",
+      "rule_id": "DLD2025:26(ii)",
+      "issue": "The DLG agreement tenor is 12 months, while the loans in the portfolio have tenors of up to 24 months. This violates the requirement that the DLG agreement period must not be less than the longest tenor of the loan in the underlying portfolio.",
+      "doc_evidence": "4. Tenor: The DLG agreement runs for 12 months, while loans in the portfolio have tenors of up to 24 months.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the DLG agreement period must not be less than the longest tenor of the loans in the underlying portfolio. The product feature states that the DLG agreement runs for 12 months, while the loans in the portfolio have tenors of up to 24 months. This means the DLG agreement period is shorter than the longest loan tenor in the portfolio, which violates the requirement."
+    },
+    {
+      "feature": "Disclosure Requirements",
+      "rule_id": "DLD2025:27(i)",
+      "issue": "The product feature does not fully comply with the requirement that LSPs must publish the total number of portfolios and the respective amount of each portfolio on which DLG has been offered. The feature only mentions that PayNest publishes the number of DLG portfolios and the amount covered once every quarter, but does not specify that the 'respective amount of each portfolio' is disclosed.",
+      "doc_evidence": "PayNest publishes the number of DLG portfolios and the amount covered on its website once every quarter.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires LSPs to publish the 'total number of portfolios' and the 'respective amount of each portfolio' on which DLG has been offered. The product feature only mentions that PayNest publishes the 'number of DLG portfolios' and the 'amount covered', but does not specify that the 'respective amount of each portfolio' is disclosed. This omission means the feature does not fully comply with the requirement."
+    }
+  ],
+  "summary": "The compliance review of the DLG Operations Manual for Meridian Finance x PayNest identified several gaps against the RBI guidelines. A high-risk issue was found under [DLD2025:24(iv)] regarding the reinstatement of the DLG after fund recovery, which is explicitly prohibited. Another high-risk issue was identified under [DLD2025:24(ii)], where the product incorrectly reduces the borrower's outstanding liability by the invoked DLG amount, contrary to RBI guidelines. A third high-risk issue was found under [DLD2025:26(ii)], as the DLG agreement tenor of 12 months is shorter than the maximum loan tenor of 24 months in the portfolio. A medium-risk issue was identified under [DLD2025:27(i)], where the product does not fully disclose the respective amount of each portfolio on which DLG has been offered, as required.",
+  "trace": {
+    "llm_calls": 18,
+    "prompt_tokens": 10422,
+    "output_tokens": 2094,
+    "llm_seconds": 155.4,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 5,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 25,
+    "retrieved": {
+      "0:Default Loss Guarantee (DLG) Coverage": [
+        "DLD2025:23(i)",
+        "DLD2025:23(ii)",
+        "DLD2025:21(i)",
+        "DLD2025:27(i)",
+        "DLD2025:22(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:19(ii)",
+        "DLD2025:5(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:15(i)",
+        "DLD2025:24(i)",
+        "DLD2025:25(i)",
+        "DLD2025:19(i)"
+      ],
+      "1:DLG Invocation and Reinstatement": [
+        "DLD2025:26(i)",
+        "DLD2025:25(ii)",
+        "DLD2025:19(iii)",
+        "DLD2025:26(ii)",
+        "DLD2025:21(i)",
+        "DLD2025:24(iii)",
+        "DLD2025:20(i)",
+        "DLD2025:24(iv)",
+        "DLD2025:19(i)",
+        "DLD2025:24(ii)",
+        "DLD2025:23(i)"
+      ],
+      "2:Borrower Account Treatment": [
+        "DLD2025:24(ii)",
+        "DLD2025:25(ii)",
+        "DLD2025:24(iii)",
+        "DLD2025:24(iv)",
+        "DLD2025:23(i)",
+        "DLD2025:26(i)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:11(i)",
+        "DLD2025:19(iii)",
+        "DLD2025:9(iii)",
+        "DLD2025:17(iv)"
+      ],
+      "3:DLG Agreement Tenor": [
+        "DLD2025:26(ii)",
+        "DLD2025:23(ii)",
+        "KFS2024:5",
+        "DLD2025:23(i)",
+        "DLD2025:27(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:24(iii)",
+        "DLD2025:25(i)",
+        "DLD2025:24(ii)",
+        "DLD2025:24(i)"
+      ],
+      "4:Disclosure Requirements": [
+        "DLD2025:27(i)",
+        "DLD2025:19(iii)",
+        "DLD2025:23(i)",
+        "DLD2025:21(i)",
+        "DLD2025:25(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:5(vi)",
+        "DLD2025:17(v)",
+        "DLD2025:24(iv)",
+        "DLD2025:5(iv)",
+        "DLD2025:23(ii)",
+        "DLD2025:20(ii)"
+      ]
+    }
+  },
+  "seconds": 155.7
+}

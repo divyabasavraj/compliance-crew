@@ -1,0 +1,138 @@
+{
+  "system": "crew",
+  "doc_id": "P21_dla_reporting",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "cims_reporting",
+      "rule_id": "DLD2025:17(i)",
+      "issue": "The product feature indicates that the three partner LSP apps are not reported on the RBI CIMS portal because they belong to the partners. However, the RBI paragraph explicitly states that the regulated entity (RE) must report all DLAs deployed or joined by them, whether their own or those of the LSPs, on the CIMS portal. This includes DLAs of LSPs.",
+      "doc_evidence": "Only the bank's own app, Vasant Loans, has been reported on the RBI CIMS portal. The three partner LSP apps are not reported because they belong to the partners.",
+      "severity": "high",
+      "fix": "Immediately report all DLAs, including those belonging to LSPs, on the RBI CIMS portal as required under DLD2025:17(i).",
+      "verifier_note": "The RBI paragraph explicitly requires the RE to report all DLAs deployed or joined by them, whether their own or those of the LSPs, on the CIMS portal. The product feature states that the three partner LSP apps are not reported because they belong to the partners, which directly contradicts the requirement in the RBI paragraph. The RE is required to report all DLAs, regardless of ownership, and the failure to do so constitutes a violation."
+    },
+    {
+      "feature": "new_app",
+      "rule_id": "DLD2025:17(ii)",
+      "issue": "The bank has added a new LSP (StudyCash) to its digital lending ecosystem, but it will only update its records at the next annual review, which may be more than a year after the app went live.",
+      "doc_evidence": "3. New app: A fourth partner app, StudyCash, went live last month. The bank will add it to its records at the next annual review.",
+      "severity": "medium",
+      "fix": "Update the records of the new LSP (StudyCash) in the digital lending ecosystem immediately, rather than waiting for the next annual review.",
+      "verifier_note": "The RBI paragraph requires that the bank update its list of DLAs as and when additional DLAs are deployed. The feature states that the bank will add the new app (StudyCash) to its records at the next annual review, which may be more than a year after deployment. This delayed update does not comply with the requirement to update 'as and when' DLAs are deployed."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "cims_reporting",
+      "rule_id": "DLD2025:17(i)",
+      "issue": "The product feature indicates that the three partner LSP apps are not reported on the RBI CIMS portal because they belong to the partners. However, the RBI paragraph explicitly states that the regulated entity (RE) must report all DLAs deployed or joined by them, whether their own or those of the LSPs, on the CIMS portal. This includes DLAs of LSPs.",
+      "doc_evidence": "Only the bank's own app, Vasant Loans, has been reported on the RBI CIMS portal. The three partner LSP apps are not reported because they belong to the partners.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly requires the RE to report all DLAs deployed or joined by them, whether their own or those of the LSPs, on the CIMS portal. The product feature states that the three partner LSP apps are not reported because they belong to the partners, which directly contradicts the requirement in the RBI paragraph. The RE is required to report all DLAs, regardless of ownership, and the failure to do so constitutes a violation."
+    },
+    {
+      "feature": "new_app",
+      "rule_id": "DLD2025:17(ii)",
+      "issue": "The bank has added a new LSP (StudyCash) to its digital lending ecosystem, but it will only update its records at the next annual review, which may be more than a year after the app went live.",
+      "doc_evidence": "3. New app: A fourth partner app, StudyCash, went live last month. The bank will add it to its records at the next annual review.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the bank update its list of DLAs as and when additional DLAs are deployed. The feature states that the bank will add the new app (StudyCash) to its records at the next annual review, which may be more than a year after deployment. This delayed update does not comply with the requirement to update 'as and when' DLAs are deployed."
+    }
+  ],
+  "summary": "The compliance review of the digital apps used by Vasant Bank identified two issues. First, there is a high-severity gap related to the reporting of three partner LSP apps on the RBI CIMS portal, as the bank is not reporting them despite RBI regulations requiring all DLAs, including those of LSPs, to be reported. Second, a medium-severity issue was found regarding the delayed update of records for the newly added LSP (StudyCash), which will only be reflected in the next annual review, potentially more than a year after the app went live.",
+  "trace": {
+    "llm_calls": 15,
+    "prompt_tokens": 9617,
+    "output_tokens": 1246,
+    "llm_seconds": 92.6,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 2,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 22,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(v)",
+        "DLD2025:6(iv)",
+        "KFS2024:4",
+        "DLD2025:5(ii)",
+        "KFS2024:7",
+        "DLD2025:8(ii)"
+      ],
+      "1:grievance_redressal": [
+        "DLD2025:8(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:11(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:27(ii)",
+        "DLD2025:27(i)",
+        "DLD2025:11(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:14(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:17(i)"
+      ],
+      "2:apps": [
+        "DLD2025:9(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:9(iii)",
+        "DLD2025:5(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:12(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:17(vi)",
+        "DLD2025:17(i)",
+        "DLD2025:5(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:16(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:6",
+        "DLD2025:6(i)",
+        "DLD2025:24(iv)"
+      ],
+      "3:cims_reporting": [
+        "DLD2025:17(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:17(vii)",
+        "DLD2025:17(v)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:17(iii)",
+        "DLD2025:27(i)",
+        "DLD2025:17(vi)"
+      ],
+      "4:new_app": [
+        "DLD2025:12(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:27(ii)",
+        "KFS2024:6",
+        "DLD2025:19(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:17(ii)",
+        "DLD2025:5(i)",
+        "DLD2025:5(iv)",
+        "DLD2025:29(i)",
+        "DLD2025:5(iii)",
+        "DLD2025:6(iii)"
+      ]
+    }
+  },
+  "seconds": 93.1
+}

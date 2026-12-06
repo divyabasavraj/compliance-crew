@@ -1,0 +1,162 @@
+{
+  "system": "crew",
+  "doc_id": "P04_kisanflex_agri",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature describes that the credit is disbursed into the bank account of the agri-input dealer, not the borrower (farmer). According to RBI's directions, loan disbursal should be made into the bank account of the borrower, except in specific cases where it is directly into the end-beneficiary's account. Here, the end-beneficiary is the farmer, but the disbursement is made to the agri-input dealer, which may not be the end-beneficiary as per the farmer's perspective.",
+      "doc_evidence": "Credit is paid directly into the bank account of the agri-input dealer when the farmer buys inputs, against an invoice uploaded in the app.",
+      "severity": "high",
+      "fix": "Amend the product feature to ensure that loan disbursements are made directly into the borrower's (farmer's) bank account, unless it is explicitly determined that the agri-input dealer is the end-beneficiary as per RBI guidelines.",
+      "verifier_note": "The product feature describes a disbursement made to the agri-input dealer, not directly to the borrower (farmer) or the end-beneficiary (farmer). According to RBI's directions, disbursement should be made into the borrower's account or directly into the end-beneficiary's account. Since the agri-input dealer is not the borrower or the end-beneficiary (farmer), this disbursement violates the RBI paragraph."
+    },
+    {
+      "feature": "repayment",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes repayment into a pooled collection account run by AgriNext (the LSP), which is then swept to the RE (Godavari Rural Bank) every Friday. This violates the requirement that all loan servicing and repayment must be executed directly into the RE’s bank account without any pass-through account or pool account of a third party, including the LSP.",
+      "doc_evidence": "3. Repayment collection: To make repayment easy in villages, farmers repay into a pooled collection account run by AgriNext, which sweeps the money to Godavari Rural Bank every Friday.",
+      "severity": "high",
+      "fix": "Revise the repayment process to ensure that all repayments are directly credited to the RE's (Godavari Rural Bank) bank account, eliminating the use of any pooled or pass-through accounts operated by the LSP (AgriNext).",
+      "verifier_note": "The product feature describes the use of a pooled collection account run by AgriNext (the LSP), which is a third party. This directly contradicts the RBI paragraph [DLD2025:9(ii)], which explicitly prohibits the use of any pass-through account or pool account of a third party, including the LSP, for loan servicing and repayment. The feature does not mention any exception that would allow such an arrangement."
+    },
+    {
+      "feature": "recovery",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The product feature allows AgriNext to deduct its 5% recovery fee from the cash collected before depositing the rest into the farmer's loan account. This implies that the LSP (AgriNext) is charging the borrower directly through the recovery proceeds, which is explicitly prohibited by the RBI guidelines.",
+      "doc_evidence": "AgriNext deducts its 5% recovery fee from the cash collected before depositing the rest.",
+      "severity": "high",
+      "fix": "Discontinue the practice of allowing the LSP (AgriNext) to deduct any fees directly from recovery proceeds. Ensure that all recovery processes are conducted without any third-party deductions, and that the full amount is credited to the borrower's loan account as per RBI directions.",
+      "verifier_note": "The RBI paragraph [DLD2025:9(iv)] prohibits LSPs from charging fees to borrowers directly and requires that such fees be paid directly by the RE (Rural Enterprise) and not collected from borrowers. The product feature allows AgriNext (the LSP) to deduct a 5% recovery fee from the cash collected from the borrower before depositing the rest into the farmer's loan account. This implies that the fee is being collected directly from the borrower, which violates the RBI guideline."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature describes that the credit is disbursed into the bank account of the agri-input dealer, not the borrower (farmer). According to RBI's directions, loan disbursal should be made into the bank account of the borrower, except in specific cases where it is directly into the end-beneficiary's account. Here, the end-beneficiary is the farmer, but the disbursement is made to the agri-input dealer, which may not be the end-beneficiary as per the farmer's perspective.",
+      "doc_evidence": "Credit is paid directly into the bank account of the agri-input dealer when the farmer buys inputs, against an invoice uploaded in the app.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a disbursement made to the agri-input dealer, not directly to the borrower (farmer) or the end-beneficiary (farmer). According to RBI's directions, disbursement should be made into the borrower's account or directly into the end-beneficiary's account. Since the agri-input dealer is not the borrower or the end-beneficiary (farmer), this disbursement violates the RBI paragraph."
+    },
+    {
+      "feature": "repayment",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes repayment into a pooled collection account run by AgriNext (the LSP), which is then swept to the RE (Godavari Rural Bank) every Friday. This violates the requirement that all loan servicing and repayment must be executed directly into the RE’s bank account without any pass-through account or pool account of a third party, including the LSP.",
+      "doc_evidence": "3. Repayment collection: To make repayment easy in villages, farmers repay into a pooled collection account run by AgriNext, which sweeps the money to Godavari Rural Bank every Friday.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes the use of a pooled collection account run by AgriNext (the LSP), which is a third party. This directly contradicts the RBI paragraph [DLD2025:9(ii)], which explicitly prohibits the use of any pass-through account or pool account of a third party, including the LSP, for loan servicing and repayment. The feature does not mention any exception that would allow such an arrangement."
+    },
+    {
+      "feature": "recovery",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The product feature allows AgriNext to deduct its 5% recovery fee from the cash collected before depositing the rest into the farmer's loan account. This implies that the LSP (AgriNext) is charging the borrower directly through the recovery proceeds, which is explicitly prohibited by the RBI guidelines.",
+      "doc_evidence": "AgriNext deducts its 5% recovery fee from the cash collected before depositing the rest.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:9(iv)] prohibits LSPs from charging fees to borrowers directly and requires that such fees be paid directly by the RE (Rural Enterprise) and not collected from borrowers. The product feature allows AgriNext (the LSP) to deduct a 5% recovery fee from the cash collected from the borrower before depositing the rest into the farmer's loan account. This implies that the fee is being collected directly from the borrower, which violates the RBI guideline."
+    }
+  ],
+  "summary": "The compliance review of the KisanFlex: Crop Input Credit for Farmers product has identified three high-severity gaps against RBI's DLD2025 guidelines. First, the credit is disbursed into the agri-input dealer's account rather than the borrower's (farmer's) account, which may not meet the requirement for direct disbursement to the end-beneficiary. Second, repayments are collected into a pooled account managed by the LSP (AgriNext) before being transferred to the RE (Godavari Rural Bank), violating the rule that repayments must be made directly into the RE's account. Third, the LSP is allowed to deduct a recovery fee directly from the collected cash, which is prohibited under RBI guidelines.",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 11155,
+    "output_tokens": 1645,
+    "llm_seconds": 127.9,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 24,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:29(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:7(ii)",
+        "DLD2025:6(iv)",
+        "DLD2025:8(v)",
+        "DLD2025:20(ii)",
+        "DLD2025:24(ii)"
+      ],
+      "1:repayment": [
+        "DLD2025:9(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:6(ii)",
+        "DLD2025:12(ii)",
+        "DLD2025:12(iii)",
+        "KFS2024:6"
+      ],
+      "2:recovery": [
+        "DLD2025:9(v)",
+        "DLD2025:26(i)",
+        "DLD2025:8(v)",
+        "DLD2025:9(iv)",
+        "KFS2024:7",
+        "DLD2025:5(v)",
+        "DLD2025:24(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(iii)",
+        "DLD2025:17(vi)",
+        "DLD2025:10(ii)",
+        "DLD2025:5(i)",
+        "DLD2025:8(iii)",
+        "KFS2024:5",
+        "DLD2025:27(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:6(i)",
+        "DLD2025:11(i)",
+        "DLD2025:7(i)"
+      ],
+      "3:credit_bureau_reporting": [
+        "DLD2025:16(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:17(i)",
+        "DLD2025:29(i)",
+        "DLD2025:17(v)",
+        "DLD2025:17(iii)",
+        "KFS2024:6",
+        "DLD2025:17(ii)",
+        "DLD2025:17(vii)",
+        "DLD2025:17(vi)"
+      ],
+      "4:1. Product": [
+        "DLD2025:16(ii)",
+        "DLD2025:6(iv)",
+        "DLD2025:10(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:20(i)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:9(i)",
+        "KFS2024:5",
+        "DLD2025:29(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:20(iii)",
+        "DLD2025:8(iii)"
+      ]
+    }
+  },
+  "seconds": 128.2
+}

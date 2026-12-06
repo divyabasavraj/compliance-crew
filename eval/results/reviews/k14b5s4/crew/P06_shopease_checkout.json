@@ -1,0 +1,255 @@
+{
+  "system": "crew",
+  "doc_id": "P06_shopease_checkout",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Credit Bureau Reporting",
+      "rule_id": "DLD2025:16(ii)",
+      "issue": "The product feature explicitly states that Coastal Finance does not report small, short-term deferred payments (such as those under ShopEase PayLater) to credit information companies, which directly contradicts the RBI directive that such structured digital lending products involving short-term deferred payments must be reported to CICs by the RE (Coastal Finance).",
+      "doc_evidence": "Because these are small, short-term deferred payments, Coastal Finance does not report them to credit information companies. Only loans above ₹25,000 or longer than 6 months are reported.",
+      "severity": "high",
+      "fix": "Amend the product feature to ensure that all structured digital lending products, including short-term deferred payments, are reported to credit information companies as required by RBI directives.",
+      "verifier_note": "The RBI paragraph explicitly requires that structured digital lending products involving short-term deferred payments must be reported to CICs by the RE (Coastal Finance). The product feature explicitly states that Coastal Finance does not report small, short-term deferred payments, which directly contradicts the RBI directive."
+    },
+    {
+      "feature": "Fees",
+      "rule_id": "KFS2024:8",
+      "issue": "The product feature describes that a monthly 'account maintenance fee' of ₹49 will be added to the bill automatically for active users, even though this fee is not mentioned in the KFS. This violates the requirement that any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent.",
+      "doc_evidence": "ShopEase later plans to add a monthly \"account maintenance fee\" of ₹49 for active users; this is not in the KFS and will be added to the bill automatically.",
+      "severity": "high",
+      "fix": "Remove the automatic monthly 'account maintenance fee' from the product feature or include it in the KFS with explicit borrower consent as required by the guidelines.",
+      "verifier_note": "The feature describes a fee (₹49 monthly 'account maintenance fee') that is not mentioned in the KFS and will be added to the bill automatically. According to the RBI paragraph [KFS2024:8], any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent. The feature does not mention that explicit consent will be obtained for this fee, and instead states that it will be added automatically. This violates the requirement stated in the RBI paragraph."
+    },
+    {
+      "feature": "Marketing",
+      "rule_id": "DLD2025:17(vi)",
+      "issue": "The marketing materials claim that ShopEase PayLater is an 'RBI-approved credit app', which could be misinterpreted as implying RBI's endorsement or authorization of the app.",
+      "doc_evidence": "App store listing and ads say: \"ShopEase PayLater: an RBI-approved credit app.\"",
+      "severity": "medium",
+      "fix": "Revise marketing materials to avoid any language that may imply RBI endorsement or authorization of the app.",
+      "verifier_note": "The marketing materials claim that ShopEase PayLater is an 'RBI-approved credit app', which could be misinterpreted as implying RBI's endorsement or authorization of the app. This directly conflicts with the RBI paragraph [DLD2025:17(vi)], which explicitly prohibits the misrepresentation of inclusion in reporting as conferring RBI endorsement or authorization. The feature explicitly uses language that could be seen as implying RBI approval or endorsement, thus violating the paragraph."
+    },
+    {
+      "feature": "Cooling-off Period",
+      "rule_id": "DLD2025:10(i)",
+      "issue": "The product feature states that shoppers can cancel within 2 days of purchase by paying back the principal with no extra charge. However, the RBI paragraph requires that the cooling-off period be determined by the Board of the RE (Rooking Entity) in their loan policy, and that the period not be less than one day. The product does not specify that the cooling-off period is determined by the RE's loan policy, which may be a compliance gap.",
+      "doc_evidence": "5. Cooling-off: Shoppers who change their mind can cancel within 2 days of purchase by paying back the principal with no extra charge.",
+      "severity": "medium",
+      "fix": "Update the product feature to explicitly state that the cooling-off period is determined by the RE's loan policy, in accordance with RBI requirements.",
+      "verifier_note": "The RBI paragraph requires that the cooling-off period be determined by the Board of the RE in their loan policy, and that the period not be less than one day. The product feature states a fixed 2-day cooling-off period without mentioning that it is determined by the RE's loan policy. While the 2-day period satisfies the minimum requirement of one day, the feature does not indicate that the RE's loan policy determines the cooling-off period, which is a requirement under the RBI paragraph."
+    },
+    {
+      "feature": "Data Sharing",
+      "rule_id": "DLD2025:12(ii)",
+      "issue": "The product feature does not provide the borrower with an option to give or deny consent for the use of specific data or restrict disclosure to third parties. The data sharing occurs automatically upon acceptance of the app's terms of use, without an explicit option for the borrower to consent or deny.",
+      "doc_evidence": "6. Data sharing: Purchase and repayment history is shared with ShopEase's advertising partners to show personalised offers. Users are not asked separately; this is covered by accepting the app's terms of use.",
+      "severity": "medium",
+      "fix": "Introduce an explicit option within the app's terms of use for borrowers to consent or deny data sharing with third parties.",
+      "verifier_note": "The feature does not provide the borrower with an option to give or deny consent for the use of specific data or restrict disclosure to third parties. Instead, data sharing occurs automatically upon acceptance of the app's terms of use, without explicit consent or an opt-out mechanism."
+    },
+    {
+      "feature": "Data Sharing",
+      "rule_id": "DLD2025:12(iv)",
+      "issue": "The product feature shares personal information with third parties (advertising partners) without obtaining explicit consent from the borrower, except for cases where such sharing is required by statutory or regulatory requirements. The sharing is covered by accepting the app's terms of use, which does not constitute explicit consent as required by the RBI guidelines.",
+      "doc_evidence": "6. Data sharing: Purchase and repayment history is shared with ShopEase's advertising partners to show personalised offers. Users are not asked separately; this is covered by accepting the app's terms of use.",
+      "severity": "medium",
+      "fix": "Obtain explicit borrower consent for sharing personal data with third parties, such as advertising partners, through a separate consent mechanism rather than relying solely on the terms of use.",
+      "verifier_note": "The product feature shares personal information with third parties (advertising partners) without obtaining explicit consent from the user. According to the RBI paragraph, explicit consent is required before sharing personal information with any third party, except in cases required by statutory or regulatory requirements. The feature relies on acceptance of the app's terms of use, which does not constitute explicit consent as required by the RBI guidelines."
+    },
+    {
+      "feature": "Data Sharing",
+      "rule_id": "DLD2025:12(iii)",
+      "issue": "The product feature does not disclose the purpose of obtaining borrowers’ consent at each stage of the interface. The sharing of purchase and repayment history with advertising partners is not explicitly disclosed as a purpose during the data collection or sharing process.",
+      "doc_evidence": "6. Data sharing: Purchase and repayment history is shared with ShopEase's advertising partners to show personalised offers. Users are not asked separately; this is covered by accepting the app's terms of use.",
+      "severity": "medium",
+      "fix": "Clearly disclose the purpose of data collection and sharing at each stage of the user interface, including the sharing of purchase and repayment history with advertising partners.",
+      "verifier_note": "The RBI paragraph requires that the purpose of obtaining borrowers’ consent be disclosed at each stage of the interface. The product feature describes that data sharing with advertising partners occurs as part of accepting the app's terms of use, but it does not explicitly mention that the purpose of sharing purchase and repayment history is disclosed at each stage of the interface. The feature relies on the terms of use, but does not confirm that the specific purpose of sharing this data is explicitly disclosed at each interface stage, as required by the paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Credit Bureau Reporting",
+      "rule_id": "DLD2025:16(ii)",
+      "issue": "The product feature explicitly states that Coastal Finance does not report small, short-term deferred payments (such as those under ShopEase PayLater) to credit information companies, which directly contradicts the RBI directive that such structured digital lending products involving short-term deferred payments must be reported to CICs by the RE (Coastal Finance).",
+      "doc_evidence": "Because these are small, short-term deferred payments, Coastal Finance does not report them to credit information companies. Only loans above ₹25,000 or longer than 6 months are reported.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly requires that structured digital lending products involving short-term deferred payments must be reported to CICs by the RE (Coastal Finance). The product feature explicitly states that Coastal Finance does not report small, short-term deferred payments, which directly contradicts the RBI directive."
+    },
+    {
+      "feature": "Fees",
+      "rule_id": "KFS2024:8",
+      "issue": "The product feature describes that a monthly 'account maintenance fee' of ₹49 will be added to the bill automatically for active users, even though this fee is not mentioned in the KFS. This violates the requirement that any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent.",
+      "doc_evidence": "ShopEase later plans to add a monthly \"account maintenance fee\" of ₹49 for active users; this is not in the KFS and will be added to the bill automatically.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature describes a fee (₹49 monthly 'account maintenance fee') that is not mentioned in the KFS and will be added to the bill automatically. According to the RBI paragraph [KFS2024:8], any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent. The feature does not mention that explicit consent will be obtained for this fee, and instead states that it will be added automatically. This violates the requirement stated in the RBI paragraph."
+    },
+    {
+      "feature": "Marketing",
+      "rule_id": "DLD2025:17(vi)",
+      "issue": "The marketing materials claim that ShopEase PayLater is an 'RBI-approved credit app', which could be misinterpreted as implying RBI's endorsement or authorization of the app.",
+      "doc_evidence": "App store listing and ads say: \"ShopEase PayLater: an RBI-approved credit app.\"",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The marketing materials claim that ShopEase PayLater is an 'RBI-approved credit app', which could be misinterpreted as implying RBI's endorsement or authorization of the app. This directly conflicts with the RBI paragraph [DLD2025:17(vi)], which explicitly prohibits the misrepresentation of inclusion in reporting as conferring RBI endorsement or authorization. The feature explicitly uses language that could be seen as implying RBI approval or endorsement, thus violating the paragraph."
+    },
+    {
+      "feature": "Cooling-off Period",
+      "rule_id": "DLD2025:10(i)",
+      "issue": "The product feature states that shoppers can cancel within 2 days of purchase by paying back the principal with no extra charge. However, the RBI paragraph requires that the cooling-off period be determined by the Board of the RE (Rooking Entity) in their loan policy, and that the period not be less than one day. The product does not specify that the cooling-off period is determined by the RE's loan policy, which may be a compliance gap.",
+      "doc_evidence": "5. Cooling-off: Shoppers who change their mind can cancel within 2 days of purchase by paying back the principal with no extra charge.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the cooling-off period be determined by the Board of the RE in their loan policy, and that the period not be less than one day. The product feature states a fixed 2-day cooling-off period without mentioning that it is determined by the RE's loan policy. While the 2-day period satisfies the minimum requirement of one day, the feature does not indicate that the RE's loan policy determines the cooling-off period, which is a requirement under the RBI paragraph."
+    },
+    {
+      "feature": "Data Sharing",
+      "rule_id": "DLD2025:12(ii)",
+      "issue": "The product feature does not provide the borrower with an option to give or deny consent for the use of specific data or restrict disclosure to third parties. The data sharing occurs automatically upon acceptance of the app's terms of use, without an explicit option for the borrower to consent or deny.",
+      "doc_evidence": "6. Data sharing: Purchase and repayment history is shared with ShopEase's advertising partners to show personalised offers. Users are not asked separately; this is covered by accepting the app's terms of use.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature does not provide the borrower with an option to give or deny consent for the use of specific data or restrict disclosure to third parties. Instead, data sharing occurs automatically upon acceptance of the app's terms of use, without explicit consent or an opt-out mechanism."
+    },
+    {
+      "feature": "Data Sharing",
+      "rule_id": "DLD2025:12(iv)",
+      "issue": "The product feature shares personal information with third parties (advertising partners) without obtaining explicit consent from the borrower, except for cases where such sharing is required by statutory or regulatory requirements. The sharing is covered by accepting the app's terms of use, which does not constitute explicit consent as required by the RBI guidelines.",
+      "doc_evidence": "6. Data sharing: Purchase and repayment history is shared with ShopEase's advertising partners to show personalised offers. Users are not asked separately; this is covered by accepting the app's terms of use.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature shares personal information with third parties (advertising partners) without obtaining explicit consent from the user. According to the RBI paragraph, explicit consent is required before sharing personal information with any third party, except in cases required by statutory or regulatory requirements. The feature relies on acceptance of the app's terms of use, which does not constitute explicit consent as required by the RBI guidelines."
+    },
+    {
+      "feature": "Data Sharing",
+      "rule_id": "DLD2025:12(iii)",
+      "issue": "The product feature does not disclose the purpose of obtaining borrowers’ consent at each stage of the interface. The sharing of purchase and repayment history with advertising partners is not explicitly disclosed as a purpose during the data collection or sharing process.",
+      "doc_evidence": "6. Data sharing: Purchase and repayment history is shared with ShopEase's advertising partners to show personalised offers. Users are not asked separately; this is covered by accepting the app's terms of use.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the purpose of obtaining borrowers’ consent be disclosed at each stage of the interface. The product feature describes that data sharing with advertising partners occurs as part of accepting the app's terms of use, but it does not explicitly mention that the purpose of sharing purchase and repayment history is disclosed at each stage of the interface. The feature relies on the terms of use, but does not confirm that the specific purpose of sharing this data is explicitly disclosed at each interface stage, as required by the paragraph."
+    },
+    {
+      "feature": "Product Overview",
+      "rule_id": "DLD2025:6(iv)",
+      "issue": "The product feature describes that ShopEase earns a merchant discount from sellers, which may imply that the LSP is promoting its own interests or influencing the display of loan offers in a way that could be perceived as biased or deceptive, even if not explicitly stated.",
+      "doc_evidence": "Product: Shoppers can split purchases of ₹1,000 to ₹25,000 into 3 interest-free monthly payments. ShopEase earns a merchant discount from sellers.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph prohibits the LSP from promoting or pushing a product of a particular RE, including through deceptive patterns. However, the product feature describes a merchant discount earned by ShopEase, which is a business model and does not directly relate to the display or ranking of loan offers. The feature does not mention anything about influencing the display of loan offers or using dark patterns. The claim relies on an implication that is not explicitly stated in the product feature and is not confirmed by the feature text."
+    }
+  ],
+  "summary": "The compliance review of ShopEase PayLater identified several issues against RBI guidelines. A high-risk issue was found regarding the non-reporting of short-term deferred payments to credit information companies, which violates DLD2025:16(ii). Another high-risk issue involves the automatic imposition of an account maintenance fee not mentioned in the KFS, violating KFS2024:8. Medium-risk issues include misrepresentation of RBI approval in marketing materials, lack of clarity on the cooling-off period, absence of explicit consent options for data use, and insufficient disclosure of data sharing purposes with third parties, all of which are in violation of DLD2025:17(vi), DLD2025:10(i), DLD2025:12(ii), DLD2025:12(iv), and DLD2025:12(iii), respectively.",
+  "trace": {
+    "llm_calls": 23,
+    "prompt_tokens": 14957,
+    "output_tokens": 2916,
+    "llm_seconds": 202.5,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 8,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 32,
+    "retrieved": {
+      "0:Credit Bureau Reporting": [
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "KFS2024:10",
+        "KFS2024:8",
+        "DLD2025:9(iv)",
+        "DLD2025:17(v)",
+        "DLD2025:17(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:29(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:19(ii)"
+      ],
+      "1:Fees": [
+        "DLD2025:10(ii)",
+        "KFS2024:5",
+        "KFS2024:8",
+        "DLD2025:6(iii)",
+        "DLD2025:9(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:10(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(iv)",
+        "KFS2024:7",
+        "DLD2025:8(ii)",
+        "DLD2025:27(ii)",
+        "DLD2025:8(iii)",
+        "KFS2024:6",
+        "DLD2025:7(ii)",
+        "DLD2025:9(iv)"
+      ],
+      "2:Marketing": [
+        "DLD2025:17(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:17(vi)",
+        "DLD2025:17(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:17(vii)",
+        "DLD2025:8(iv)",
+        "DLD2025:7(ii)",
+        "DLD2025:9(i)"
+      ],
+      "3:Cooling-off Period": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:11(iv)",
+        "KFS2024:5",
+        "DLD2025:15(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(v)",
+        "KFS2024:7",
+        "DLD2025:13(iv)",
+        "KFS2024:10",
+        "DLD2025:9(iv)",
+        "DLD2025:13(ii)"
+      ],
+      "4:Data Sharing": [
+        "DLD2025:6(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:6(iv)",
+        "DLD2025:9(v)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:5(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:12(i)",
+        "DLD2025:13(i)"
+      ],
+      "5:Product Overview": [
+        "DLD2025:6(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:27(ii)",
+        "DLD2025:25(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:6",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:10(ii)",
+        "DLD2025:10(i)",
+        "DLD2025:20(iii)"
+      ]
+    }
+  },
+  "seconds": 203.1
+}

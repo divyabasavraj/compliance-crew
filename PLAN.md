@@ -53,7 +53,7 @@ Product doc ─▶ Orchestrator ─┬─▶ Researcher ──▶ RBI corpus (hy
 5. ✅ **Benchmark:** 32 synthetic product docs, 68 planted violations, 5 clean docs; dev split P01–P12, held-out test split P13–P32 (`bench/`)
 6. ✅ **Evaluation:** single vs multi vs multi + Verifier, v1 vs v2, per split, with per-agent miss attribution (`eval/eval_review.py`). Held-out test: crew 0.78 recall / 0.45 precision vs single 0.71 / 0.27
 7. ✅ **Guardrails + security layer** (`src/compliance_crew/security/`, `eval/eval_security.py`, `eval/eval_attacks_e2e.py`): the five checkpoints in section 8. Reuse PatchPilot's input/context/output guards and attack sets; build new: agent-to-agent message checks, per-agent tool allow-lists, Guardian agent, Indian PII masking, audit log
-8. **Ship:** FastAPI + web UI, expose ComplianceCrew as an **MCP tool** with API-key access behind the same input checks (section 8.7), deploy a demo, README with architecture diagram and results table, blog post
+8. ✅ **Ship:** FastAPI + web UI, expose ComplianceCrew as an **MCP tool** with API-key access behind the same input checks (section 8.7), deploy a demo, README with architecture diagram and results table, blog post
 
 ## 7. Evaluation metrics
 - Violation recall (caught / planted)
@@ -170,6 +170,6 @@ Be ready for: "What was harder about securing agents than a single pipeline?" An
 - [x] LLM provider: local Qwen3 8B via Ollama; Gemini/Groq free tier as backup
 - [x] Orchestration framework: plain Python
 - [x] First RBI domain: digital lending (DLD 2025 + KFS 2024); KYC / PPI / payment aggregators later if time allows
-- [ ] Deployment target for the demo. Free CPU hosting is too slow for an 8B crew (~3.5 min/review on M5). Options: Gemini/Groq-backed live demo (synthetic docs only), precomputed reports, or both
+- [x] Deployment target for the demo: a static Hugging Face Space (free; Docker Spaces on free CPU now need a paid plan) showing the real crew reviews of all 32 benchmark docs, plus the input check and PII masker running in the visitor's browser via Pyodide (2026-10-22). Live full reviews would need a server and an LLM key; left as an option.
 - [x] Bigger model for the Gap Analyst: Qwen3 14B (all agents) on Kaggle T4×2, 2026-10-21. Test split vs an 8B control on the same hardware: precision 0.46 → 0.62, false alarms 36 → 20, recall 0.76 → 0.80 (+2, near noise), 1.5× slower. Gap Analyst misses 6 → 1, retrieval misses 3 → 6. Retrieval is the bottleneck now
-- [ ] Retrieval for the 14B crew: check whether a larger k, or more fixed per-section queries, gets back P13-a, P16-b, P25-a (found with 8B queries, lost with 14B queries)
+- [x] Retrieval for the 14B crew: v3 fixed per-section searches at k=10 plus a two-tier pool, so the cap never drops a model-written query's hits. P13-a, P16-b, P25-a back in the pool; 14B test recall 0.80 → 0.90 (2026-10-22/28). Six repeat runs (2026-11-08): 0.89 ± 0.03 recall, 0.76 ± 0.05 precision.

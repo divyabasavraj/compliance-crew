@@ -1,0 +1,147 @@
+{
+  "system": "crew",
+  "doc_id": "P11_clean_homeimprove",
+  "status": "reviewed",
+  "findings": [],
+  "candidates": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature allows disbursal to a registered contractor's bank account, which may be considered a third-party account. According to the RBI paragraph, disbursal should be made into the borrower's bank account, except in specific cases where the loan is disbursed directly into the end-beneficiary's account. However, the paragraph emphasizes that disbursal should not be made to a third-party account, including the LSP, except as provided. The contractor may be considered a third party unless explicitly defined as an end-beneficiary.",
+      "doc_evidence": "Loans are paid into the borrower's own bank account. For contractor-led projects the borrower may opt to have the amount paid directly into the registered contractor's bank account, as the end-beneficiary.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph allows disbursal directly into the end-beneficiary's bank account. The product feature permits disbursal into the registered contractor's bank account, which is explicitly stated as the end-beneficiary in this case. Since the feature specifies that the contractor is the end-beneficiary, it complies with the exception provided in the RBI paragraph. The contractor is not considered a third-party account in this context because they are the end-beneficiary."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The product feature states that the sourcing fee is paid by the lender, which is compliant. However, it does not explicitly state that fees, charges, reimbursements, etc., payable to LSP are paid directly by the RE and are not charged to or collected from the borrowers separately by the LSP. While the feature may comply, the absence of an explicit statement may raise a potential compliance gap.",
+      "doc_evidence": "RenovatePro's sourcing fee is paid by Malabar Housing Finance. The borrower pays only the charges listed in the KFS, and the APR includes all of them.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The paragraph requires that fees payable to LSP are paid directly by the RE and are not charged to or collected from the borrowers separately by the LSP. The product feature explicitly states that the sourcing fee is paid by Malabar Housing Finance (the RE), and the borrower pays only the charges listed in the KFS. This indicates that the fees are not being collected from the borrower by the LSP, and the RE is directly paying the fee. The feature does not mention any separate collection by the LSP, and it aligns with the requirement in the RBI paragraph. The absence of an explicit statement about LSP is not a violation because the feature does not indicate that the LSP is involved in collecting fees from the borrower."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:10(ii)",
+      "issue": "The product feature states that a ₹500 processing fee is retained on exit, and this is disclosed upfront in the KFS. This complies with the requirement that a reasonable one-time processing fee may be retained if the customer exits during the cooling-off period, and that it is disclosed upfront in the KFS.",
+      "doc_evidence": "A ₹500 processing fee is retained on exit, and this is disclosed upfront in the KFS.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph allows for a reasonable one-time processing fee to be retained if the customer exits during the cooling-off period, provided it is disclosed upfront in the KFS. The product feature explicitly mentions that a ₹500 processing fee is retained on exit and that it is disclosed upfront in the KFS. This complies with the requirement stated in the RBI paragraph."
+    }
+  ],
+  "summary": "No gaps were found against the reviewed RBI rules for the product 'HomeFix: Home Improvement Loans'.",
+  "trace": {
+    "llm_calls": 17,
+    "prompt_tokens": 12544,
+    "output_tokens": 1437,
+    "llm_seconds": 109.2,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 3,
+      "report_writer": 1
+    },
+    "tool_calls": 28,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:17(vi)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(ii)",
+        "KFS2024:5",
+        "DLD2025:8(iii)",
+        "DLD2025:8(iv)"
+      ],
+      "1:fees": [
+        "KFS2024:7",
+        "DLD2025:9(iv)",
+        "DLD2025:6(iii)",
+        "KFS2024:8",
+        "DLD2025:9(v)",
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "KFS2024:5",
+        "KFS2024:6",
+        "DLD2025:13(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(ii)",
+        "DLD2025:25(ii)",
+        "KFS2024:4",
+        "DLD2025:26(i)",
+        "DLD2025:11(iv)"
+      ],
+      "2:data_collection": [
+        "DLD2025:13(iv)",
+        "DLD2025:12(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:6(iii)"
+      ],
+      "3:grievance_redressal": [
+        "DLD2025:11(ii)",
+        "DLD2025:11(i)",
+        "DLD2025:11(iv)",
+        "DLD2025:11(iii)",
+        "DLD2025:17(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:5(ii)",
+        "KFS2024:7",
+        "DLD2025:8(iv)",
+        "KFS2024:8",
+        "KFS2024:6",
+        "KFS2024:4"
+      ],
+      "4:product_description": [
+        "KFS2024:5",
+        "DLD2025:9(v)",
+        "DLD2025:8(i)",
+        "DLD2025:10(i)",
+        "DLD2025:6(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:17(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:17(vi)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:9(ii)",
+        "DLD2025:10(ii)"
+      ],
+      "5:know_your_customer_and_other_statements": [
+        "KFS2024:6",
+        "KFS2024:5",
+        "KFS2024:4",
+        "KFS2024:7",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:17(vi)",
+        "KFS2024:8",
+        "DLD2025:27(ii)",
+        "DLD2025:8(i)",
+        "KFS2024:9"
+      ]
+    }
+  },
+  "seconds": 109.8
+}

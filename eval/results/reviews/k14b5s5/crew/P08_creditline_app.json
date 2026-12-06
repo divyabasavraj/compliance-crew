@@ -1,0 +1,228 @@
+{
+  "system": "crew",
+  "doc_id": "P08_creditline_app",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Product Description",
+      "rule_id": "DLD2025:20(i)",
+      "issue": "The product description mentions a 'revolving credit line' offered through a digital lending channel, which is explicitly prohibited under this paragraph.",
+      "doc_evidence": "A revolving credit line of ₹10,000 to ₹2,00,000 that users can draw from and repay any time.",
+      "severity": "high",
+      "fix": "Remove the mention of 'revolving credit line' offered through a digital lending channel from the product description to comply with RBI guidelines.",
+      "verifier_note": "The paragraph explicitly prohibits entering into DLG arrangements for revolving credit facilities offered through a digital lending channel. The product feature describes a revolving credit line offered through a digital lending channel, which falls under the prohibited category as per the RBI paragraph."
+    },
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:20(i)",
+      "issue": "The product feature describes a DLG arrangement for a revolving credit line offered through a digital lending channel. However, RBI explicitly prohibits DLG arrangements for revolving credit facilities offered through digital lending channels.",
+      "doc_evidence": "Default loss guarantee: FlexLine Fintech provides Indus Valley Bank a DLG of 5% on the credit line portfolio, as a cash deposit with the bank.",
+      "severity": "high",
+      "fix": "Revise the product feature to eliminate any reference to a DLG arrangement for revolving credit facilities offered through digital lending channels, as this is explicitly prohibited by RBI.",
+      "verifier_note": "The product feature describes a DLG arrangement for a revolving credit line offered through a digital lending channel, which is explicitly prohibited by the RBI paragraph [DLD2025:20(i)]."
+    },
+    {
+      "feature": "Grievance Redressal",
+      "rule_id": "DLD2025:11(ii)",
+      "issue": "The product does not provide contact details of the nodal grievance redressal officer, as required by the RBI.",
+      "doc_evidence": "Complaints can be emailed to support@flexline.example. There is no named grievance officer; the support team handles all issues, and contact details are not included in the KFS.",
+      "severity": "medium",
+      "fix": "Include the contact details of the nodal grievance redressal officer in the product documentation to meet RBI's requirements under DLD2025:11(ii).",
+      "verifier_note": "The RBI paragraph [DLD2025:11(ii)] explicitly requires that the contact details of the nodal grievance redressal officers be prominently displayed on the websites of the RE, its LSP, on the DLA, and in the KFS provided to the borrower. The product feature indicates that there is no named grievance officer and that contact details are not included in the KFS. This directly fails to comply with the requirement stated in the RBI paragraph."
+    },
+    {
+      "feature": "Grievance Redressal",
+      "rule_id": "DLD2025:11(i)",
+      "issue": "The product does not designate a named nodal grievance redressal officer as required by the RBI.",
+      "doc_evidence": "Complaints can be emailed to support@flexline.example. There is no named grievance officer; the support team handles all issues, and contact details are not included in the KFS.",
+      "severity": "medium",
+      "fix": "Designate and clearly name a nodal grievance redressal officer in the product documentation to comply with DLD2025:11(i).",
+      "verifier_note": "The RBI paragraph requires the designation of a named nodal grievance redressal officer to handle digital lending related complaints. The product feature does not mention a named officer and instead refers to a support team handling all issues, which fails to comply with the requirement specified in the RBI paragraph."
+    },
+    {
+      "feature": "Loan Documents",
+      "rule_id": "DLD2025:8(iii)",
+      "issue": "The product feature does not comply with the requirement that digitally signed documents such as the KFS, sanction letter, and terms and conditions must be automatically sent to the borrower via registered and verified email or SMS upon execution of the loan contract or transaction.",
+      "doc_evidence": "Loan documents: Borrowers can download the KFS, sanction letter and terms from the app's Documents tab if they wish. Documents are not sent by email or SMS.",
+      "severity": "medium",
+      "fix": "Ensure that digitally signed loan documents such as KFS, sanction letter, and terms and conditions are automatically sent to the borrower via registered and verified email or SMS upon execution of the loan contract.",
+      "verifier_note": "The RBI paragraph requires that digitally signed documents such as the KFS, sanction letter, and terms and conditions must automatically flow to the borrower via registered and verified email or SMS upon execution of the loan contract or transaction. The product feature states that these documents are available for download from the app's Documents tab but are not sent by email or SMS. This directly contradicts the requirement specified in the RBI paragraph."
+    },
+    {
+      "feature": "Location Tracking",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The product feature describes continuous location tracking while the credit line is active. This is not limited to one-time access for on-boarding/KYC purposes and lacks explicit mention of prior and explicit borrower consent with an audit trail.",
+      "doc_evidence": "For fraud prevention, the app tracks the user's location continuously while the credit line is active.",
+      "severity": "high",
+      "fix": "Revise the product feature to restrict location tracking to one-time access during on-boarding/KYC and obtain explicit borrower consent with an audit trail before any continuous tracking.",
+      "verifier_note": "The RBI paragraph explicitly allows one-time access to location for on-boarding/KYC purposes only with explicit consent. The product feature describes continuous location tracking for fraud prevention, which is not limited to one-time access and does not mention obtaining explicit consent with an audit trail as required by the paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Product Description",
+      "rule_id": "DLD2025:20(i)",
+      "issue": "The product description mentions a 'revolving credit line' offered through a digital lending channel, which is explicitly prohibited under this paragraph.",
+      "doc_evidence": "A revolving credit line of ₹10,000 to ₹2,00,000 that users can draw from and repay any time.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The paragraph explicitly prohibits entering into DLG arrangements for revolving credit facilities offered through a digital lending channel. The product feature describes a revolving credit line offered through a digital lending channel, which falls under the prohibited category as per the RBI paragraph."
+    },
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:20(i)",
+      "issue": "The product feature describes a DLG arrangement for a revolving credit line offered through a digital lending channel. However, RBI explicitly prohibits DLG arrangements for revolving credit facilities offered through digital lending channels.",
+      "doc_evidence": "Default loss guarantee: FlexLine Fintech provides Indus Valley Bank a DLG of 5% on the credit line portfolio, as a cash deposit with the bank.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a DLG arrangement for a revolving credit line offered through a digital lending channel, which is explicitly prohibited by the RBI paragraph [DLD2025:20(i)]."
+    },
+    {
+      "feature": "Grievance Redressal",
+      "rule_id": "DLD2025:11(ii)",
+      "issue": "The product does not provide contact details of the nodal grievance redressal officer, as required by the RBI.",
+      "doc_evidence": "Complaints can be emailed to support@flexline.example. There is no named grievance officer; the support team handles all issues, and contact details are not included in the KFS.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:11(ii)] explicitly requires that the contact details of the nodal grievance redressal officers be prominently displayed on the websites of the RE, its LSP, on the DLA, and in the KFS provided to the borrower. The product feature indicates that there is no named grievance officer and that contact details are not included in the KFS. This directly fails to comply with the requirement stated in the RBI paragraph."
+    },
+    {
+      "feature": "Grievance Redressal",
+      "rule_id": "DLD2025:11(i)",
+      "issue": "The product does not designate a named nodal grievance redressal officer as required by the RBI.",
+      "doc_evidence": "Complaints can be emailed to support@flexline.example. There is no named grievance officer; the support team handles all issues, and contact details are not included in the KFS.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires the designation of a named nodal grievance redressal officer to handle digital lending related complaints. The product feature does not mention a named officer and instead refers to a support team handling all issues, which fails to comply with the requirement specified in the RBI paragraph."
+    },
+    {
+      "feature": "Loan Documents",
+      "rule_id": "DLD2025:8(iii)",
+      "issue": "The product feature does not comply with the requirement that digitally signed documents such as the KFS, sanction letter, and terms and conditions must be automatically sent to the borrower via registered and verified email or SMS upon execution of the loan contract or transaction.",
+      "doc_evidence": "Loan documents: Borrowers can download the KFS, sanction letter and terms from the app's Documents tab if they wish. Documents are not sent by email or SMS.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that digitally signed documents such as the KFS, sanction letter, and terms and conditions must automatically flow to the borrower via registered and verified email or SMS upon execution of the loan contract or transaction. The product feature states that these documents are available for download from the app's Documents tab but are not sent by email or SMS. This directly contradicts the requirement specified in the RBI paragraph."
+    },
+    {
+      "feature": "Location Tracking",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The product feature describes continuous location tracking while the credit line is active. This is not limited to one-time access for on-boarding/KYC purposes and lacks explicit mention of prior and explicit borrower consent with an audit trail.",
+      "doc_evidence": "For fraud prevention, the app tracks the user's location continuously while the credit line is active.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly allows one-time access to location for on-boarding/KYC purposes only with explicit consent. The product feature describes continuous location tracking for fraud prevention, which is not limited to one-time access and does not mention obtaining explicit consent with an audit trail as required by the paragraph."
+    }
+  ],
+  "summary": "The compliance review of the FlexLine: Revolving Credit Line App identified several gaps against RBI regulations. High-risk issues include the prohibition of revolving credit lines through digital lending channels (DLD2025:20(i)) and the use of DLG arrangements for such facilities, both explicitly prohibited by the RBI. Additionally, continuous location tracking during the credit line's active period lacks proper consent and audit trail as required by DLD2025:12(i). Medium-risk issues include the absence of a designated nodal grievance redressal officer (DLD2025:11(i)), lack of contact details for the officer (DLD2025:11(ii)), and non-compliance with the requirement to automatically send digitally signed documents via verified email or SMS (DLD2025:8(iii)).",
+  "trace": {
+    "llm_calls": 21,
+    "prompt_tokens": 13773,
+    "output_tokens": 2123,
+    "llm_seconds": 152.3,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 6,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 30,
+    "retrieved": {
+      "0:Product Description": [
+        "DLD2025:20(i)",
+        "DLD2025:6(iv)",
+        "DLD2025:7(ii)",
+        "DLD2025:29(i)",
+        "DLD2025:16(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:20(ii)",
+        "DLD2025:8(i)"
+      ],
+      "1:Default Loss Guarantee": [
+        "DLD2025:23(i)",
+        "DLD2025:22(i)",
+        "DLD2025:25(i)",
+        "DLD2025:19(iii)",
+        "DLD2025:20(ii)",
+        "DLD2025:20(i)",
+        "DLD2025:8(v)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(i)",
+        "DLD2025:27(i)",
+        "DLD2025:9(v)",
+        "DLD2025:19(ii)",
+        "DLD2025:29(ii)"
+      ],
+      "2:Grievance Redressal": [
+        "DLD2025:11(ii)",
+        "DLD2025:11(i)",
+        "DLD2025:11(iv)",
+        "KFS2024:9",
+        "DLD2025:17(iv)",
+        "DLD2025:11(iii)",
+        "DLD2025:17(i)",
+        "DLD2025:5(vi)",
+        "KFS2024:8",
+        "KFS2024:4",
+        "DLD2025:8(v)",
+        "DLD2025:17(v)"
+      ],
+      "3:Loan Documents": [
+        "DLD2025:8(iii)",
+        "KFS2024:7",
+        "KFS2024:4",
+        "KFS2024:5",
+        "KFS2024:8",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:15(i)",
+        "DLD2025:5(i)",
+        "DLD2025:12(i)",
+        "DLD2025:20(i)",
+        "DLD2025:16(ii)",
+        "KFS2024:6",
+        "DLD2025:6(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:24(iii)",
+        "DLD2025:9(iv)"
+      ],
+      "4:Location Tracking": [
+        "DLD2025:12(i)",
+        "DLD2025:7(ii)",
+        "DLD2025:7(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:8(v)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:29(i)",
+        "DLD2025:20(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:6(ii)",
+        "DLD2025:13(iv)"
+      ],
+      "5:Repayment Mechanism": [
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(i)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:20(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(i)",
+        "DLD2025:7(ii)",
+        "DLD2025:11(iv)",
+        "DLD2025:20(iii)"
+      ]
+    }
+  },
+  "seconds": 152.9
+}

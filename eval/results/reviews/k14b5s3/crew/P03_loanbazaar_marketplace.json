@@ -1,0 +1,142 @@
+{
+  "system": "crew",
+  "doc_id": "P03_loanbazaar_marketplace",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:6(iv)",
+      "issue": "The product feature describes that the offer from FastLend NBFC, which pays LoanBazaar the highest commission, is pinned at the top with a 'Best for you' badge and is pre-selected, which may be considered as promoting a particular RE's product, thereby violating the requirement for unbiased and objective content display.",
+      "doc_evidence": "Recommended lender: The offer from FastLend NBFC, which pays LoanBazaar the highest commission, is pinned at the top with a \"Best for you\" badge and is pre-selected, so the borrower only has to press Continue.",
+      "severity": "high",
+      "fix": "Remove the 'Best for you' badge and pre-selection of FastLend NBFC's offer. Ensure all offers are displayed in a neutral and unbiased manner without any preferential treatment.",
+      "verifier_note": "The product feature describes that the offer from FastLend NBFC is pinned at the top with a 'Best for you' badge and is pre-selected. This constitutes promoting a particular RE's product, which is explicitly forbidden by the paragraph. The paragraph allows ranking based on a publicly pre-disclosed metric, but this feature does not mention such a metric and instead appears to be influenced by commission, which is not disclosed as a publicly pre-disclosed metric. Therefore, the feature is promoting a particular product in a way that is not allowed."
+    },
+    {
+      "feature": "transparency_and_disclosure",
+      "rule_id": "DLD2025:6(iii)",
+      "issue": "The APR and penal charges are not shown on the offer card, which is required to enable borrowers to make a fair comparison between various offers.",
+      "doc_evidence": "To keep the screen simple, the APR and penal charges are not shown on the card; borrowers can find them in the KFS after they choose an offer.",
+      "severity": "high",
+      "fix": "Display the APR and penal charges prominently on the offer card to ensure transparency and enable borrowers to make informed decisions.",
+      "verifier_note": "The RBI paragraph requires that the digital view of loan offers include APR and penal charges (if applicable) to enable fair comparison between offers. The product feature states that these details are not shown on the offer card, but are instead available in the KFS after the borrower chooses an offer. This omission prevents borrowers from making a fair comparison between offers at the initial viewing stage, as required by the paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:6(iv)",
+      "issue": "The product feature describes that the offer from FastLend NBFC, which pays LoanBazaar the highest commission, is pinned at the top with a 'Best for you' badge and is pre-selected, which may be considered as promoting a particular RE's product, thereby violating the requirement for unbiased and objective content display.",
+      "doc_evidence": "Recommended lender: The offer from FastLend NBFC, which pays LoanBazaar the highest commission, is pinned at the top with a \"Best for you\" badge and is pre-selected, so the borrower only has to press Continue.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes that the offer from FastLend NBFC is pinned at the top with a 'Best for you' badge and is pre-selected. This constitutes promoting a particular RE's product, which is explicitly forbidden by the paragraph. The paragraph allows ranking based on a publicly pre-disclosed metric, but this feature does not mention such a metric and instead appears to be influenced by commission, which is not disclosed as a publicly pre-disclosed metric. Therefore, the feature is promoting a particular product in a way that is not allowed."
+    },
+    {
+      "feature": "grievance_redressal",
+      "rule_id": "DLD2025:8(iv)",
+      "issue": "The feature does not explicitly mention that the LSPs (LoanBazaar) have links to the RE's website where further information about the loan products, the lender, the LSP, particulars of customer care, link to Sachet Portal, privacy policies, etc. can be accessed by the borrower.",
+      "doc_evidence": "Each lender's website lists LoanBazaar as an LSP, describes what LoanBazaar does for it, and links to the RBI Complaint Management System and Sachet portal. LoanBazaar's app links to each lender's website.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that each lender's website lists LoanBazaar as an LSP and provides a description of what LoanBazaar does for the lender. It also mentions that LoanBazaar's app links to each lender's website. The RBI paragraph requires that LSPs have links to the RE's website, which contains specific details such as loan products, DLAs, customer care information, links to CMS and Sachet Portal, and privacy policies. While the feature does not explicitly state that LoanBazaar's website has links to the RE's website, it does mention that LoanBazaar's app links to the lender's website, which may be interpreted as fulfilling the requirement if the lender's website is considered the RE's website. However, since the feature does not explicitly confirm that LoanBazaar's website has a link to the RE's website, the claimed violation could be considered valid based on the lack of explicit confirmation."
+    },
+    {
+      "feature": "transparency_and_disclosure",
+      "rule_id": "DLD2025:6(iii)",
+      "issue": "The APR and penal charges are not shown on the offer card, which is required to enable borrowers to make a fair comparison between various offers.",
+      "doc_evidence": "To keep the screen simple, the APR and penal charges are not shown on the card; borrowers can find them in the KFS after they choose an offer.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the digital view of loan offers include APR and penal charges (if applicable) to enable fair comparison between offers. The product feature states that these details are not shown on the offer card, but are instead available in the KFS after the borrower chooses an offer. This omission prevents borrowers from making a fair comparison between offers at the initial viewing stage, as required by the paragraph."
+    }
+  ],
+  "summary": "The compliance review of LoanBazaar: Personal Loan Marketplace identified two high-priority findings. First, the product feature that pins the offer from FastLend NBFC, which pays the highest commission, at the top with a 'Best for you' badge and pre-selects it may be considered as promoting a particular regulated entity's (RE's) product, thereby violating the requirement for unbiased and objective content display under DLD2025:6(iv). Second, the APR and penal charges are not displayed on the offer card, which is necessary to enable borrowers to make a fair comparison between various offers, as required under DLD2025:6(iii).",
+  "trace": {
+    "llm_calls": 14,
+    "prompt_tokens": 10185,
+    "output_tokens": 1554,
+    "llm_seconds": 112.3,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 20,
+    "retrieved": {
+      "0:data_collection": [
+        "DLD2025:6(iii)",
+        "DLD2025:6(ii)",
+        "DLD2025:6(i)",
+        "DLD2025:7(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:10(i)",
+        "DLD2025:6(iv)",
+        "DLD2025:8(v)",
+        "DLD2025:14(i)",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:9(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:15(i)",
+        "KFS2024:5",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:7(ii)",
+        "DLD2025:17(iv)",
+        "DLD2025:5(vi)"
+      ],
+      "1:grievance_redressal": [
+        "DLD2025:8(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:27(i)",
+        "DLD2025:17(i)",
+        "DLD2025:16(i)",
+        "DLD2025:14(i)",
+        "DLD2025:5(i)",
+        "DLD2025:11(iv)",
+        "DLD2025:27(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:6(ii)"
+      ],
+      "2:transparency_and_disclosure": [
+        "DLD2025:6(iii)",
+        "KFS2024:6",
+        "KFS2024:8",
+        "KFS2024:4",
+        "DLD2025:6(iv)",
+        "DLD2025:8(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:14(i)",
+        "KFS2024:7",
+        "DLD2025:29(i)",
+        "DLD2025:9(iv)",
+        "KFS2024:5",
+        "DLD2025:6(ii)"
+      ],
+      "3:algorithmic_bias_and_fairness": [
+        "DLD2025:6(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:8(v)",
+        "KFS2024:4",
+        "DLD2025:6(i)",
+        "DLD2025:15(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:7(i)",
+        "DLD2025:23(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:19(i)",
+        "DLD2025:16(i)"
+      ]
+    }
+  },
+  "seconds": 112.9
+}

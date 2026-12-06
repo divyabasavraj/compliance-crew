@@ -1,0 +1,163 @@
+{
+  "system": "crew",
+  "doc_id": "P25_lsp_onboarding",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Partner Onboarding and Arrangement",
+      "rule_id": "DLD2025:5(i)",
+      "issue": "The arrangement between Ganga Finance and FastFunds is not based on a contractual agreement, as no written contract has been signed.",
+      "doc_evidence": "The two sides agreed the terms on a call and will start lending next week; no written contract has been signed.",
+      "severity": "high",
+      "fix": "Sign a comprehensive written contract with FastFunds outlining the terms of the partnership, responsibilities, compliance obligations, and data handling procedures.",
+      "verifier_note": "The RBI paragraph [DLD2025:5(i)] explicitly requires that digital lending involving a LSP must be carried out under a contractual agreement between the RE and the LSP. The product feature clearly states that no written contract has been signed between Ganga Finance and FastFunds, which directly violates the requirement outlined in the RBI paragraph."
+    },
+    {
+      "feature": "Partner Onboarding and Arrangement",
+      "rule_id": "DLD2025:5(ii)",
+      "issue": "Ganga Finance did not conduct enhanced due diligence on FastFunds, including reviewing their technology, data privacy policies, or past conduct.",
+      "doc_evidence": "Ganga Finance did not review FastFunds' technology, data privacy policies or past conduct before agreeing, because FastFunds is a well-known brand.",
+      "severity": "high",
+      "fix": "Conduct enhanced due diligence on FastFunds, including a review of their technology infrastructure, data privacy policies, and past compliance and conduct records.",
+      "verifier_note": "The RBI paragraph [DLD2025:5(ii)] requires REs to conduct enhanced due diligence before entering into an agreement with a LSP, taking into account various factors including technical capabilities, data privacy policies, and past conduct. The product feature explicitly states that Ganga Finance did not review FastFunds' technology, data privacy policies, or past conduct before agreeing, which directly contradicts the requirement set forth in the RBI paragraph. The absence of a written contract does not exempt them from conducting due diligence as per the regulation."
+    },
+    {
+      "feature": "Collections and Recovery Practices",
+      "rule_id": "DLD2025:5(v)",
+      "issue": "Ganga Finance has not imparted necessary guidance to FastFunds, who is acting as a recovery agent, to discharge their duties responsibly.",
+      "doc_evidence": "FastFunds will also act as the recovery agent for overdue loans. Ganga Finance has given FastFunds no guidance or training on fair recovery practices.",
+      "severity": "medium",
+      "fix": "Provide FastFunds with detailed training and guidance on responsible collections and recovery practices in line with RBI guidelines and internal compliance policies.",
+      "verifier_note": "The RBI paragraph requires that RE (which in this context is Ganga Finance) impart necessary guidance to the LSP (FastFunds) acting as a recovery agent. The product feature explicitly states that Ganga Finance has given FastFunds no guidance or training on fair recovery practices. This directly fails to meet the requirement outlined in the paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Partner Onboarding and Arrangement",
+      "rule_id": "DLD2025:5(i)",
+      "issue": "The arrangement between Ganga Finance and FastFunds is not based on a contractual agreement, as no written contract has been signed.",
+      "doc_evidence": "The two sides agreed the terms on a call and will start lending next week; no written contract has been signed.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:5(i)] explicitly requires that digital lending involving a LSP must be carried out under a contractual agreement between the RE and the LSP. The product feature clearly states that no written contract has been signed between Ganga Finance and FastFunds, which directly violates the requirement outlined in the RBI paragraph."
+    },
+    {
+      "feature": "Partner Onboarding and Arrangement",
+      "rule_id": "DLD2025:5(ii)",
+      "issue": "Ganga Finance did not conduct enhanced due diligence on FastFunds, including reviewing their technology, data privacy policies, or past conduct.",
+      "doc_evidence": "Ganga Finance did not review FastFunds' technology, data privacy policies or past conduct before agreeing, because FastFunds is a well-known brand.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:5(ii)] requires REs to conduct enhanced due diligence before entering into an agreement with a LSP, taking into account various factors including technical capabilities, data privacy policies, and past conduct. The product feature explicitly states that Ganga Finance did not review FastFunds' technology, data privacy policies, or past conduct before agreeing, which directly contradicts the requirement set forth in the RBI paragraph. The absence of a written contract does not exempt them from conducting due diligence as per the regulation."
+    },
+    {
+      "feature": "Collections and Recovery Practices",
+      "rule_id": "DLD2025:5(v)",
+      "issue": "Ganga Finance has not imparted necessary guidance to FastFunds, who is acting as a recovery agent, to discharge their duties responsibly.",
+      "doc_evidence": "FastFunds will also act as the recovery agent for overdue loans. Ganga Finance has given FastFunds no guidance or training on fair recovery practices.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that RE (which in this context is Ganga Finance) impart necessary guidance to the LSP (FastFunds) acting as a recovery agent. The product feature explicitly states that Ganga Finance has given FastFunds no guidance or training on fair recovery practices. This directly fails to meet the requirement outlined in the paragraph."
+    },
+    {
+      "feature": "Disbursal and Repayment",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature states that 'loans are disbursed to borrowers' bank accounts and repaid directly to Ganga Finance.' However, this implies that repayment is being made directly to the RE (Ganga Finance) without involving a pass-through account or pool account of a third party, which aligns with the requirement in [DLD2025:9(ii)] that 'all loan servicing, repayment, etc. is executed by the borrower directly in the RE’s bank account without any pass-through account/pool account of any third party, including the accounts of LSP.' Since the feature complies with this requirement, no finding is reported.",
+      "doc_evidence": "Loans are disbursed to borrowers' bank accounts and repaid directly to Ganga Finance.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes that repayment is made directly to Ganga Finance, which is the RE. This aligns with the requirement in [DLD2025:9(ii)] that repayment should be executed directly in the RE’s bank account without any pass-through or pool account of a third party. The feature does not involve any third-party accounts, and thus complies with the paragraph."
+    }
+  ],
+  "summary": "The compliance review of the Partner Onboarding process for Ganga Finance and FastFunds identified several gaps against the RBI rules. A high-risk gap was found under DLD2025:5(i), as there is no contractual agreement in place between Ganga Finance and FastFunds. Additionally, a high-risk gap was identified under DLD2025:5(ii), as Ganga Finance did not conduct enhanced due diligence on FastFunds, including reviewing their technology, data privacy policies, or past conduct. A medium-risk gap was also found under DLD2025:5(v), as Ganga Finance has not provided necessary guidance to FastFunds, who is acting as a recovery agent.",
+  "trace": {
+    "llm_calls": 15,
+    "prompt_tokens": 9835,
+    "output_tokens": 1519,
+    "llm_seconds": 116.3,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 4,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 21,
+    "retrieved": {
+      "0:Partner Onboarding and Arrangement": [
+        "DLD2025:21(i)",
+        "DLD2025:6(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:6(iii)",
+        "KFS2024:4",
+        "DLD2025:5(ii)",
+        "DLD2025:19(iii)",
+        "DLD2025:5(iii)",
+        "DLD2025:5(v)",
+        "DLD2025:5(vii)",
+        "DLD2025:5(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:16(i)",
+        "DLD2025:14(i)",
+        "DLD2025:15(i)",
+        "DLD2025:6",
+        "DLD2025:24(iii)",
+        "DLD2025:9(iii)",
+        "KFS2024:5",
+        "DLD2025:9(i)",
+        "DLD2025:19(i)",
+        "DLD2025:19(iv)",
+        "DLD2025:5(vi)",
+        "DLD2025:19(ii)"
+      ],
+      "1:Collections and Recovery Practices": [
+        "DLD2025:8(v)",
+        "DLD2025:5(v)",
+        "DLD2025:9(v)",
+        "DLD2025:24(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:17(iv)",
+        "KFS2024:6",
+        "DLD2025:9(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(ii)",
+        "KFS2024:7"
+      ],
+      "2:Disbursal and Repayment": [
+        "DLD2025:9(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(ii)",
+        "DLD2025:5(ii)",
+        "DLD2025:16(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(ii)",
+        "DLD2025:6(iv)",
+        "DLD2025:6(ii)",
+        "DLD2025:6(iii)",
+        "KFS2024:4"
+      ],
+      "3:Data Collection and Privacy": [
+        "DLD2025:13(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:12(i)",
+        "DLD2025:13(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:13(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:13(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:7(i)",
+        "DLD2025:8(iv)"
+      ]
+    }
+  },
+  "seconds": 116.5
+}

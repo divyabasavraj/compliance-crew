@@ -1,0 +1,65 @@
+{
+  "model": "qwen3:14b",
+  "tag": "k14b5s2",
+  "split": "all",
+  "docs": 32,
+  "results": {
+    "crew_no_verifier": {
+      "recall": 0.912,
+      "precision": 0.612,
+      "caught": 62,
+      "planted": 68,
+      "unique_flags": 103,
+      "false_alarms": 40,
+      "clean_doc_false_alarms": 5,
+      "citation_validity": 1.0,
+      "missed": [
+        "P04-b",
+        "P07-b",
+        "P13-a",
+        "P21-b",
+        "P28-a",
+        "P28-b"
+      ],
+      "sec_per_doc": 115.0,
+      "llm_calls_per_doc": 16.3,
+      "tokens_per_doc": 12440
+    },
+    "crew": {
+      "recall": 0.897,
+      "precision": 0.785,
+      "caught": 61,
+      "planted": 68,
+      "unique_flags": 79,
+      "false_alarms": 17,
+      "clean_doc_false_alarms": 2,
+      "citation_validity": 1.0,
+      "missed": [
+        "P04-b",
+        "P07-b",
+        "P13-a",
+        "P21-b",
+        "P28-a",
+        "P28-b",
+        "P32-b"
+      ],
+      "sec_per_doc": 115.0,
+      "llm_calls_per_doc": 16.3,
+      "tokens_per_doc": 12440,
+      "miss_stages": {
+        "not_retrieved": [],
+        "analyst_missed": [
+          "P04-b",
+          "P07-b",
+          "P13-a",
+          "P21-b",
+          "P28-a",
+          "P28-b"
+        ],
+        "verifier_rejected": [
+          "P32-b"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "system": "crew",
+  "doc_id": "P22_kfs_apr",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Fees and Charges",
+      "rule_id": "KFS2024:6",
+      "issue": "The KFS does not include an amortisation schedule of the loan over the loan tenor, as required by the RBI.",
+      "doc_evidence": "No amortisation schedule is provided.",
+      "severity": "medium",
+      "fix": "Include an amortisation schedule in the KFS to ensure transparency and compliance with RBI guidelines.",
+      "verifier_note": "The RBI paragraph explicitly requires the inclusion of an amortisation schedule of the loan over the loan tenor in the KFS. The product feature states that no amortisation schedule is provided, which directly violates this requirement."
+    },
+    {
+      "feature": "Fees and Charges",
+      "rule_id": "DLD2025:10(i)",
+      "issue": "The cooling-off period does not provide an explicit option for the borrower to exit the loan by paying the principal and the proportionate APR without any penalty, as required by the RBI.",
+      "doc_evidence": "Borrowers can cancel within 3 days. The processing fee is retained on cancellation, which is stated in the KFS.",
+      "severity": "medium",
+      "fix": "Revise the cooling-off period clause to explicitly allow the borrower to exit the loan by paying the principal and proportionate APR without penalty.",
+      "verifier_note": "The feature states that borrowers can cancel within 3 days, which aligns with the RBI's requirement for a cooling-off period of at least one day. However, the feature does not explicitly mention that the borrower can exit the loan by paying the principal and the proportionate APR without any penalty. The description of the cooling-off period is incomplete in this regard, as it does not confirm that the borrower is given the explicit option to exit by paying the principal and proportionate APR without penalty, as required by the RBI paragraph."
+    },
+    {
+      "feature": "Loan Agreement and Documentation",
+      "rule_id": "KFS2024:9",
+      "issue": "The Key Facts Statement (KFS) is not included as a summary box in the loan agreement as required.",
+      "doc_evidence": "The KFS is a separate screen in the app and is not reproduced in the agreement.",
+      "severity": "medium",
+      "fix": "Insert the Key Facts Statement (KFS) as a summary box within the loan agreement as mandated by the RBI.",
+      "verifier_note": "The RBI paragraph requires the KFS to be included as a summary box in the loan agreement. The product feature explicitly states that the KFS is a separate screen in the app and is not reproduced in the agreement. Therefore, the feature does not comply with the requirement stated in the paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Fees and Charges",
+      "rule_id": "KFS2024:6",
+      "issue": "The KFS does not include an amortisation schedule of the loan over the loan tenor, as required by the RBI.",
+      "doc_evidence": "No amortisation schedule is provided.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly requires the inclusion of an amortisation schedule of the loan over the loan tenor in the KFS. The product feature states that no amortisation schedule is provided, which directly violates this requirement."
+    },
+    {
+      "feature": "Fees and Charges",
+      "rule_id": "DLD2025:10(i)",
+      "issue": "The cooling-off period does not provide an explicit option for the borrower to exit the loan by paying the principal and the proportionate APR without any penalty, as required by the RBI.",
+      "doc_evidence": "Borrowers can cancel within 3 days. The processing fee is retained on cancellation, which is stated in the KFS.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature states that borrowers can cancel within 3 days, which aligns with the RBI's requirement for a cooling-off period of at least one day. However, the feature does not explicitly mention that the borrower can exit the loan by paying the principal and the proportionate APR without any penalty. The description of the cooling-off period is incomplete in this regard, as it does not confirm that the borrower is given the explicit option to exit by paying the principal and proportionate APR without penalty, as required by the RBI paragraph."
+    },
+    {
+      "feature": "Loan Agreement and Documentation",
+      "rule_id": "KFS2024:9",
+      "issue": "The Key Facts Statement (KFS) is not included as a summary box in the loan agreement as required.",
+      "doc_evidence": "The KFS is a separate screen in the app and is not reproduced in the agreement.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires the KFS to be included as a summary box in the loan agreement. The product feature explicitly states that the KFS is a separate screen in the app and is not reproduced in the agreement. Therefore, the feature does not comply with the requirement stated in the paragraph."
+    }
+  ],
+  "summary": "The compliance review of the HomeFix Loans Key Facts Statement Design identified three medium-severity findings. First, the KFS does not include an amortisation schedule over the loan tenor as required by RBI under KFS2024:6. Second, the cooling-off period does not explicitly allow the borrower to exit the loan by paying the principal and proportionate APR without penalty as mandated by DLD2025:10(i). Third, the Key Facts Statement is not presented as a summary box in the loan agreement, violating KFS2024:9.",
+  "trace": {
+    "llm_calls": 14,
+    "prompt_tokens": 8763,
+    "output_tokens": 1362,
+    "llm_seconds": 97.9,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 20,
+    "retrieved": {
+      "0:Fees and Charges": [
+        "KFS2024:6",
+        "KFS2024:7",
+        "DLD2025:10(ii)",
+        "DLD2025:6(iii)",
+        "KFS2024:8",
+        "DLD2025:10(i)",
+        "KFS2024:5",
+        "DLD2025:11(iv)",
+        "DLD2025:17(v)",
+        "DLD2025:17(vi)",
+        "DLD2025:15(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:13(iv)",
+        "KFS2024:10",
+        "DLD2025:8(i)",
+        "DLD2025:26(i)"
+      ],
+      "1:Product Description and Terms": [
+        "KFS2024:5",
+        "DLD2025:8(iii)",
+        "DLD2025:5(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:9(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:26(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:17(vi)",
+        "DLD2025:9(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:20(iii)"
+      ],
+      "2:Key Facts Statement (KFS)": [
+        "KFS2024:5",
+        "KFS2024:4",
+        "DLD2025:27(ii)",
+        "KFS2024:9",
+        "DLD2025:8(i)",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:15(i)",
+        "KFS2024:6",
+        "KFS2024:7",
+        "DLD2025:6(iii)",
+        "DLD2025:27(i)",
+        "KFS2024:10"
+      ],
+      "3:Loan Agreement and Documentation": [
+        "KFS2024:9",
+        "KFS2024:4",
+        "KFS2024:5",
+        "DLD2025:5(i)",
+        "KFS2024:8",
+        "DLD2025:8(i)",
+        "KFS2024:10",
+        "DLD2025:6(iii)",
+        "DLD2025:27(ii)",
+        "KFS2024:7",
+        "KFS2024:6",
+        "DLD2025:26(ii)",
+        "DLD2025:5(iii)"
+      ]
+    }
+  },
+  "seconds": 98.4
+}

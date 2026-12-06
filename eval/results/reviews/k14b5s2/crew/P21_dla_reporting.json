@@ -1,0 +1,129 @@
+{
+  "system": "crew",
+  "doc_id": "P21_dla_reporting",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "credit_bureau_reporting",
+      "rule_id": "DLD2025:17(i)",
+      "issue": "The bank is not reporting the DLAs of the LSPs (CashKart, EasyEMI, and FarmFund) on the RBI CIMS portal, which is a violation of the requirement to report all DLAs, whether their own or those of LSPs.",
+      "doc_evidence": "Only the bank's own app, Vasant Loans, has been reported on the RBI CIMS portal. The three partner LSP apps are not reported because they belong to the partners.",
+      "severity": "high",
+      "fix": "Immediately start reporting the DLAs of all LSPs (including CashKart, EasyEMI, and FarmFund) on the RBI CIMS portal as per the regulatory requirements.",
+      "verifier_note": "The RBI paragraph explicitly requires the reporting of all DLAs, whether their own or those of the LSPs. The product feature indicates that only the bank's own app (Vasant Loans) is reported, while the three partner LSP apps are not reported because they belong to the partners. This directly contradicts the requirement to report all DLAs, including those of the LSPs."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "credit_bureau_reporting",
+      "rule_id": "DLD2025:17(i)",
+      "issue": "The bank is not reporting the DLAs of the LSPs (CashKart, EasyEMI, and FarmFund) on the RBI CIMS portal, which is a violation of the requirement to report all DLAs, whether their own or those of LSPs.",
+      "doc_evidence": "Only the bank's own app, Vasant Loans, has been reported on the RBI CIMS portal. The three partner LSP apps are not reported because they belong to the partners.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly requires the reporting of all DLAs, whether their own or those of the LSPs. The product feature indicates that only the bank's own app (Vasant Loans) is reported, while the three partner LSP apps are not reported because they belong to the partners. This directly contradicts the requirement to report all DLAs, including those of the LSPs."
+    },
+    {
+      "feature": "3. New app",
+      "rule_id": "DLD2025:17(i)",
+      "issue": "The bank will add the new app StudyCash to its records at the next annual review, which is not within the required timeframe for reporting DLAs to RBI.",
+      "doc_evidence": "The bank will add it to its records at the next annual review.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that all DLAs be reported on the CIMS portal in the requisite format. The product feature mentions that the bank will add the new app to its records at the next annual review, which implies a reporting delay. However, the feature does not explicitly state whether StudyCash is a DLA or whether it is being reported in accordance with the required timeframe. The claim assumes that StudyCash is a DLA and that the reporting is delayed, but the feature does not confirm this. Since the violation claim rests on assumptions not confirmed by the feature text, it cannot be confirmed as a violation."
+    }
+  ],
+  "summary": "A high-risk compliance gap was identified under [DLD2025:17(i)] related to the failure to report the DLAs (Digital Lending Agreements) of third-party LSPs (CashKart, EasyEMI, and FarmFund) on the RBI CIMS portal. The bank is not fulfilling its obligation to report all DLAs, including those of LSPs, as required by the RBI guidelines.",
+  "trace": {
+    "llm_calls": 15,
+    "prompt_tokens": 9475,
+    "output_tokens": 1101,
+    "llm_seconds": 88.1,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 2,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 22,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(v)",
+        "DLD2025:6(iv)",
+        "KFS2024:4",
+        "DLD2025:5(ii)",
+        "KFS2024:7",
+        "DLD2025:8(ii)"
+      ],
+      "1:data_collection": [
+        "DLD2025:8(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:11(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:27(ii)",
+        "DLD2025:27(i)",
+        "DLD2025:14(i)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:17(i)",
+        "DLD2025:11(i)"
+      ],
+      "2:credit_bureau_reporting": [
+        "DLD2025:17(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:17(vii)",
+        "DLD2025:17(v)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:17(iii)",
+        "DLD2025:27(i)",
+        "DLD2025:17(vi)"
+      ],
+      "3:1. Apps": [
+        "DLD2025:9(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:9(iii)",
+        "DLD2025:5(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:12(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:5(i)",
+        "DLD2025:14(i)",
+        "DLD2025:6(iv)",
+        "DLD2025:6",
+        "DLD2025:5(ii)",
+        "DLD2025:16(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(i)",
+        "DLD2025:24(iv)"
+      ],
+      "4:3. New app": [
+        "DLD2025:12(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:27(ii)",
+        "KFS2024:6",
+        "DLD2025:19(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:17(vi)",
+        "DLD2025:17(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:5(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:29(i)",
+        "DLD2025:5(iii)",
+        "DLD2025:6(iii)"
+      ]
+    }
+  },
+  "seconds": 88.4
+}

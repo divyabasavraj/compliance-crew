@@ -1,0 +1,128 @@
+{
+  "system": "crew",
+  "doc_id": "P31_re_website",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Website",
+      "rule_id": "DLD2025:8(iv)",
+      "issue": "The website does not list the LSPs (EduPay and MediQuick) or their DLAs, nor does it provide details of the activities for which they have been engaged.",
+      "doc_evidence": "Website: Saraswati Finance's website has a page listing its own app. It does not list EduPay, MediQuick or their apps, or what each is engaged for, and it has no link to RBI's CMS or Sachet portal.",
+      "severity": "medium",
+      "fix": "Update the website to list the LSPs (EduPay and MediQuick) along with their DLAs and the specific activities for which they have been engaged.",
+      "verifier_note": "The feature states that Saraswati Finance's website does not list the LSPs (EduPay and MediQuick) or their DLAs, nor does it provide details of the activities for which they have been engaged. This directly violates the requirement in [DLD2025:8(iv)] that REs must list details of LSPs and the DLAs of the LSPs along with the details of the activities for which they have been engaged."
+    },
+    {
+      "feature": "Grievance Redressal",
+      "rule_id": "DLD2025:11(ii)",
+      "issue": "The contact details of the nodal grievance redressal officer are not prominently displayed on the website or in the partner apps, as required by the RBI.",
+      "doc_evidence": "2. Grievance officer: Saraswati Finance has a named nodal grievance officer. Their contact details are given only in the KFS; they are not shown on the website or in either partner app.",
+      "severity": "medium",
+      "fix": "Prominently display the contact details of the nodal grievance redressal officer on the website and within all partner apps.",
+      "verifier_note": "The RBI paragraph [DLD2025:11(ii)] requires that the contact details of the nodal grievance redressal officer be prominently displayed on the websites of the RE, its LSP, and on the DLA, as well as in the KFS provided to the borrower. The product feature states that the contact details are given only in the KFS and are not shown on the website or in the partner app. This means that the feature fails to comply with the requirement to display the contact details on the website and in the partner app, which are explicitly mentioned in the RBI paragraph."
+    },
+    {
+      "feature": "Grievance Redressal",
+      "rule_id": "DLD2025:11(iii)",
+      "issue": "The facility of lodging a complaint is not made available on the DLAs or on the website, as required by the RBI.",
+      "doc_evidence": "3. Complaints: Borrowers cannot lodge a complaint in the partner apps or on the website; they must visit a branch.",
+      "severity": "medium",
+      "fix": "Implement a facility for lodging complaints directly on the DLAs and on the lender’s website as mandated by the RBI.",
+      "verifier_note": "The RBI paragraph requires that the facility of lodging a complaint be made available on the DLA and on the website. The product feature explicitly states that borrowers cannot lodge a complaint on the website or in the partner apps, and that contact details for the grievance officer are only available in the KFS, not on the website. This directly contradicts the requirement stated in the RBI paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Website",
+      "rule_id": "DLD2025:8(iv)",
+      "issue": "The website does not list the LSPs (EduPay and MediQuick) or their DLAs, nor does it provide details of the activities for which they have been engaged.",
+      "doc_evidence": "Website: Saraswati Finance's website has a page listing its own app. It does not list EduPay, MediQuick or their apps, or what each is engaged for, and it has no link to RBI's CMS or Sachet portal.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature states that Saraswati Finance's website does not list the LSPs (EduPay and MediQuick) or their DLAs, nor does it provide details of the activities for which they have been engaged. This directly violates the requirement in [DLD2025:8(iv)] that REs must list details of LSPs and the DLAs of the LSPs along with the details of the activities for which they have been engaged."
+    },
+    {
+      "feature": "Grievance Redressal",
+      "rule_id": "DLD2025:11(ii)",
+      "issue": "The contact details of the nodal grievance redressal officer are not prominently displayed on the website or in the partner apps, as required by the RBI.",
+      "doc_evidence": "2. Grievance officer: Saraswati Finance has a named nodal grievance officer. Their contact details are given only in the KFS; they are not shown on the website or in either partner app.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:11(ii)] requires that the contact details of the nodal grievance redressal officer be prominently displayed on the websites of the RE, its LSP, and on the DLA, as well as in the KFS provided to the borrower. The product feature states that the contact details are given only in the KFS and are not shown on the website or in the partner app. This means that the feature fails to comply with the requirement to display the contact details on the website and in the partner app, which are explicitly mentioned in the RBI paragraph."
+    },
+    {
+      "feature": "Grievance Redressal",
+      "rule_id": "DLD2025:11(iii)",
+      "issue": "The facility of lodging a complaint is not made available on the DLAs or on the website, as required by the RBI.",
+      "doc_evidence": "3. Complaints: Borrowers cannot lodge a complaint in the partner apps or on the website; they must visit a branch.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the facility of lodging a complaint be made available on the DLA and on the website. The product feature explicitly states that borrowers cannot lodge a complaint on the website or in the partner apps, and that contact details for the grievance officer are only available in the KFS, not on the website. This directly contradicts the requirement stated in the RBI paragraph."
+    }
+  ],
+  "summary": "The compliance review of Saraswati Finance's Digital Lending Disclosures identified three medium severity gaps against the RBI rules. First, the website does not list the LSPs (EduPay and MediQuick) or their DLAs, nor does it provide details of the activities for which they have been engaged, as required under DLD2025:8(iv). Second, the contact details of the nodal grievance redressal officer are not prominently displayed on the website or in the partner apps, as mandated by DLD2025:11(ii). Third, the facility of lodging a complaint is not made available on the DLAs or on the website, as required by DLD2025:11(iii).",
+  "trace": {
+    "llm_calls": 12,
+    "prompt_tokens": 7590,
+    "output_tokens": 1377,
+    "llm_seconds": 97.0,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 3,
+      "gap_analyst": 3,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 16,
+    "retrieved": {
+      "0:Website": [
+        "DLD2025:8(iv)",
+        "DLD2025:17(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:17(iv)",
+        "DLD2025:16(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:27(i)",
+        "DLD2025:5(i)",
+        "DLD2025:16(i)",
+        "DLD2025:14(i)",
+        "DLD2025:11(iv)",
+        "DLD2025:17(i)",
+        "DLD2025:29(i)",
+        "DLD2025:19(iii)"
+      ],
+      "1:Grievance Redressal": [
+        "DLD2025:11(ii)",
+        "DLD2025:11(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:11(iv)",
+        "DLD2025:11(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:8(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:17(iii)",
+        "DLD2025:9(v)",
+        "KFS2024:8",
+        "DLD2025:27(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(iii)"
+      ],
+      "2:Disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:8(iv)",
+        "KFS2024:7",
+        "DLD2025:6(iv)",
+        "KFS2024:4",
+        "DLD2025:8(ii)"
+      ]
+    }
+  },
+  "seconds": 97.4
+}

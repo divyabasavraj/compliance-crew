@@ -1,0 +1,145 @@
+{
+  "system": "crew",
+  "doc_id": "P26_clean_gold_loan",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Data Collection and Storage",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "The product feature mentions that the app takes a one-time selfie for KYC, which constitutes biometric data. However, the RBI explicitly states that biometric data should not be stored or collected by the RE or LSP unless allowed under extant statutory guidelines.",
+      "doc_evidence": "The app takes a one-time selfie for KYC with consent.",
+      "severity": "high",
+      "fix": "Remove the collection and storage of biometric data (such as one-time selfies) from the app's feature set unless explicitly permitted by statutory guidelines. If such data is required, ensure that it is processed under a legal framework that complies with RBI directives, including obtaining explicit consent and ensuring secure, encrypted storage with no retention beyond what is legally mandated.",
+      "verifier_note": "The product feature states that the app takes a one-time selfie for KYC with consent, which is biometric data. However, the feature claims that AurumTech only stores name, phone, and loan reference, and that all other data is stored by the bank on servers in India. The RBI paragraph [DLD2025:13(iii)] explicitly states that biometric data should not be stored or collected by the RE or LSP unless allowed under extant statutory guidelines. Since the feature does not confirm whether the biometric data (selfie) is stored or not, and the RBI prohibits storage of biometric data by RE or LSP unless explicitly allowed, the feature does not fully comply with the RBI guidelines."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Data Collection and Storage",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "The LSP (AurumTech) is storing more than the basic minimal data (name, phone, and loan reference) as permitted by the RBI. The product feature indicates that 'all other data is stored by the bank on servers in India,' implying that the LSP may be storing additional data beyond what is permitted.",
+      "doc_evidence": "The app takes a one-time selfie for KYC with consent. AurumTech stores only name, phone and loan reference; all other data is stored by the bank on servers in India.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature states that AurumTech stores only name, phone, and loan reference, and all other data is stored by the bank. This aligns with the RBI requirement that LSPs store only basic minimal data required for operations. The claim that the LSP is storing more than allowed is not supported by the feature text, as it explicitly limits what AurumTech stores. The implication that the LSP may be storing additional data is not confirmed by the feature."
+    },
+    {
+      "feature": "Data Collection and Storage",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "The product feature mentions that the app takes a one-time selfie for KYC, which constitutes biometric data. However, the RBI explicitly states that biometric data should not be stored or collected by the RE or LSP unless allowed under extant statutory guidelines.",
+      "doc_evidence": "The app takes a one-time selfie for KYC with consent.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that the app takes a one-time selfie for KYC with consent, which is biometric data. However, the feature claims that AurumTech only stores name, phone, and loan reference, and that all other data is stored by the bank on servers in India. The RBI paragraph [DLD2025:13(iii)] explicitly states that biometric data should not be stored or collected by the RE or LSP unless allowed under extant statutory guidelines. Since the feature does not confirm whether the biometric data (selfie) is stored or not, and the RBI prohibits storage of biometric data by RE or LSP unless explicitly allowed, the feature does not fully comply with the RBI guidelines."
+    }
+  ],
+  "summary": "The product 'GoldNow: Digital Top-up on Existing Gold Loans' has a compliance gap related to the collection and storage of biometric data. Specifically, the feature that allows a one-time selfie for KYC purposes collects biometric data, which is not permitted under RBI guidelines unless explicitly allowed by extant statutory provisions. This constitutes a high-risk non-compliance with DLD2025:13(iii).",
+  "trace": {
+    "llm_calls": 17,
+    "prompt_tokens": 11307,
+    "output_tokens": 1253,
+    "llm_seconds": 95.5,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 2,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 26,
+    "retrieved": {
+      "0:Product Description": [
+        "KFS2024:5",
+        "DLD2025:6(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:23(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:6",
+        "DLD2025:5(ii)",
+        "DLD2025:29(i)",
+        "DLD2025:26(ii)",
+        "KFS2024:4",
+        "DLD2025:7(i)",
+        "DLD2025:27(ii)"
+      ],
+      "1:Disbursal and Repayment": [
+        "DLD2025:9(v)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:17(vi)",
+        "DLD2025:10(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:10(i)",
+        "DLD2025:8(iv)",
+        "KFS2024:7"
+      ],
+      "2:Know Your Customer (KYC) and Information Sharing (KFS)": [
+        "KFS2024:6",
+        "KFS2024:5",
+        "KFS2024:9",
+        "KFS2024:4",
+        "KFS2024:7",
+        "DLD2025:8(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:27(ii)",
+        "DLD2025:8(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(ii)",
+        "KFS2024:8"
+      ],
+      "3:Data Collection and Storage": [
+        "DLD2025:12(i)",
+        "DLD2025:13(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(ii)",
+        "DLD2025:5(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:13(i)",
+        "DLD2025:15(i)",
+        "DLD2025:10(ii)"
+      ],
+      "4:Cooling-off Period": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:26(i)",
+        "KFS2024:5",
+        "DLD2025:11(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:16(i)",
+        "KFS2024:7",
+        "KFS2024:6",
+        "DLD2025:13(iv)",
+        "DLD2025:9(iv)"
+      ],
+      "5:Grievance Redressal": [
+        "DLD2025:11(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:11(i)",
+        "KFS2024:7",
+        "KFS2024:6",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(ii)",
+        "KFS2024:8",
+        "KFS2024:4",
+        "KFS2024:5",
+        "DLD2025:17(iv)",
+        "KFS2024:9"
+      ]
+    }
+  },
+  "seconds": 96.1
+}

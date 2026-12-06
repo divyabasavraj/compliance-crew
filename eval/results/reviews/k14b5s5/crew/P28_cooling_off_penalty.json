@@ -1,0 +1,160 @@
+{
+  "system": "crew",
+  "doc_id": "P28_cooling_off_penalty",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The product feature describes that a ₹199 'credit insights subscription' is added to every EMI after disbursal, and it is not included in the KFS. This violates the rule that REs must ensure any fees, charges, reimbursements, etc. payable to LSPs are paid directly by the RE and are not charged to or collected from the borrowers separately by the LSP.",
+      "doc_evidence": "After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "high",
+      "fix": "Remove the ₹199 'credit insights subscription' fee from the EMI structure and ensure it is paid directly by the RE to the LSP, not charged to the borrower. Update all relevant documentation and KFS to reflect this change.",
+      "verifier_note": "The ₹199 'credit insights subscription' is a fee charged to the borrower, which violates the rule that such fees must be paid directly by the RE and not charged to the borrower. The feature does not indicate that the RE is paying this fee directly, and instead it is being added to the borrower's EMI, which is a charge collected from the borrower."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "KFS2024:8",
+      "issue": "The product feature describes that a ₹199 'credit insights subscription' is added to every EMI after disbursal, and it is not included in the KFS. This violates the rule that any fees, charges, etc. which are not mentioned in the KFS, cannot be charged by the REs to the borrower at any stage during the term of the loan, without explicit consent of the borrower.",
+      "doc_evidence": "After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "high",
+      "fix": "Include the ₹199 'credit insights subscription' fee in the KFS and obtain explicit borrower consent before charging it. Ensure all loan agreements and marketing materials are updated to comply with this requirement.",
+      "verifier_note": "The feature describes a ₹199 'credit insights subscription' that is added to every EMI after disbursal, and this charge is not mentioned in the KFS. According to the RBI paragraph [KFS2024:8], any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent. The feature does not indicate that explicit consent was obtained from the borrower for this charge, which is a direct violation of the rule."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:10(ii)",
+      "issue": "The product feature describes that borrowers who want to exit within 3 days must repay the principal plus the full first month's interest and a 4% foreclosure charge. This violates the rule that RE may retain a reasonable one-time processing fee, if the customer exits the loan during the cooling-off period, which, if applicable, shall be disclosed to the customer upfront in KFS. The 4% foreclosure charge is not mentioned as being disclosed upfront in the KFS.",
+      "doc_evidence": "Borrowers who want to exit within 3 days must repay the principal plus the full first month's interest and a 4% foreclosure charge.",
+      "severity": "medium",
+      "fix": "Amend the KFS to explicitly disclose the 4% foreclosure charge as a one-time processing fee applicable during the cooling-off period. Ensure this is clearly communicated to borrowers during the loan origination process.",
+      "verifier_note": "The RBI paragraph allows RE to retain a reasonable one-time processing fee if the customer exits during the cooling-off period, provided it is disclosed upfront in KFS. The product feature mentions a 4% foreclosure charge as part of the exit cost during the cooling-off period, but it does not explicitly state that this charge is disclosed in KFS. The paragraph explicitly requires such a fee to be disclosed in KFS if applicable. Since the feature does not confirm that the 4% foreclosure charge is disclosed in KFS, it fails to comply with the requirement in the paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The product feature describes that a ₹199 'credit insights subscription' is added to every EMI after disbursal, and it is not included in the KFS. This violates the rule that REs must ensure any fees, charges, reimbursements, etc. payable to LSPs are paid directly by the RE and are not charged to or collected from the borrowers separately by the LSP.",
+      "doc_evidence": "After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The ₹199 'credit insights subscription' is a fee charged to the borrower, which violates the rule that such fees must be paid directly by the RE and not charged to the borrower. The feature does not indicate that the RE is paying this fee directly, and instead it is being added to the borrower's EMI, which is a charge collected from the borrower."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "KFS2024:8",
+      "issue": "The product feature describes that a ₹199 'credit insights subscription' is added to every EMI after disbursal, and it is not included in the KFS. This violates the rule that any fees, charges, etc. which are not mentioned in the KFS, cannot be charged by the REs to the borrower at any stage during the term of the loan, without explicit consent of the borrower.",
+      "doc_evidence": "After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature describes a ₹199 'credit insights subscription' that is added to every EMI after disbursal, and this charge is not mentioned in the KFS. According to the RBI paragraph [KFS2024:8], any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent. The feature does not indicate that explicit consent was obtained from the borrower for this charge, which is a direct violation of the rule."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:10(ii)",
+      "issue": "The product feature describes that borrowers who want to exit within 3 days must repay the principal plus the full first month's interest and a 4% foreclosure charge. This violates the rule that RE may retain a reasonable one-time processing fee, if the customer exits the loan during the cooling-off period, which, if applicable, shall be disclosed to the customer upfront in KFS. The 4% foreclosure charge is not mentioned as being disclosed upfront in the KFS.",
+      "doc_evidence": "Borrowers who want to exit within 3 days must repay the principal plus the full first month's interest and a 4% foreclosure charge.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph allows RE to retain a reasonable one-time processing fee if the customer exits during the cooling-off period, provided it is disclosed upfront in KFS. The product feature mentions a 4% foreclosure charge as part of the exit cost during the cooling-off period, but it does not explicitly state that this charge is disclosed in KFS. The paragraph explicitly requires such a fee to be disclosed in KFS if applicable. Since the feature does not confirm that the 4% foreclosure charge is disclosed in KFS, it fails to comply with the requirement in the paragraph."
+    },
+    {
+      "feature": "credit bureau reporting",
+      "rule_id": "KFS2024:5",
+      "issue": "The product feature states that the KFS has a validity period of 3 working days. However, the RBI paragraph specifies that the validity period of the KFS should be at least three working days for loans with a tenor of seven days or more, and one working day for loans with a tenor of less than seven days. The feature does not mention the loan tenor, and therefore, it is unclear if the validity period is appropriate for the loan tenor.",
+      "doc_evidence": "4. KFS: The KFS has a unique proposal number and is valid for 3 working days.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature states that the KFS is valid for 3 working days, but does not mention the loan tenor. The RBI paragraph requires that for loans with a tenor of seven days or more, the validity period must be at least three working days, and for loans with a tenor of less than seven days, the validity period must be one working day. Since the feature does not specify the loan tenor, it is unclear whether the validity period is appropriate for the corresponding loan tenor. The violation claim is based on the omission of the loan tenor in the feature, which is not explicitly mentioned in the feature text."
+    }
+  ],
+  "summary": "The compliance review of the product 'RupeeRush: Instant Personal Loans' identified three key findings against the applicable RBI rules. First, a ₹199 'credit insights subscription' fee is being added to every EMI post-disbursal without being included in the KFS, violating both DLD2025:9(iv) and KFS2024:8. Second, a 4% foreclosure charge is applied to borrowers exiting within 3 days, but this charge is not disclosed upfront in the KFS, violating DLD2025:10(ii). These findings indicate significant non-compliance with RBI guidelines and require immediate corrective action.",
+  "trace": {
+    "llm_calls": 15,
+    "prompt_tokens": 9864,
+    "output_tokens": 1791,
+    "llm_seconds": 125.9,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 4,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 21,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:5(vii)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:20(ii)",
+        "KFS2024:10"
+      ],
+      "1:fees": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "KFS2024:5",
+        "DLD2025:26(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:29(i)",
+        "KFS2024:7",
+        "DLD2025:9(v)",
+        "KFS2024:8",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:19(iv)",
+        "KFS2024:10"
+      ],
+      "2:credit bureau reporting": [
+        "KFS2024:5",
+        "KFS2024:4",
+        "KFS2024:9",
+        "DLD2025:27(ii)",
+        "KFS2024:6",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:5(ii)",
+        "KFS2024:8",
+        "KFS2024:10",
+        "KFS2024:7",
+        "DLD2025:26(i)",
+        "DLD2025:8(i)"
+      ],
+      "3:1. Product": [
+        "DLD2025:12(ii)",
+        "KFS2024:5",
+        "DLD2025:12(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:8(i)",
+        "DLD2025:15(i)",
+        "DLD2025:10(i)",
+        "DLD2025:9(i)",
+        "DLD2025:9(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:20(iii)"
+      ]
+    }
+  },
+  "seconds": 126.3
+}

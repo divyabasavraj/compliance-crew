@@ -1,0 +1,169 @@
+{
+  "system": "crew",
+  "doc_id": "P02_quickcash_payday",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "Disbursal of loan into a third-party account (QuickCash wallet held by QC Technologies) is not allowed except for specific cases.",
+      "doc_evidence": "Approved amounts are first credited to the QuickCash wallet held by QC Technologies, and the user can move the money to their bank account at any time with one tap.",
+      "severity": "high",
+      "fix": "Ensure that loan disbursements are only made directly to the borrower's account, unless explicitly allowed by RBI guidelines for specific cases. Implement system-level controls to block disbursements to third-party wallets like QuickCash.",
+      "verifier_note": "The paragraph explicitly prohibits disbursal into a third-party account, including accounts of LSPs, except for specific cases. The product feature describes disbursal into a QuickCash wallet held by QC Technologies, which is a third-party account and not one of the explicitly allowed exceptions. The feature does not mention any statutory or regulatory mandate, co-lending transactions, or specific end-use disbursals directly into the end-beneficiary's account, which are the only exceptions allowed."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The platform fee of 3% of the loan amount is collected by QC Technologies (LSP) from the borrower's account at disbursal, which violates the requirement that fees payable to LSPs should be paid directly by the RE and not charged to or collected from the borrower.",
+      "doc_evidence": "QuickCash also charges the borrower a platform fee of 3% of the loan amount, collected by QC Technologies from the borrower's account at disbursal, for the use of the app.",
+      "severity": "high",
+      "fix": "Amend the loan agreement and fee structure to ensure that platform fees are paid directly by the registered entity (RE) to QC Technologies, and not collected from the borrower at the time of disbursal. Review and revise internal processes to prevent such charges from being imposed on borrowers.",
+      "verifier_note": "The paragraph states that fees payable to LSPs should be paid directly by the RE and not charged to or collected from the borrower. The product feature indicates that the platform fee is collected by QC Technologies (LSP) directly from the borrower's account at disbursal. This directly violates the requirement in the RBI paragraph."
+    },
+    {
+      "feature": "key_facts_statement_kfs",
+      "rule_id": "KFS2024:5",
+      "issue": "The validity period of the KFS is set to 30 minutes, which is less than the minimum required by RBI.",
+      "doc_evidence": "For speed, the offer and KFS expire 30 minutes after they are shown; after that the user must apply again.",
+      "severity": "medium",
+      "fix": "Update the Key Facts Statement (KFS) to ensure that its validity period meets or exceeds the minimum requirement set by RBI. This may involve extending the validity period and informing borrowers accordingly.",
+      "verifier_note": "The RBI paragraph requires a validity period of at least three working days for loans with a tenor of seven days or more, and one working day for loans with a tenor of less than seven days. The product feature states that the KFS expires 30 minutes after being shown, which is significantly shorter than the minimum required by the RBI."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "Disbursal of loan into a third-party account (QuickCash wallet held by QC Technologies) is not allowed except for specific cases.",
+      "doc_evidence": "Approved amounts are first credited to the QuickCash wallet held by QC Technologies, and the user can move the money to their bank account at any time with one tap.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The paragraph explicitly prohibits disbursal into a third-party account, including accounts of LSPs, except for specific cases. The product feature describes disbursal into a QuickCash wallet held by QC Technologies, which is a third-party account and not one of the explicitly allowed exceptions. The feature does not mention any statutory or regulatory mandate, co-lending transactions, or specific end-use disbursals directly into the end-beneficiary's account, which are the only exceptions allowed."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The platform fee of 3% of the loan amount is collected by QC Technologies (LSP) from the borrower's account at disbursal, which violates the requirement that fees payable to LSPs should be paid directly by the RE and not charged to or collected from the borrower.",
+      "doc_evidence": "QuickCash also charges the borrower a platform fee of 3% of the loan amount, collected by QC Technologies from the borrower's account at disbursal, for the use of the app.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The paragraph states that fees payable to LSPs should be paid directly by the RE and not charged to or collected from the borrower. The product feature indicates that the platform fee is collected by QC Technologies (LSP) directly from the borrower's account at disbursal. This directly violates the requirement in the RBI paragraph."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "KFS2024:8",
+      "issue": "The processing fee of ₹99 retained on cancellation is not mentioned in the KFS, which violates the requirement that any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent.",
+      "doc_evidence": "A one-time processing fee of ₹99, which is shown in the KFS, is retained on cancellation.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The processing fee of ₹99 is mentioned in the KFS (as stated in the product feature under point 5), so it is not a fee that is not mentioned in the KFS. Therefore, the feature does not violate the RBI paragraph because the fee is explicitly mentioned in the KFS."
+    },
+    {
+      "feature": "key_facts_statement_kfs",
+      "rule_id": "KFS2024:5",
+      "issue": "The validity period of the KFS is set to 30 minutes, which is less than the minimum required by RBI.",
+      "doc_evidence": "For speed, the offer and KFS expire 30 minutes after they are shown; after that the user must apply again.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires a validity period of at least three working days for loans with a tenor of seven days or more, and one working day for loans with a tenor of less than seven days. The product feature states that the KFS expires 30 minutes after being shown, which is significantly shorter than the minimum required by the RBI."
+    }
+  ],
+  "summary": "The compliance review of the QuickCash: Instant Salary Advance product identified three key findings. First, the disbursal of the loan into a third-party account (QuickCash wallet held by QC Technologies) is not permitted under the reviewed RBI rules, except for specific cases. Second, the collection of a 3% platform fee by QC Technologies (LSP) from the borrower at the time of disbursal violates the requirement that such fees should be paid directly by the RE and not charged to the borrower. Third, the validity period of the KFS is set to 30 minutes, which is below the minimum required by RBI. These findings indicate significant compliance gaps that require immediate attention.",
+  "trace": {
+    "llm_calls": 17,
+    "prompt_tokens": 11225,
+    "output_tokens": 1642,
+    "llm_seconds": 119.0,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 4,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 25,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:14(i)",
+        "DLD2025:15(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(i)",
+        "DLD2025:10(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:19(i)",
+        "DLD2025:16(ii)"
+      ],
+      "1:repayment": [
+        "KFS2024:5",
+        "DLD2025:9(v)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(i)",
+        "DLD2025:9(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:14(i)",
+        "DLD2025:7(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:10(ii)",
+        "DLD2025:23(ii)"
+      ],
+      "2:fees": [
+        "KFS2024:8",
+        "DLD2025:9(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:10(i)",
+        "KFS2024:5",
+        "DLD2025:26(i)",
+        "DLD2025:11(iv)",
+        "DLD2025:16(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:23(i)",
+        "DLD2025:9(v)",
+        "KFS2024:6",
+        "KFS2024:7",
+        "DLD2025:13(iv)"
+      ],
+      "3:data_collection": [
+        "DLD2025:13(iv)",
+        "DLD2025:13(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:17(iv)",
+        "DLD2025:17(ii)"
+      ],
+      "4:key_facts_statement_kfs": [
+        "KFS2024:6",
+        "KFS2024:5",
+        "KFS2024:8",
+        "KFS2024:7",
+        "KFS2024:4",
+        "DLD2025:8(i)",
+        "KFS2024:9",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:20(iii)",
+        "KFS2024:10",
+        "DLD2025:10(i)"
+      ]
+    }
+  },
+  "seconds": 119.6
+}

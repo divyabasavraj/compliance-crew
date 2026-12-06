@@ -1,0 +1,133 @@
+{
+  "system": "crew",
+  "doc_id": "P23_consent_controls",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(ii)",
+      "issue": "The product does not allow the borrower to choose which data is used, revoke consent, or request data deletion, as required by the RBI guidelines.",
+      "doc_evidence": "At signup, the shopkeeper taps one \"I agree\" button that covers all uses of their data. There is no way to choose which data is used, to withdraw consent later, or to ask for data to be deleted; the app keeps the data permanently.",
+      "severity": "high",
+      "fix": "Implement a user interface that allows borrowers to select which data is shared, revoke consent at any time, and request data deletion in compliance with RBI guidelines.",
+      "verifier_note": "The product feature explicitly states that there is no way to choose which data is used, to withdraw consent later, or to ask for data to be deleted; the app keeps the data permanently. This directly contradicts the RBI paragraph [DLD2025:12(ii)], which requires the borrower to be provided with an option to give or deny consent for use of specific data, revoke consent already granted, and request data deletion if required."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(iii)",
+      "issue": "The product does not disclose the purpose of obtaining consent at each stage of the interface with the borrower, as required by the RBI guidelines.",
+      "doc_evidence": "Later screens that ask for GST returns and bank statements do not say why they are needed.",
+      "severity": "medium",
+      "fix": "Update the user interface to explicitly disclose the purpose of data collection at each stage of the borrowing process, ensuring transparency as mandated by RBI.",
+      "verifier_note": "The RBI paragraph requires that the purpose of obtaining borrowers' consent be disclosed at each stage of the interface. The product feature describes a scenario where consent is given at signup with a single 'I agree' button, without specifying the purpose of data usage at that stage. Additionally, later screens that request sensitive information (like GST returns and bank statements) do not state why the information is needed. This failure to disclose the purpose of obtaining consent at each stage directly violates the requirement outlined in the RBI paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(ii)",
+      "issue": "The product does not allow the borrower to choose which data is used, revoke consent, or request data deletion, as required by the RBI guidelines.",
+      "doc_evidence": "At signup, the shopkeeper taps one \"I agree\" button that covers all uses of their data. There is no way to choose which data is used, to withdraw consent later, or to ask for data to be deleted; the app keeps the data permanently.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature explicitly states that there is no way to choose which data is used, to withdraw consent later, or to ask for data to be deleted; the app keeps the data permanently. This directly contradicts the RBI paragraph [DLD2025:12(ii)], which requires the borrower to be provided with an option to give or deny consent for use of specific data, revoke consent already granted, and request data deletion if required."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(iii)",
+      "issue": "The product does not disclose the purpose of obtaining consent at each stage of the interface with the borrower, as required by the RBI guidelines.",
+      "doc_evidence": "Later screens that ask for GST returns and bank statements do not say why they are needed.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the purpose of obtaining borrowers' consent be disclosed at each stage of the interface. The product feature describes a scenario where consent is given at signup with a single 'I agree' button, without specifying the purpose of data usage at that stage. Additionally, later screens that request sensitive information (like GST returns and bank statements) do not state why the information is needed. This failure to disclose the purpose of obtaining consent at each stage directly violates the requirement outlined in the RBI paragraph."
+    },
+    {
+      "feature": "Repayment",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes that repayments go directly into Tapti Finance's bank account, which appears to comply with the requirement that all loan servicing and repayment be executed directly into the RE’s bank account without any pass-through account or pool account of a third party. However, this feature does not explicitly mention whether the repayment is made directly by the borrower into the RE’s bank account, which is the requirement under this paragraph.",
+      "doc_evidence": "Repayment: Repayments go directly into Tapti Finance's bank account.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that repayments go directly into Tapti Finance's bank account. The RBI paragraph requires that loan servicing and repayment be executed directly by the borrower into the RE’s bank account without any pass-through account or pool account of a third party. The feature does not explicitly confirm that the borrower is making the repayment directly into the RE’s bank account, which is a requirement under the paragraph. However, the claim relies on the feature not mentioning this, which is not sufficient to determine a violation."
+    }
+  ],
+  "summary": "The compliance review of the Kirana Credit product, specifically the Inventory Loans for Shopkeepers, identified two issues against the RBI guidelines. First, the product does not allow borrowers to choose which data is used, revoke consent, or request data deletion, as required by DLD2025:12(ii). Second, the product does not disclose the purpose of obtaining consent at each stage of the interface with the borrower, as required by DLD2025:12(iii).",
+  "trace": {
+    "llm_calls": 14,
+    "prompt_tokens": 8649,
+    "output_tokens": 1219,
+    "llm_seconds": 88.9,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 20,
+    "retrieved": {
+      "0:Data Collection": [
+        "DLD2025:12(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(i)",
+        "KFS2024:8",
+        "DLD2025:13(ii)",
+        "DLD2025:5(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:13(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:27(ii)",
+        "DLD2025:19(i)"
+      ],
+      "1:Data Collection (4. Data collection)": [
+        "DLD2025:12(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:9(v)",
+        "DLD2025:17(iv)",
+        "DLD2025:17(v)"
+      ],
+      "2:Repayment": [
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:5(ii)",
+        "DLD2025:10(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:29(i)"
+      ],
+      "3:Product Description": [
+        "KFS2024:5",
+        "DLD2025:10(i)",
+        "DLD2025:8(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:15(i)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:5(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:26(i)",
+        "DLD2025:10(ii)",
+        "KFS2024:8"
+      ]
+    }
+  },
+  "seconds": 89.4
+}

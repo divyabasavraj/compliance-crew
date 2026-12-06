@@ -1,0 +1,151 @@
+{
+  "system": "crew",
+  "doc_id": "P29_recovery_practices",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Recovery Process",
+      "rule_id": "DLD2025:8(v)",
+      "issue": "The product feature does not disclose the recovery agent's particulars to the borrower before the first contact, which is a requirement under the RBI guidelines.",
+      "doc_evidence": "Borrowers are not sent the agency's name or the agent's details before the first contact.",
+      "severity": "medium",
+      "fix": "Update the product feature to disclose the recovery agent's name, contact details, and authority to the borrower before the first contact is made.",
+      "verifier_note": "The RBI paragraph [DLD2025:8(v)] explicitly requires that the particulars of the recovery agent be communicated to the borrower through email/SMS before the recovery agent contacts the borrower. The product feature states that borrowers are not sent the agency's name or the agent's details before the first contact, which directly contradicts the requirement in the RBI guideline."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The product feature allows the app to read the phone's contact list during the loan period for the purpose of contacting family members if the borrower cannot be reached. This violates the RBI requirement that REs/LSPs must not access mobile phone resources like contact lists, unless it is a one-time access for on-boarding/KYC purposes with explicit consent.",
+      "doc_evidence": "During the loan, the app reads the phone's contact list so agents can reach family members if the borrower cannot be contacted.",
+      "severity": "high",
+      "fix": "Remove the functionality that allows the app to read the phone's contact list during the loan period. If such access is required, ensure it is limited to one-time access during on-boarding/KYC with explicit consent from the borrower.",
+      "verifier_note": "The product feature allows the app to read the phone's contact list during the loan period, which is not limited to one-time access for on-boarding/KYC purposes. The RBI paragraph explicitly prohibits accessing mobile phone resources like contact lists, except for one-time access during on-boarding/KYC with explicit consent. The feature does not mention that the access is for on-boarding/KYC purposes or that explicit consent was obtained, and the access is during the loan period, not one-time."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Recovery Process",
+      "rule_id": "DLD2025:8(v)",
+      "issue": "The product feature does not disclose the recovery agent's particulars to the borrower before the first contact, which is a requirement under the RBI guidelines.",
+      "doc_evidence": "Borrowers are not sent the agency's name or the agent's details before the first contact.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:8(v)] explicitly requires that the particulars of the recovery agent be communicated to the borrower through email/SMS before the recovery agent contacts the borrower. The product feature states that borrowers are not sent the agency's name or the agent's details before the first contact, which directly contradicts the requirement in the RBI guideline."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:12(i)",
+      "issue": "The product feature allows the app to read the phone's contact list during the loan period for the purpose of contacting family members if the borrower cannot be reached. This violates the RBI requirement that REs/LSPs must not access mobile phone resources like contact lists, unless it is a one-time access for on-boarding/KYC purposes with explicit consent.",
+      "doc_evidence": "During the loan, the app reads the phone's contact list so agents can reach family members if the borrower cannot be contacted.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature allows the app to read the phone's contact list during the loan period, which is not limited to one-time access for on-boarding/KYC purposes. The RBI paragraph explicitly prohibits accessing mobile phone resources like contact lists, except for one-time access during on-boarding/KYC with explicit consent. The feature does not mention that the access is for on-boarding/KYC purposes or that explicit consent was obtained, and the access is during the loan period, not one-time."
+    },
+    {
+      "feature": "Repayment Method",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature allows EMIs to be debited from the borrower's account to Shivalik Bank by NACH, which implies that the repayment is being processed through a third-party (LSP) system. This may indirectly involve a pass-through account or pool account of the LSP, which is explicitly prohibited by this paragraph.",
+      "doc_evidence": "5. Repayment: EMIs are debited from the borrower's account to Shivalik Bank by NACH.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph prohibits the use of any pass-through account or pool account of a third party, including LSPs, for loan servicing and repayment. The product feature describes EMIs being debited directly from the borrower's account to Shivalik Bank by NACH. This does not explicitly involve a pass-through or pool account of an LSP. The feature does not confirm or imply that an LSP is involved in the transaction, and the use of NACH by the bank itself does not constitute a third-party pass-through account. Therefore, the claim relies on an assumption not supported by the feature text."
+    }
+  ],
+  "summary": "The compliance review of the AutoCredit Recovery Process identified two gaps against the RBI guidelines. First, the product feature does not disclose the recovery agent's particulars to the borrower before the first contact, violating [DLD2025:8(v)]. Second, the feature allows the app to read the phone's contact list during the loan period for contacting family members, which is not permitted under [DLD2025:12(i)] unless it is a one-time access for on-boarding/KYC purposes with explicit consent.",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 11006,
+    "output_tokens": 1360,
+    "llm_seconds": 101.9,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 23,
+    "retrieved": {
+      "0:Product Details": [
+        "KFS2024:5",
+        "DLD2025:6(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:8(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:17(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:26(ii)",
+        "DLD2025:29(i)",
+        "DLD2025:9(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:9(iv)"
+      ],
+      "1:Recovery Process": [
+        "DLD2025:8(v)",
+        "DLD2025:9(v)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(i)",
+        "DLD2025:5(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(i)",
+        "DLD2025:16(i)",
+        "DLD2025:6(ii)",
+        "DLD2025:11(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:24(iii)",
+        "DLD2025:7(i)"
+      ],
+      "2:Loan Documents": [
+        "DLD2025:8(iii)",
+        "KFS2024:5",
+        "KFS2024:6",
+        "KFS2024:7",
+        "KFS2024:4",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:6(iii)",
+        "KFS2024:8",
+        "DLD2025:8(i)",
+        "DLD2025:17(iv)"
+      ],
+      "3:Data Collection": [
+        "DLD2025:12(ii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:13(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:8(v)",
+        "DLD2025:9(v)",
+        "DLD2025:11(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:7(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:6(i)"
+      ],
+      "4:Repayment Method": [
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:10(i)",
+        "DLD2025:9(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:11(iv)",
+        "DLD2025:29(i)",
+        "DLD2025:17(iv)"
+      ]
+    }
+  },
+  "seconds": 102.5
+}

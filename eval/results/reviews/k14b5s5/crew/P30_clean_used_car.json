@@ -1,0 +1,178 @@
+{
+  "system": "crew",
+  "doc_id": "P30_clean_used_car",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature describes disbursal directly into the dealer's bank account. However, RBI's DLD2025:9(i) mandates that loan disbursal should be made into the bank account of the borrower, except for specific cases such as statutory mandates, co-lending transactions, or disbursals for specific end use where the loan is disbursed directly into the end-beneficiary's account. The feature as described does not align with this requirement as it disburses to the dealer's account, not the borrower's, and does not fall under the listed exceptions.",
+      "doc_evidence": "The loan is paid directly into the dealer's bank account, because the loan is only for buying that car.",
+      "severity": "high",
+      "fix": "Revise the product feature to ensure that loan disbursements are made directly into the borrower's bank account, unless an exception under RBI's DLD2025:9(i) applies. If disbursement to the dealer's account is necessary, ensure that it is explicitly justified under one of the listed exceptions (e.g., statutory mandates or specific end-use cases) and documented accordingly.",
+      "verifier_note": "The feature describes disbursal into the dealer's bank account, which is not the borrower's account. The RBI paragraph allows disbursal into the borrower's account, or into the end-beneficiary's account for specific end use. The feature does not state that the dealer is the end-beneficiary or that the disbursal falls under a statutory or regulatory mandate, co-lending transaction, or specific end use. Therefore, the feature violates the RBI paragraph."
+    },
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:23(ii)",
+      "issue": "The product feature does not explicitly confirm that the DLG set (portfolio over which DLG can be offered) consists of identifiable and measurable loan assets that have been sanctioned and remain fixed for the purpose of DLG cover.",
+      "doc_evidence": "Default loss guarantee: CarKey Mobility, a company under the Companies Act, 2013, provides a DLG of 5% of each portfolio as cash deposited with Pench Bank, invoked within 90 days overdue, under a Board-approved policy.",
+      "severity": "medium",
+      "fix": "Clarify and document the DLG set to ensure that it includes only identifiable, measurable, and fixed loan assets that have been sanctioned. This should be explicitly stated in the product feature description to meet RBI's requirement under DLD2025:23(ii).",
+      "verifier_note": "The product feature does not explicitly confirm that the DLG set consists of identifiable and measurable loan assets that have been sanctioned and remain fixed for the purpose of DLG cover. The RBI paragraph requires that the DLG set be fixed and not dynamic, but the feature does not confirm whether the portfolio is fixed or dynamic. The feature mentions that CarKey publishes its DLG portfolios and amounts on its website every month, which may imply some level of dynamism, but this is not explicitly confirmed. Since the feature does not explicitly confirm that the portfolio is fixed, it may be in violation of the requirement."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature describes disbursal directly into the dealer's bank account. However, RBI's DLD2025:9(i) mandates that loan disbursal should be made into the bank account of the borrower, except for specific cases such as statutory mandates, co-lending transactions, or disbursals for specific end use where the loan is disbursed directly into the end-beneficiary's account. The feature as described does not align with this requirement as it disburses to the dealer's account, not the borrower's, and does not fall under the listed exceptions.",
+      "doc_evidence": "The loan is paid directly into the dealer's bank account, because the loan is only for buying that car.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature describes disbursal into the dealer's bank account, which is not the borrower's account. The RBI paragraph allows disbursal into the borrower's account, or into the end-beneficiary's account for specific end use. The feature does not state that the dealer is the end-beneficiary or that the disbursal falls under a statutory or regulatory mandate, co-lending transaction, or specific end use. Therefore, the feature violates the RBI paragraph."
+    },
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:26(i)",
+      "issue": "The product feature states that the DLG is invoked within 90 days overdue, but the RBI paragraph requires that the DLG be invoked within a maximum overdue period of 120 days, unless the loan dues are made good by the borrower before that.",
+      "doc_evidence": "Default loss guarantee: CarKey Mobility, a company under the Companies Act, 2013, provides a DLG of 5% of each portfolio as cash deposited with Pench Bank, invoked within 90 days overdue, under a Board-approved policy.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph allows for the invocation of DLG within a maximum overdue period of 120 days. The product feature states that the DLG is invoked within 90 days, which is within the 120-day limit specified in the RBI paragraph. Therefore, the feature complies with the requirement."
+    },
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:23(ii)",
+      "issue": "The product feature does not explicitly confirm that the DLG set (portfolio over which DLG can be offered) consists of identifiable and measurable loan assets that have been sanctioned and remain fixed for the purpose of DLG cover.",
+      "doc_evidence": "Default loss guarantee: CarKey Mobility, a company under the Companies Act, 2013, provides a DLG of 5% of each portfolio as cash deposited with Pench Bank, invoked within 90 days overdue, under a Board-approved policy.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature does not explicitly confirm that the DLG set consists of identifiable and measurable loan assets that have been sanctioned and remain fixed for the purpose of DLG cover. The RBI paragraph requires that the DLG set be fixed and not dynamic, but the feature does not confirm whether the portfolio is fixed or dynamic. The feature mentions that CarKey publishes its DLG portfolios and amounts on its website every month, which may imply some level of dynamism, but this is not explicitly confirmed. Since the feature does not explicitly confirm that the portfolio is fixed, it may be in violation of the requirement."
+    },
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:27(i)",
+      "issue": "The product feature does not explicitly confirm that the LSP (CarKey Mobility) publishes on its website the total number of portfolios and the respective amount of each portfolio on which DLG has been offered.",
+      "doc_evidence": "CarKey publishes its DLG portfolios and amounts on its website every month within seven working days.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature explicitly states that CarKey Mobility publishes its DLG portfolios and amounts on its website every month within seven working days. This satisfies the requirement in [DLD2025:27(i)] that LSPs with a DLG arrangement must publish the total number of portfolios and the respective amount of each portfolio on their website. The name of the RE may or may not be disclosed, which is not relevant here as the feature does not mention the RE's name. Therefore, the feature complies with the RBI paragraph."
+    },
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:27(ii)",
+      "issue": "The product feature does not explicitly confirm that the disclosure is made on a monthly basis, with the disclosure for any given month to be provided no later than seven (7) working days following the conclusion of that month.",
+      "doc_evidence": "CarKey publishes its DLG portfolios and amounts on its website every month within seven working days.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature explicitly states that CarKey publishes its DLG portfolios and amounts on its website every month within seven working days. This directly complies with the requirement in [DLD2025:27(ii)] that disclosure be made on a monthly basis and provided no later than seven working days following the conclusion of that month."
+    },
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:19(i)",
+      "issue": "The product feature does not explicitly confirm that a Board-approved policy is in place before entering into any DLG arrangement, with details such as eligibility criteria for the DLG provider, nature and extent of DLG cover, process of monitoring and reviewing the DLG arrangement, and the details of the fees, if any.",
+      "doc_evidence": "Default loss guarantee: CarKey Mobility, a company under the Companies Act, 2013, provides a DLG of 5% of each portfolio as cash deposited with Pench Bank, invoked within 90 days overdue, under a Board-approved policy.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that the DLG is provided under a Board-approved policy. While it does not explicitly list all the required details (such as eligibility criteria, nature and extent of DLG cover, process of monitoring, and fees), the existence of a Board-approved policy is confirmed. The RBI paragraph requires that such a policy be in place before entering into any DLG arrangement and that it include certain minimum elements. The feature confirms the policy's existence but does not confirm that it contains all the required details. However, the claim is based on the feature not confirming the inclusion of specific details, which may not be explicitly mentioned in the feature. Since the feature does not explicitly state that the policy lacks these details, the claim is based on an assumption not confirmed by the feature."
+    }
+  ],
+  "summary": "The compliance review of the CarKey: Used-Car Loans Through Dealers product identified two key findings. First, a high-severity issue was found under DLD2025:9(i), where the product disburses loans directly into the dealer's bank account, which does not align with RBI's requirement that loan disbursal should be made into the borrower's account, except in specific exceptions. Second, a medium-severity issue was identified under DLD2025:23(ii), as the product does not explicitly confirm that the DLG set consists of identifiable and measurable loan assets that are sanctioned and fixed for DLG cover.",
+  "trace": {
+    "llm_calls": 19,
+    "prompt_tokens": 12290,
+    "output_tokens": 2289,
+    "llm_seconds": 160.4,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 6,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 26,
+    "retrieved": {
+      "0:Product": [
+        "KFS2024:5",
+        "DLD2025:6(iii)",
+        "DLD2025:26(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:17(v)",
+        "DLD2025:6",
+        "DLD2025:20(iii)",
+        "DLD2025:29(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:6(iv)",
+        "DLD2025:7(i)"
+      ],
+      "1:Disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(v)",
+        "DLD2025:6(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:7(ii)",
+        "KFS2024:7"
+      ],
+      "2:Default Loss Guarantee": [
+        "DLD2025:26(i)",
+        "DLD2025:23(i)",
+        "DLD2025:23(ii)",
+        "DLD2025:26(ii)",
+        "DLD2025:22(i)",
+        "DLD2025:15(i)",
+        "DLD2025:17(vi)",
+        "DLD2025:9(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:14(i)",
+        "DLD2025:27(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:18(i)",
+        "DLD2025:19(iii)",
+        "DLD2025:19(i)"
+      ],
+      "3:Data Collection": [
+        "DLD2025:13(iv)",
+        "DLD2025:12(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:17(v)",
+        "DLD2025:15(i)",
+        "DLD2025:14(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:17(iii)"
+      ],
+      "4:Credit Bureau Reporting": [
+        "DLD2025:11(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:11(i)",
+        "KFS2024:6",
+        "DLD2025:17(vii)",
+        "DLD2025:11(iv)",
+        "DLD2025:17(iv)",
+        "KFS2024:8",
+        "KFS2024:4",
+        "DLD2025:17(v)",
+        "KFS2024:7"
+      ]
+    }
+  },
+  "seconds": 160.9
+}

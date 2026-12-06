@@ -1,0 +1,235 @@
+{
+  "system": "crew",
+  "doc_id": "P02_quickcash_payday",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Pricing and Fees",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The platform fee of 3% of the loan amount, collected by QC Technologies from the borrower's account at disbursal, violates the requirement that fees payable to LSPs must be paid directly by the RE and not charged to or collected from the borrower.",
+      "doc_evidence": "QuickCash also charges the borrower a platform fee of 3% of the loan amount, collected by QC Technologies from the borrower's account at disbursal, for the use of the app.",
+      "severity": "high",
+      "fix": "Modify the loan disbursal process to ensure that the platform fee is paid directly by the RE to QC Technologies, rather than being collected from the borrower's account.",
+      "verifier_note": "The RBI paragraph [DLD2025:9(iv)] states that fees payable to LSPs must be paid directly by the RE and not charged to or collected from the borrower. The product feature describes a platform fee of 3% of the loan amount, collected by QC Technologies from the borrower's account at disbursal. This directly contradicts the requirement that such fees should not be charged to or collected from the borrower, but rather paid directly by the RE. Therefore, the feature does something the paragraph explicitly forbids."
+    },
+    {
+      "feature": "Pricing and Fees",
+      "rule_id": "KFS2024:8",
+      "issue": "The platform fee of 3% of the loan amount is not mentioned in the KFS, and thus cannot be charged to the borrower without explicit consent.",
+      "doc_evidence": "QuickCash also charges the borrower a platform fee of 3% of the loan amount, collected by QC Technologies from the borrower's account at disbursal, for the use of the app.",
+      "severity": "high",
+      "fix": "Update the KFS to explicitly disclose the 3% platform fee and obtain explicit consent from the borrower before charging this fee.",
+      "verifier_note": "The platform fee of 3% of the loan amount is not mentioned in the KFS, and according to [KFS2024:8], any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent. The feature does not state that the borrower has given explicit consent for this fee, and the fee is not listed in the KFS."
+    },
+    {
+      "feature": "Disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "Disbursal of loan by the RE shall always be made into the bank account of the borrower except for specific exceptions. The product feature describes that approved amounts are credited to the QuickCash wallet held by QC Technologies (LSP), which is a third-party account.",
+      "doc_evidence": "Approved amounts are first credited to the QuickCash wallet held by QC Technologies, and the user can move the money to their bank account at any time with one tap.",
+      "severity": "high",
+      "fix": "Revise the product feature to ensure that loan amounts are disbursed directly into the borrower’s bank account, in compliance with DLD2025:9(i).",
+      "verifier_note": "The RBI paragraph explicitly states that loan disbursement must be made into the borrower's bank account, except for specific exceptions. The product feature describes disbursement into a third-party account (QuickCash wallet held by QC Technologies, which is identified as an LSP), which is not allowed unless it falls under the specified exceptions. The feature does not indicate that the disbursement is made directly into the end-beneficiary's bank account or that it falls under one of the allowed exceptions (e.g., statutory mandates or co-lending). Therefore, the feature violates the RBI paragraph."
+    },
+    {
+      "feature": "Loan Offer and Key Facts Statement (KFS)",
+      "rule_id": "KFS2024:5",
+      "issue": "The KFS validity period is set to 30 minutes, which is less than the minimum required by the RBI for loans with tenor of seven days or more (at least three working days).",
+      "doc_evidence": "For speed, the offer and KFS expire 30 minutes after they are shown; after that the user must apply again.",
+      "severity": "medium",
+      "fix": "Extend the KFS validity period to at least three working days for loans with a tenor of seven days or more, as required by KFS2024:5.",
+      "verifier_note": "The RBI paragraph [KFS2024:5] requires that the KFS have a validity period of at least three working days for loans with a tenor of seven days or more. The product feature states that the KFS expires 30 minutes after being shown, which is significantly less than the minimum required by the RBI. Therefore, the feature does not comply with the regulation."
+    },
+    {
+      "feature": "Data Collection and Storage",
+      "rule_id": "DLD2025:13(ii)",
+      "issue": "The feature does not mention whether clear policy guidelines regarding the storage of customer data, including the type of data that can be stored, the length of time for which data can be stored, restrictions on the use of data, data destruction protocol, or standards for handling security breaches, are put in place and disclosed on the RE and LSP’s website and DLA.",
+      "doc_evidence": "All app data is stored on AWS Mumbai region servers. QC Technologies keeps only the borrower's name, address and phone number, which it needs to service the loan; all other data sits with Sahyadri Capital.",
+      "severity": "medium",
+      "fix": "Publish clear policy guidelines on the RE and LSP websites and in the DLA regarding data storage, retention, usage, destruction, and breach handling.",
+      "verifier_note": "The RBI paragraph requires that clear policy guidelines regarding the storage of customer data, including specific aspects like data types, storage duration, usage restrictions, data destruction protocols, and security breach handling, must be put in place and disclosed on the RE and LSP's website and DLA. The product feature does not mention whether such policies are in place or disclosed, nor does it confirm that they are prominently displayed on the website and DLA. Therefore, the feature fails to meet the requirements outlined in the RBI paragraph."
+    },
+    {
+      "feature": "Data Collection and Storage",
+      "rule_id": "DLD2025:17(iv)",
+      "issue": "The feature does not mention whether the DLA (QuickCash app) has a link to the RE’s website where further information about the loan products, the lender, the LSP, customer care, the Sachet Portal, and privacy policies can be accessed by the borrower.",
+      "doc_evidence": "All app data is stored on AWS Mumbai region servers. QC Technologies keeps only the borrower's name, address and phone number, which it needs to service the loan; all other data sits with Sahyadri Capital.",
+      "severity": "low",
+      "fix": "Add a link to the RE’s website within the DLA (QuickCash app) to ensure borrowers can access detailed information about the loan, lender, LSP, and privacy policies.",
+      "verifier_note": "The RBI paragraph requires that DLAs have a link to the RE’s website where borrowers can access information about loan products, the lender, the LSP, customer care, the Sachet Portal, and privacy policies. The product feature does not mention whether the DLA (QuickCash app) has such a link. Therefore, the feature fails to meet the requirement specified in the paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Pricing and Fees",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The platform fee of 3% of the loan amount, collected by QC Technologies from the borrower's account at disbursal, violates the requirement that fees payable to LSPs must be paid directly by the RE and not charged to or collected from the borrower.",
+      "doc_evidence": "QuickCash also charges the borrower a platform fee of 3% of the loan amount, collected by QC Technologies from the borrower's account at disbursal, for the use of the app.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:9(iv)] states that fees payable to LSPs must be paid directly by the RE and not charged to or collected from the borrower. The product feature describes a platform fee of 3% of the loan amount, collected by QC Technologies from the borrower's account at disbursal. This directly contradicts the requirement that such fees should not be charged to or collected from the borrower, but rather paid directly by the RE. Therefore, the feature does something the paragraph explicitly forbids."
+    },
+    {
+      "feature": "Pricing and Fees",
+      "rule_id": "KFS2024:8",
+      "issue": "The platform fee of 3% of the loan amount is not mentioned in the KFS, and thus cannot be charged to the borrower without explicit consent.",
+      "doc_evidence": "QuickCash also charges the borrower a platform fee of 3% of the loan amount, collected by QC Technologies from the borrower's account at disbursal, for the use of the app.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The platform fee of 3% of the loan amount is not mentioned in the KFS, and according to [KFS2024:8], any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent. The feature does not state that the borrower has given explicit consent for this fee, and the fee is not listed in the KFS."
+    },
+    {
+      "feature": "Disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "Disbursal of loan by the RE shall always be made into the bank account of the borrower except for specific exceptions. The product feature describes that approved amounts are credited to the QuickCash wallet held by QC Technologies (LSP), which is a third-party account.",
+      "doc_evidence": "Approved amounts are first credited to the QuickCash wallet held by QC Technologies, and the user can move the money to their bank account at any time with one tap.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly states that loan disbursement must be made into the borrower's bank account, except for specific exceptions. The product feature describes disbursement into a third-party account (QuickCash wallet held by QC Technologies, which is identified as an LSP), which is not allowed unless it falls under the specified exceptions. The feature does not indicate that the disbursement is made directly into the end-beneficiary's bank account or that it falls under one of the allowed exceptions (e.g., statutory mandates or co-lending). Therefore, the feature violates the RBI paragraph."
+    },
+    {
+      "feature": "Loan Offer and Key Facts Statement (KFS)",
+      "rule_id": "KFS2024:5",
+      "issue": "The KFS validity period is set to 30 minutes, which is less than the minimum required by the RBI for loans with tenor of seven days or more (at least three working days).",
+      "doc_evidence": "For speed, the offer and KFS expire 30 minutes after they are shown; after that the user must apply again.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [KFS2024:5] requires that the KFS have a validity period of at least three working days for loans with a tenor of seven days or more. The product feature states that the KFS expires 30 minutes after being shown, which is significantly less than the minimum required by the RBI. Therefore, the feature does not comply with the regulation."
+    },
+    {
+      "feature": "Data Collection and Storage",
+      "rule_id": "DLD2025:13(iv)",
+      "issue": "The product feature states that all data is stored on AWS Mumbai region servers, which is compliant with the requirement that data be stored only in servers located within India. However, the feature does not mention whether any data is processed outside India and, if so, whether it is deleted from servers outside India and brought back to India within 24 hours of processing.",
+      "doc_evidence": "All app data is stored on AWS Mumbai region servers. QC Technologies keeps only the borrower's name, address and phone number, which it needs to service the loan; all other data sits with Sahyadri Capital.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that if data is processed outside India, it must be deleted from servers outside India and brought back to India within 24 hours. The product feature does not mention whether any data is processed outside India or whether such data is handled in accordance with the 24-hour rule. Since the feature does not confirm compliance with this specific requirement, the claim relies on information not provided in the feature text. Therefore, the feature does not explicitly violate the paragraph, as the paragraph only mandates action if data is processed outside India, and the feature does not confirm that this has occurred."
+    },
+    {
+      "feature": "Data Collection and Storage",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "The product feature indicates that QC Technologies stores only minimal data (name, address, and phone number), which is in line with the requirement that LSPs do not store personal information except for basic minimal data required for operations or service. However, the feature does not explicitly state that the RE (Sahyadri Capital) is responsible for data privacy and security of the customer’s personal information on an ongoing basis.",
+      "doc_evidence": "All app data is stored on AWS Mumbai region servers. QC Technologies keeps only the borrower's name, address and phone number, which it needs to service the loan; all other data sits with Sahyadri Capital.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature does not explicitly state that Sahyadri Capital (the RE) is responsible for data privacy and security on an ongoing basis. However, the RBI paragraph does not require the feature to explicitly state this responsibility, but rather assigns it to the RE. The feature does not contradict this requirement; it merely omits a statement that is not mandated by the paragraph. The paragraph is satisfied as long as the RE is responsible, regardless of whether the feature explicitly states it."
+    },
+    {
+      "feature": "Data Collection and Storage",
+      "rule_id": "DLD2025:13(ii)",
+      "issue": "The feature does not mention whether clear policy guidelines regarding the storage of customer data, including the type of data that can be stored, the length of time for which data can be stored, restrictions on the use of data, data destruction protocol, or standards for handling security breaches, are put in place and disclosed on the RE and LSP’s website and DLA.",
+      "doc_evidence": "All app data is stored on AWS Mumbai region servers. QC Technologies keeps only the borrower's name, address and phone number, which it needs to service the loan; all other data sits with Sahyadri Capital.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that clear policy guidelines regarding the storage of customer data, including specific aspects like data types, storage duration, usage restrictions, data destruction protocols, and security breach handling, must be put in place and disclosed on the RE and LSP's website and DLA. The product feature does not mention whether such policies are in place or disclosed, nor does it confirm that they are prominently displayed on the website and DLA. Therefore, the feature fails to meet the requirements outlined in the RBI paragraph."
+    },
+    {
+      "feature": "Data Collection and Storage",
+      "rule_id": "DLD2025:17(iv)",
+      "issue": "The feature does not mention whether the DLA (QuickCash app) has a link to the RE’s website where further information about the loan products, the lender, the LSP, customer care, the Sachet Portal, and privacy policies can be accessed by the borrower.",
+      "doc_evidence": "All app data is stored on AWS Mumbai region servers. QC Technologies keeps only the borrower's name, address and phone number, which it needs to service the loan; all other data sits with Sahyadri Capital.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that DLAs have a link to the RE’s website where borrowers can access information about loan products, the lender, the LSP, customer care, the Sachet Portal, and privacy policies. The product feature does not mention whether the DLA (QuickCash app) has such a link. Therefore, the feature fails to meet the requirement specified in the paragraph."
+    }
+  ],
+  "summary": "The compliance review of the QuickCash: Instant Salary Advance product identified several gaps against RBI rules. Key findings include: (high) the platform fee of 3% is improperly collected from the borrower instead of being paid directly to the LSP; (high) the fee is not disclosed in the KFS without explicit consent; (high) loan disbursal is made to a third-party wallet instead of the borrower’s bank account; (medium) the KFS validity period is less than the minimum required; (medium) no clear data storage policies are disclosed; and (low) the DLA lacks a link to the RE’s website for further information. These findings require immediate attention to ensure compliance with RBI guidelines.",
+  "trace": {
+    "llm_calls": 21,
+    "prompt_tokens": 14239,
+    "output_tokens": 2894,
+    "llm_seconds": 214.3,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 8,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 29,
+    "retrieved": {
+      "0:Pricing and Fees": [
+        "KFS2024:8",
+        "DLD2025:9(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:10(i)",
+        "KFS2024:5",
+        "DLD2025:26(i)",
+        "DLD2025:11(iv)",
+        "DLD2025:16(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:17(ii)",
+        "KFS2024:6",
+        "DLD2025:19(iii)",
+        "DLD2025:23(i)",
+        "DLD2025:9(v)",
+        "KFS2024:7",
+        "DLD2025:13(iv)"
+      ],
+      "1:Disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(i)",
+        "DLD2025:10(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:19(i)",
+        "DLD2025:16(ii)"
+      ],
+      "2:Loan Offer and Key Facts Statement (KFS)": [
+        "KFS2024:6",
+        "KFS2024:5",
+        "KFS2024:8",
+        "KFS2024:7",
+        "KFS2024:4",
+        "DLD2025:8(i)",
+        "KFS2024:9",
+        "DLD2025:15(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:10(i)",
+        "KFS2024:10"
+      ],
+      "3:Data Collection and Storage": [
+        "DLD2025:13(iv)",
+        "DLD2025:13(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:16(i)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:17(iv)",
+        "DLD2025:17(ii)"
+      ],
+      "4:Repayment": [
+        "KFS2024:5",
+        "DLD2025:9(v)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(i)",
+        "DLD2025:9(i)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:29(i)",
+        "DLD2025:7(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:10(ii)",
+        "DLD2025:23(ii)"
+      ]
+    }
+  },
+  "seconds": 214.6
+}

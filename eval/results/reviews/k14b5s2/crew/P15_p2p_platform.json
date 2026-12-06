@@ -1,0 +1,157 @@
+{
+  "system": "crew",
+  "doc_id": "P15_p2p_platform",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:20(iii)",
+      "issue": "The product feature describes a default loss guarantee (DLG) provided by LendCircle to lenders, which is explicitly prohibited for NBFC-P2P platforms under this rule. The rule states that NBFC-P2P shall not enter into DLG arrangements for the loans facilitated over its platform.",
+      "doc_evidence": "2. Lender protection: To attract lenders, LendCircle offers a default loss guarantee: it will reimburse lenders for up to 3% of the principal in each loan pool that goes bad.",
+      "severity": "high",
+      "fix": "Remove or revise any mention of the default loss guarantee (DLG) provided by LendCircle in product documentation and ensure compliance with DLD2025:20(iii).",
+      "verifier_note": "The product feature describes a default loss guarantee (DLG) provided by LendCircle to lenders, which is explicitly prohibited for NBFC-P2P platforms under the RBI paragraph [DLD2025:20(iii)]. The rule states that NBFC-P2P shall not enter into DLG arrangements for the loans facilitated over its platform."
+    },
+    {
+      "feature": "Repayment Process",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes that borrowers repay into an escrow account maintained by a bank trustee, which implies the use of a third-party account. This directly contradicts the requirement in [DLD2025:9(ii)] that all loan servicing and repayment must be executed by the borrower directly into the RE’s bank account without any pass-through account or pool account of a third party, including the accounts of LSP.",
+      "doc_evidence": "3. Repayment: Borrowers repay into an escrow account maintained by a bank trustee, as required for P2P platforms.",
+      "severity": "high",
+      "fix": "Revise the repayment process to ensure that borrowers make direct payments to the RE's bank account, eliminating any use of third-party escrow or trustee accounts as required by DLD2025:9(ii).",
+      "verifier_note": "The product feature describes repayment into an escrow account maintained by a bank trustee, which constitutes a third-party account. The RBI paragraph explicitly prohibits the use of any pass-through or pool account of a third party, including those maintained by a bank trustee, for loan servicing or repayment. Therefore, the feature violates the requirement stated in the paragraph."
+    },
+    {
+      "feature": "Marketing Claims",
+      "rule_id": "DLD2025:17(vi)",
+      "issue": "The product feature states: 'LendCircle: guaranteed returns, approved and backed by the RBI.' This statement may mislead users into believing that the RBI has endorsed or authorized the product, which is explicitly prohibited.",
+      "doc_evidence": "LendCircle: guaranteed returns, approved and backed by the RBI.",
+      "severity": "high",
+      "fix": "Immediately remove any marketing claims suggesting RBI endorsement or authorization, and ensure all promotional materials are reviewed for compliance with DLD2025:17(vi).",
+      "verifier_note": "The product feature includes a statement that suggests the RBI has approved or backed the product, which could be misinterpreted as an endorsement or authorization by the RBI. This directly conflicts with the RBI paragraph [DLD2025:17(vi)], which explicitly prohibits such misrepresentation in marketing or promotional materials."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:20(iii)",
+      "issue": "The product feature describes a default loss guarantee (DLG) provided by LendCircle to lenders, which is explicitly prohibited for NBFC-P2P platforms under this rule. The rule states that NBFC-P2P shall not enter into DLG arrangements for the loans facilitated over its platform.",
+      "doc_evidence": "2. Lender protection: To attract lenders, LendCircle offers a default loss guarantee: it will reimburse lenders for up to 3% of the principal in each loan pool that goes bad.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a default loss guarantee (DLG) provided by LendCircle to lenders, which is explicitly prohibited for NBFC-P2P platforms under the RBI paragraph [DLD2025:20(iii)]. The rule states that NBFC-P2P shall not enter into DLG arrangements for the loans facilitated over its platform."
+    },
+    {
+      "feature": "Repayment Process",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes that borrowers repay into an escrow account maintained by a bank trustee, which implies the use of a third-party account. This directly contradicts the requirement in [DLD2025:9(ii)] that all loan servicing and repayment must be executed by the borrower directly into the RE’s bank account without any pass-through account or pool account of a third party, including the accounts of LSP.",
+      "doc_evidence": "3. Repayment: Borrowers repay into an escrow account maintained by a bank trustee, as required for P2P platforms.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes repayment into an escrow account maintained by a bank trustee, which constitutes a third-party account. The RBI paragraph explicitly prohibits the use of any pass-through or pool account of a third party, including those maintained by a bank trustee, for loan servicing or repayment. Therefore, the feature violates the requirement stated in the paragraph."
+    },
+    {
+      "feature": "Marketing Claims",
+      "rule_id": "DLD2025:17(vi)",
+      "issue": "The product feature states: 'LendCircle: guaranteed returns, approved and backed by the RBI.' This statement may mislead users into believing that the RBI has endorsed or authorized the product, which is explicitly prohibited.",
+      "doc_evidence": "LendCircle: guaranteed returns, approved and backed by the RBI.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature includes a statement that suggests the RBI has approved or backed the product, which could be misinterpreted as an endorsement or authorization by the RBI. This directly conflicts with the RBI paragraph [DLD2025:17(vi)], which explicitly prohibits such misrepresentation in marketing or promotional materials."
+    }
+  ],
+  "summary": "The compliance review of LendCircle: Peer-to-Peer Personal Loans identified three high-severity findings against the RBI's DLD2025 rules. First, the product feature includes a default loss guarantee (DLG), which is explicitly prohibited for NBFC-P2P platforms under [DLD2025:20(iii)]. Second, the use of an escrow account maintained by a bank trustee violates [DLD2025:9(ii)], as repayment must be made directly into the RE’s bank account without third-party pass-through accounts. Third, the product feature includes a misleading statement implying RBI endorsement, which is prohibited under [DLD2025:17(vi)].",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 10243,
+    "output_tokens": 1449,
+    "llm_seconds": 113.0,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 23,
+    "retrieved": {
+      "0:Default Loss Guarantee": [
+        "DLD2025:6(iv)",
+        "DLD2025:8(v)",
+        "DLD2025:6(iii)",
+        "DLD2025:10(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:20(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:14(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:6",
+        "DLD2025:9(ii)",
+        "DLD2025:6(ii)",
+        "DLD2025:23(i)",
+        "DLD2025:6(i)"
+      ],
+      "1:Repayment Process": [
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:20(iii)",
+        "DLD2025:19(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:6(ii)"
+      ],
+      "2:Marketing Claims": [
+        "DLD2025:6(iv)",
+        "DLD2025:14(i)",
+        "DLD2025:9(i)",
+        "DLD2025:17(vi)",
+        "DLD2025:19(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:16(ii)",
+        "DLD2025:21(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:6(iii)"
+      ],
+      "3:Data Collection": [
+        "DLD2025:12(i)",
+        "DLD2025:13(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:20(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:14(i)",
+        "DLD2025:13(iv)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:17(iii)"
+      ],
+      "4:Product Description": [
+        "DLD2025:8(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(iv)",
+        "DLD2025:6(ii)",
+        "DLD2025:6(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:6",
+        "DLD2025:8(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(i)",
+        "DLD2025:12(ii)"
+      ]
+    }
+  },
+  "seconds": 113.3
+}

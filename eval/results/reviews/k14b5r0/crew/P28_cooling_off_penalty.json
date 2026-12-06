@@ -1,0 +1,172 @@
+{
+  "system": "crew",
+  "doc_id": "P28_cooling_off_penalty",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The product feature describes that a ₹199 'credit insights subscription' is added to every EMI after disbursal, and it is not included in the KFS. This violates the requirement that any fees, charges, reimbursements, etc. payable to LSPs must be paid directly by the RE and not charged to or collected from the borrowers separately by the LSP.",
+      "doc_evidence": "After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "high",
+      "fix": "Remove the ₹199 'credit insights subscription' fee from the EMI and ensure that all fees payable to LSPs are paid directly by the RE, as required by DLD2025:9(iv).",
+      "verifier_note": "The RBI paragraph [DLD2025:9(iv)] prohibits LSPs from charging fees, charges, or reimbursements directly to borrowers. The product feature describes a ₹199 'credit insights subscription' being added to every EMI after disbursal, and it is not included in the KFS. This implies that the charge is being collected from the borrower as part of their EMI, which violates the requirement that such fees must be paid directly by the RE and not charged to the borrower by the LSP."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "KFS2024:8",
+      "issue": "The product feature describes that a ₹199 'credit insights subscription' is added to every EMI after disbursal, and it is not included in the KFS. This violates the requirement that any fees, charges, etc. which are not mentioned in the KFS cannot be charged by the REs to the borrower at any stage during the term of the loan without explicit consent of the borrower.",
+      "doc_evidence": "After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "high",
+      "fix": "Include the ₹199 'credit insights subscription' fee in the KFS and obtain explicit borrower consent before charging it, as mandated by KFS2024:8.",
+      "verifier_note": "The product feature describes a ₹199 'credit insights subscription' that is added to every EMI after disbursal, and it is explicitly stated that this charge is not included in the KFS. According to the RBI paragraph [KFS2024:8], any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent. Since the feature does not mention that explicit consent was obtained from the borrower for this charge, it violates the requirement."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:10(ii)",
+      "issue": "The product feature describes that borrowers who want to exit within 3 days must repay the principal plus the full first month's interest and a 4% foreclosure charge. This violates the requirement that RE may retain a reasonable one-time processing fee, if the customer exits the loan during the cooling-off period, but this, if applicable, shall be disclosed to the customer upfront in KFS. The feature does not mention a processing fee, but instead imposes a 4% foreclosure charge, which may be considered a penalty rather than a reasonable processing fee.",
+      "doc_evidence": "Borrowers who want to exit within 3 days must repay the principal plus the full first month's interest and a 4% foreclosure charge.",
+      "severity": "high",
+      "fix": "Revise the product feature to disclose a reasonable one-time processing fee (instead of a 4% foreclosure charge) in the KFS, as required by DLD2025:10(ii).",
+      "verifier_note": "The RBI paragraph allows RE to retain a reasonable one-time processing fee during the cooling-off period, provided it is disclosed upfront in KFS. The product feature does not mention a processing fee but instead imposes a 4% foreclosure charge. This charge is not described as a processing fee and may be considered a penalty. Since the feature does not disclose a processing fee and instead imposes a different type of charge, it fails to comply with the requirement that any such fee must be disclosed upfront in KFS."
+    },
+    {
+      "feature": "kfs_terms",
+      "rule_id": "KFS2024:5",
+      "issue": "The product feature states that the KFS is valid for 3 working days. However, RBI's paragraph [KFS2024:5] specifies that the validity period of the KFS must be at least three working days for loans with a tenor of seven days or more, and one working day for loans with a tenor of less than seven days. The product feature does not specify the loan tenor, which could lead to a potential non-compliance if the loan tenor is less than seven days.",
+      "doc_evidence": "4. KFS: The KFS has a unique proposal number and is valid for 3 working days.",
+      "severity": "medium",
+      "fix": "Specify the loan tenor in the product feature to ensure compliance with KFS2024:5, which requires the KFS to be valid for at least one working day for loans with a tenor of less than seven days.",
+      "verifier_note": "The product feature states that the KFS is valid for 3 working days, but does not specify the loan tenor. According to RBI paragraph [KFS2024:5], the validity period depends on the loan tenor. If the loan tenor is less than seven days, the validity period must be one working day, not three. Since the product feature does not specify the loan tenor, it could potentially violate the RBI requirement if applied to loans with a tenor of less than seven days."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:9(iv)",
+      "issue": "The product feature describes that a ₹199 'credit insights subscription' is added to every EMI after disbursal, and it is not included in the KFS. This violates the requirement that any fees, charges, reimbursements, etc. payable to LSPs must be paid directly by the RE and not charged to or collected from the borrowers separately by the LSP.",
+      "doc_evidence": "After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:9(iv)] prohibits LSPs from charging fees, charges, or reimbursements directly to borrowers. The product feature describes a ₹199 'credit insights subscription' being added to every EMI after disbursal, and it is not included in the KFS. This implies that the charge is being collected from the borrower as part of their EMI, which violates the requirement that such fees must be paid directly by the RE and not charged to the borrower by the LSP."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "KFS2024:8",
+      "issue": "The product feature describes that a ₹199 'credit insights subscription' is added to every EMI after disbursal, and it is not included in the KFS. This violates the requirement that any fees, charges, etc. which are not mentioned in the KFS cannot be charged by the REs to the borrower at any stage during the term of the loan without explicit consent of the borrower.",
+      "doc_evidence": "After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a ₹199 'credit insights subscription' that is added to every EMI after disbursal, and it is explicitly stated that this charge is not included in the KFS. According to the RBI paragraph [KFS2024:8], any fees not mentioned in the KFS cannot be charged to the borrower without explicit consent. Since the feature does not mention that explicit consent was obtained from the borrower for this charge, it violates the requirement."
+    },
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:10(ii)",
+      "issue": "The product feature describes that borrowers who want to exit within 3 days must repay the principal plus the full first month's interest and a 4% foreclosure charge. This violates the requirement that RE may retain a reasonable one-time processing fee, if the customer exits the loan during the cooling-off period, but this, if applicable, shall be disclosed to the customer upfront in KFS. The feature does not mention a processing fee, but instead imposes a 4% foreclosure charge, which may be considered a penalty rather than a reasonable processing fee.",
+      "doc_evidence": "Borrowers who want to exit within 3 days must repay the principal plus the full first month's interest and a 4% foreclosure charge.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph allows RE to retain a reasonable one-time processing fee during the cooling-off period, provided it is disclosed upfront in KFS. The product feature does not mention a processing fee but instead imposes a 4% foreclosure charge. This charge is not described as a processing fee and may be considered a penalty. Since the feature does not disclose a processing fee and instead imposes a different type of charge, it fails to comply with the requirement that any such fee must be disclosed upfront in KFS."
+    },
+    {
+      "feature": "kfs_terms",
+      "rule_id": "KFS2024:5",
+      "issue": "The product feature states that the KFS is valid for 3 working days. However, RBI's paragraph [KFS2024:5] specifies that the validity period of the KFS must be at least three working days for loans with a tenor of seven days or more, and one working day for loans with a tenor of less than seven days. The product feature does not specify the loan tenor, which could lead to a potential non-compliance if the loan tenor is less than seven days.",
+      "doc_evidence": "4. KFS: The KFS has a unique proposal number and is valid for 3 working days.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that the KFS is valid for 3 working days, but does not specify the loan tenor. According to RBI paragraph [KFS2024:5], the validity period depends on the loan tenor. If the loan tenor is less than seven days, the validity period must be one working day, not three. Since the product feature does not specify the loan tenor, it could potentially violate the RBI requirement if applied to loans with a tenor of less than seven days."
+    }
+  ],
+  "summary": "The compliance review of the product 'RupeeRush: Instant Personal Loans' identified several gaps against RBI regulations. A high-risk issue was found under [DLD2025:9(iv)] and [KFS2024:8], where a ₹199 'credit insights subscription' is added to every EMI after disbursal without being included in the KFS, violating the requirement that such fees must be paid directly by the RE and not charged to the borrower. Another high-risk issue was identified under [DLD2025:10(ii)], where a 4% foreclosure charge is imposed on borrowers exiting within 3 days, which may be considered a penalty rather than a reasonable processing fee, and is not disclosed in the KFS. A medium-risk issue was found under [KFS2024:5], as the product does not specify the loan tenor, potentially leading to non-compliance if the loan tenor is less than seven days.",
+  "trace": {
+    "llm_calls": 15,
+    "prompt_tokens": 10491,
+    "output_tokens": 2006,
+    "llm_seconds": 150.3,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 4,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 21,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:14(i)",
+        "DLD2025:16(i)",
+        "DLD2025:5(vii)",
+        "DLD2025:20(iii)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:20(ii)",
+        "KFS2024:10"
+      ],
+      "1:fees": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "KFS2024:5",
+        "DLD2025:26(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:29(i)",
+        "KFS2024:7",
+        "DLD2025:9(v)",
+        "KFS2024:8",
+        "DLD2025:15(i)",
+        "DLD2025:9(i)",
+        "DLD2025:8(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:16(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:19(iv)",
+        "KFS2024:10",
+        "DLD2025:16(ii)"
+      ],
+      "2:product_terms": [
+        "DLD2025:12(ii)",
+        "KFS2024:5",
+        "DLD2025:12(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:8(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:20(iii)"
+      ],
+      "3:kfs_terms": [
+        "KFS2024:5",
+        "KFS2024:4",
+        "KFS2024:9",
+        "DLD2025:27(ii)",
+        "KFS2024:6",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:17(vi)",
+        "DLD2025:16(i)",
+        "KFS2024:8",
+        "KFS2024:10",
+        "KFS2024:7",
+        "DLD2025:26(i)",
+        "DLD2025:8(i)"
+      ]
+    }
+  },
+  "seconds": 150.6
+}

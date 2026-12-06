@@ -1,0 +1,138 @@
+{
+  "system": "crew",
+  "doc_id": "P21_dla_reporting",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "credit_bureau_reporting",
+      "rule_id": "DLD2025:17(i)",
+      "issue": "The bank's own app, Vasant Loans, has been reported on the RBI CIMS portal, but the three partner LSP apps (CashKart, EasyEMI, and FarmFund) are not reported. According to the RBI directions, the regulated entity (RE) is required to report all DLAs deployed or joined by them, whether their own or those of the LSPs, on the CIMS portal.",
+      "doc_evidence": "Only the bank's own app, Vasant Loans, has been reported on the RBI CIMS portal. The three partner LSP apps are not reported because they belong to the partners.",
+      "severity": "high",
+      "fix": "Report the three partner LSP apps (CashKart, EasyEMI, and FarmFund) on the RBI CIMS portal immediately to ensure full compliance with RBI directions.",
+      "verifier_note": "The RBI paragraph requires the RE to report all DLAs, whether their own or those of the LSPs. The product feature states that only the bank's own app (Vasant Loans) has been reported, and the three partner LSP apps are not reported because they belong to the partners. This fails to meet the requirement of reporting all DLAs, including those of the LSPs, which the RE is responsible for reporting according to the directions."
+    },
+    {
+      "feature": "apps",
+      "rule_id": "DLD2025:17(ii)",
+      "issue": "The product feature mentions that the bank will add the new LSP app, StudyCash, to its records at the next annual review, but it does not mention updating the list of DLAs in the CIMS portal as and when additional DLAs are deployed, which is a requirement under this rule.",
+      "doc_evidence": "The bank will add it to its records at the next annual review.",
+      "severity": "medium",
+      "fix": "Update the CIMS portal with any new DLAs as they are deployed, and ensure this process is clearly documented and communicated in the product feature and internal compliance procedures.",
+      "verifier_note": "The feature mentions that the bank will add the new LSP app to its records at the next annual review, but it does not explicitly mention updating the list of DLAs in the CIMS portal as and when additional DLAs are deployed. The RBI paragraph requires that updates be filed in the CIMS portal as and when changes occur, not just at annual reviews. The feature does not confirm compliance with this specific requirement."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "credit_bureau_reporting",
+      "rule_id": "DLD2025:17(i)",
+      "issue": "The bank's own app, Vasant Loans, has been reported on the RBI CIMS portal, but the three partner LSP apps (CashKart, EasyEMI, and FarmFund) are not reported. According to the RBI directions, the regulated entity (RE) is required to report all DLAs deployed or joined by them, whether their own or those of the LSPs, on the CIMS portal.",
+      "doc_evidence": "Only the bank's own app, Vasant Loans, has been reported on the RBI CIMS portal. The three partner LSP apps are not reported because they belong to the partners.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires the RE to report all DLAs, whether their own or those of the LSPs. The product feature states that only the bank's own app (Vasant Loans) has been reported, and the three partner LSP apps are not reported because they belong to the partners. This fails to meet the requirement of reporting all DLAs, including those of the LSPs, which the RE is responsible for reporting according to the directions."
+    },
+    {
+      "feature": "apps",
+      "rule_id": "DLD2025:8(iv)",
+      "issue": "The product feature does not mention that the RE's website includes details of all DLAs and LSPs, including the activities for which they have been engaged, which is a requirement under this rule.",
+      "doc_evidence": "Apps: Vasant Bank lends through its own app and through the three LSP apps listed above.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The paragraph requires that the RE's website include details of all DLAs and LSPs along with the activities for which they have been engaged. The product feature does not mention whether the RE's website includes this information. However, the feature does not explicitly confirm that it does not include such details, nor does it state that the website is not maintained as required. The claim is based on the absence of information, which is not sufficient to determine a violation since the feature does not explicitly confirm or deny the inclusion of the required details."
+    },
+    {
+      "feature": "apps",
+      "rule_id": "DLD2025:17(ii)",
+      "issue": "The product feature mentions that the bank will add the new LSP app, StudyCash, to its records at the next annual review, but it does not mention updating the list of DLAs in the CIMS portal as and when additional DLAs are deployed, which is a requirement under this rule.",
+      "doc_evidence": "The bank will add it to its records at the next annual review.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature mentions that the bank will add the new LSP app to its records at the next annual review, but it does not explicitly mention updating the list of DLAs in the CIMS portal as and when additional DLAs are deployed. The RBI paragraph requires that updates be filed in the CIMS portal as and when changes occur, not just at annual reviews. The feature does not confirm compliance with this specific requirement."
+    }
+  ],
+  "summary": "The compliance review of the digital apps used by Vasant Bank identified two issues related to the reporting of Digital Lending Apps (DLAs) on the RBI CIMS portal. First, the three partner LSP apps (CashKart, EasyEMI, and FarmFund) are not reported on the CIMS portal, despite being deployed or joined by the bank, which violates the requirement under DLD2025:17(i) to report all DLAs. Second, while the product feature mentions that the new LSP app, StudyCash, will be added to the bank's records at the next annual review, it does not specify that the list of DLAs in the CIMS portal must be updated promptly when new DLAs are deployed, as required under DLD2025:17(ii).",
+  "trace": {
+    "llm_calls": 14,
+    "prompt_tokens": 9370,
+    "output_tokens": 1449,
+    "llm_seconds": 104.5,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 20,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:6(iv)",
+        "KFS2024:4",
+        "KFS2024:7",
+        "DLD2025:8(ii)"
+      ],
+      "1:credit_bureau_reporting": [
+        "DLD2025:17(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:17(vii)",
+        "DLD2025:17(v)",
+        "DLD2025:16(ii)",
+        "DLD2025:12(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:17(iii)",
+        "DLD2025:27(i)",
+        "DLD2025:17(vi)"
+      ],
+      "2:grievance_redressal": [
+        "DLD2025:8(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:11(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:14(i)",
+        "DLD2025:11(i)",
+        "DLD2025:17(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:17(i)"
+      ],
+      "3:apps": [
+        "DLD2025:9(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:9(iii)",
+        "DLD2025:5(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:27(ii)",
+        "KFS2024:6",
+        "DLD2025:19(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:17(vi)",
+        "DLD2025:12(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:6",
+        "DLD2025:17(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(i)",
+        "DLD2025:24(iv)",
+        "DLD2025:17(ii)",
+        "DLD2025:29(i)",
+        "DLD2025:5(iii)"
+      ]
+    }
+  },
+  "seconds": 105.0
+}

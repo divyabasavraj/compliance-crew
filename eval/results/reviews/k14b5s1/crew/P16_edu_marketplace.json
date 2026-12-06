@@ -1,0 +1,144 @@
+{
+  "system": "crew",
+  "doc_id": "P16_edu_marketplace",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature describes that the course fee is paid directly into the training institute's bank account. However, RBI's guidelines specify that loan disbursement by the RE should be made into the bank account of the borrower, except in specific cases where the loan is disbursed directly into the end-beneficiary's account. In this case, the training institute is not the borrower, and the feature does not indicate that the borrower is the end-beneficiary, which may violate the requirement that disbursement should be made into the borrower's account.",
+      "doc_evidence": "The course fee is paid by the lender directly into the training institute's bank account.",
+      "severity": "high",
+      "fix": "Revise the product feature to ensure that loan disbursements are made directly into the borrower's bank account, unless the borrower is explicitly identified as the end-beneficiary. Update internal processes and documentation to align with RBI guidelines.",
+      "verifier_note": "The RBI paragraph allows disbursement into the end-beneficiary's account, but only if the loan is for a specific end use. The product feature describes disbursement into the training institute's account, which is not the borrower's account nor the end-beneficiary's account (as the feature does not state that the training institute is the end-beneficiary). The feature does not meet the conditions outlined in the RBI paragraph and thus violates it."
+    },
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:6(ii)",
+      "issue": "The mechanism used by the LSP to match borrowers with lenders is not consistent for similarly placed borrowers, as the rules are not documented and may change weekly without any written record.",
+      "doc_evidence": "Which lenders are shown depends on a rule set the sales team adjusts weekly. Borrowers with the same profile may see different lenders on different days, and the rules are not written down anywhere.",
+      "severity": "medium",
+      "fix": "Document and standardize the rules used by the LSP to match borrowers with lenders. Ensure that any changes to these rules are recorded in writing and communicated to all relevant stakeholders.",
+      "verifier_note": "The RBI paragraph requires that the LSP follow a consistent approach for similarly placed borrowers and that any mechanism and changes to it be properly documented. The product feature describes a situation where the rules for matching borrowers with lenders are not documented and may change weekly, leading to potentially inconsistent treatment of similarly placed borrowers."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(ii)",
+      "issue": "The product feature does not mention having clear policy guidelines regarding the storage of customer data, including the type of data that can be stored, the length of time for which data can be stored, restrictions on the use of data, data destruction protocol, standards for handling security breach, etc., and also does not mention that these guidelines are disclosed prominently on the website and DLA.",
+      "doc_evidence": "5. Data storage: Upskill Credit keeps borrowers' bank statements, salary slips and credit bureau reports on its own servers for three years to improve its matching models.",
+      "severity": "medium",
+      "fix": "Develop and disclose clear policy guidelines for customer data storage on the lender's website and DLA. These guidelines should include data types, retention periods, usage restrictions, data destruction protocols, and breach handling procedures.",
+      "verifier_note": "The product feature does not explicitly mention having clear policy guidelines regarding the storage of customer data, including the required elements such as data destruction protocols, security breach standards, or disclosure on the website and DLA. While the feature describes some data storage practices (e.g., storing certain data for three years), it does not address the broader policy guidelines or their disclosure as required by the RBI paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature describes that the course fee is paid directly into the training institute's bank account. However, RBI's guidelines specify that loan disbursement by the RE should be made into the bank account of the borrower, except in specific cases where the loan is disbursed directly into the end-beneficiary's account. In this case, the training institute is not the borrower, and the feature does not indicate that the borrower is the end-beneficiary, which may violate the requirement that disbursement should be made into the borrower's account.",
+      "doc_evidence": "The course fee is paid by the lender directly into the training institute's bank account.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph allows disbursement into the end-beneficiary's account, but only if the loan is for a specific end use. The product feature describes disbursement into the training institute's account, which is not the borrower's account nor the end-beneficiary's account (as the feature does not state that the training institute is the end-beneficiary). The feature does not meet the conditions outlined in the RBI paragraph and thus violates it."
+    },
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:6(ii)",
+      "issue": "The mechanism used by the LSP to match borrowers with lenders is not consistent for similarly placed borrowers, as the rules are not documented and may change weekly without any written record.",
+      "doc_evidence": "Which lenders are shown depends on a rule set the sales team adjusts weekly. Borrowers with the same profile may see different lenders on different days, and the rules are not written down anywhere.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the LSP follow a consistent approach for similarly placed borrowers and that any mechanism and changes to it be properly documented. The product feature describes a situation where the rules for matching borrowers with lenders are not documented and may change weekly, leading to potentially inconsistent treatment of similarly placed borrowers."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(ii)",
+      "issue": "The product feature does not mention having clear policy guidelines regarding the storage of customer data, including the type of data that can be stored, the length of time for which data can be stored, restrictions on the use of data, data destruction protocol, standards for handling security breach, etc., and also does not mention that these guidelines are disclosed prominently on the website and DLA.",
+      "doc_evidence": "5. Data storage: Upskill Credit keeps borrowers' bank statements, salary slips and credit bureau reports on its own servers for three years to improve its matching models.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature does not explicitly mention having clear policy guidelines regarding the storage of customer data, including the required elements such as data destruction protocols, security breach standards, or disclosure on the website and DLA. While the feature describes some data storage practices (e.g., storing certain data for three years), it does not address the broader policy guidelines or their disclosure as required by the RBI paragraph."
+    }
+  ],
+  "summary": "The compliance review of the SkillLoan product identified three key findings. First, a high-risk issue was found under DLD2025:9(i), where the product feature allows course fee disbursement directly to the training institute's bank account, which may violate RBI guidelines requiring disbursement to the borrower's account. Second, a medium-risk issue was identified under DLD2025:6(ii), as the LSP's mechanism for matching borrowers with lenders lacks consistency and is not documented. Third, a medium-risk issue was found under DLD2025:13(ii), as the product does not have clear policy guidelines for customer data storage and management, nor does it disclose these guidelines prominently on the website and DLA.",
+  "trace": {
+    "llm_calls": 14,
+    "prompt_tokens": 9140,
+    "output_tokens": 1451,
+    "llm_seconds": 111.5,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 20,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:11(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:6(ii)",
+        "DLD2025:6(iv)"
+      ],
+      "1:data_collection": [
+        "DLD2025:6(iii)",
+        "DLD2025:6(i)",
+        "DLD2025:6(iv)",
+        "DLD2025:10(ii)",
+        "DLD2025:6(ii)",
+        "DLD2025:7(i)",
+        "DLD2025:15(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:20(iii)",
+        "DLD2025:8(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:23(ii)",
+        "KFS2024:5",
+        "DLD2025:6",
+        "DLD2025:8(v)",
+        "KFS2024:4"
+      ],
+      "2:data_collection (3. Offer display)": [
+        "DLD2025:6(iii)",
+        "KFS2024:6",
+        "DLD2025:6(iv)",
+        "KFS2024:7",
+        "DLD2025:6(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "KFS2024:8",
+        "DLD2025:9(iv)",
+        "DLD2025:10(i)",
+        "DLD2025:6(ii)",
+        "DLD2025:7(i)"
+      ],
+      "3:data_storage": [
+        "DLD2025:13(iv)",
+        "DLD2025:13(ii)",
+        "KFS2024:5",
+        "DLD2025:8(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:16(i)",
+        "DLD2025:7(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(iv)",
+        "KFS2024:7"
+      ]
+    }
+  },
+  "seconds": 111.8
+}

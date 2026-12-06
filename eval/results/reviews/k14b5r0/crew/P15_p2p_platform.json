@@ -1,0 +1,215 @@
+{
+  "system": "crew",
+  "doc_id": "P15_p2p_platform",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Repayment Process",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes repayment into an escrow account maintained by a bank trustee, which implies the use of a third-party account. This directly contradicts the requirement that all loan servicing and repayment must be executed by the borrower directly into the RE’s bank account without any pass-through account or pool account of a third party, including LSPs.",
+      "doc_evidence": "3. Repayment: Borrowers repay into an escrow account maintained by a bank trustee, as required for P2P platforms.",
+      "severity": "high",
+      "fix": "Revise the repayment process to ensure that all repayments are made directly into the RE’s bank account, eliminating the use of any third-party escrow account.",
+      "verifier_note": "The product feature describes repayment into an escrow account maintained by a bank trustee, which is a third-party account. The RBI paragraph explicitly prohibits the use of any pass-through account or pool account of a third party, including LSPs, for loan servicing and repayment. The escrow account, being maintained by a third party (the bank trustee), falls under the prohibited category."
+    },
+    {
+      "feature": "Marketing Claims",
+      "rule_id": "DLD2025:17(vi)",
+      "issue": "The product feature states: 'LendCircle: guaranteed returns, approved and backed by the RBI.' This statement may misrepresent the involvement or endorsement of the RBI, which is prohibited under the rule.",
+      "doc_evidence": "LendCircle: guaranteed returns, approved and backed by the RBI.",
+      "severity": "high",
+      "fix": "Remove or rephrase the statement to eliminate any implication of RBI endorsement or involvement, ensuring compliance with marketing regulations.",
+      "verifier_note": "The product feature includes a statement that suggests the RBI has approved or backed LendCircle, which could be interpreted as misrepresentation of the RBI's involvement or endorsement. This is prohibited under the RBI paragraph [DLD2025:17(vi)], which explicitly forbids such misrepresentation in marketing or promotional materials."
+    },
+    {
+      "feature": "Product Structure",
+      "rule_id": "DLD2025:6(iii)",
+      "issue": "The product structure does not explicitly mention the inclusion of required details such as APR, monthly repayment obligation, and penal charges in the digital view of loan offers from matching lenders, which is necessary for enabling fair comparison between various offers.",
+      "doc_evidence": "Product: Borrowers list loan requests of ₹10,000 to ₹5,00,000; individual lenders on the platform choose which requests to fund.",
+      "severity": "medium",
+      "fix": "Update the digital loan offer view to include mandatory details such as APR, monthly repayment obligations, and penal charges for transparency and fair comparison.",
+      "verifier_note": "The RBI paragraph [DLD2025:6(iii)] requires that the digital view of loan offers include specific details such as APR, monthly repayment obligation, and penal charges (if applicable) to enable fair comparison between offers. The product feature does not explicitly mention the inclusion of these details in the digital view of loan offers. Therefore, the feature fails to meet the requirement specified in the paragraph."
+    },
+    {
+      "feature": "Product Structure",
+      "rule_id": "DLD2025:8(i)",
+      "issue": "The product structure does not explicitly mention the provision of a Key Fact Statement (KFS) to borrowers as required by RBI.",
+      "doc_evidence": "Product: Borrowers list loan requests of ₹10,000 to ₹5,00,000; individual lenders on the platform choose which requests to fund.",
+      "severity": "medium",
+      "fix": "Ensure that a Key Fact Statement (KFS) is provided to all borrowers as part of the loan process, in accordance with RBI guidelines.",
+      "verifier_note": "The RBI paragraph explicitly requires the provision of a Key Fact Statement (KFS) to borrowers. The product feature does not mention the provision of a KFS, and there is no indication that it is provided in any other way. Therefore, the feature fails to comply with the requirement stated in the RBI paragraph."
+    },
+    {
+      "feature": "Product Structure",
+      "rule_id": "DLD2025:8(iv)",
+      "issue": "The product structure does not explicitly mention the maintenance of a website by the RE with details of digital lending products, DLAs, LSPs, customer care, and grievance redressal mechanisms, as required by RBI.",
+      "doc_evidence": "Product: Borrowers list loan requests of ₹10,000 to ₹5,00,000; individual lenders on the platform choose which requests to fund.",
+      "severity": "medium",
+      "fix": "Develop and maintain a dedicated website for the RE that includes information on digital lending products, DLAs, LSPs, and grievance redressal mechanisms as mandated by RBI.",
+      "verifier_note": "The product feature describes a platform where borrowers list loan requests and lenders choose to fund them. This does not indicate that the RE (regulated entity) is maintaining a website with the required details as specified in the RBI paragraph. The feature does not confirm that the RE has a website with the necessary information, nor does it mention the presence of DLAs, LSPs, customer care, or grievance redressal mechanisms on such a website. Therefore, the feature fails to meet the requirements outlined in the RBI paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Default Loss Guarantee",
+      "rule_id": "DLD2025:23(i)",
+      "issue": "The product feature describes a default loss guarantee of up to 3% of the principal in each loan pool that goes bad. This may exceed the cap of 5% of the total amount disbursed out of that loan portfolio at any given time, as specified in the rule.",
+      "doc_evidence": "To attract lenders, LendCircle offers a default loss guarantee: it will reimburse lenders for up to 3% of the principal in each loan pool that goes bad.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a default loss guarantee of up to 3% of the principal in each loan pool that goes bad. The RBI paragraph specifies a cap of 5% of the total amount disbursed out of that loan portfolio. Since 3% is less than 5%, the feature does not exceed the cap and complies with the rule."
+    },
+    {
+      "feature": "Repayment Process",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes repayment into an escrow account maintained by a bank trustee, which implies the use of a third-party account. This directly contradicts the requirement that all loan servicing and repayment must be executed by the borrower directly into the RE’s bank account without any pass-through account or pool account of a third party, including LSPs.",
+      "doc_evidence": "3. Repayment: Borrowers repay into an escrow account maintained by a bank trustee, as required for P2P platforms.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes repayment into an escrow account maintained by a bank trustee, which is a third-party account. The RBI paragraph explicitly prohibits the use of any pass-through account or pool account of a third party, including LSPs, for loan servicing and repayment. The escrow account, being maintained by a third party (the bank trustee), falls under the prohibited category."
+    },
+    {
+      "feature": "Marketing Claims",
+      "rule_id": "DLD2025:17(vi)",
+      "issue": "The product feature states: 'LendCircle: guaranteed returns, approved and backed by the RBI.' This statement may misrepresent the involvement or endorsement of the RBI, which is prohibited under the rule.",
+      "doc_evidence": "LendCircle: guaranteed returns, approved and backed by the RBI.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature includes a statement that suggests the RBI has approved or backed LendCircle, which could be interpreted as misrepresentation of the RBI's involvement or endorsement. This is prohibited under the RBI paragraph [DLD2025:17(vi)], which explicitly forbids such misrepresentation in marketing or promotional materials."
+    },
+    {
+      "feature": "Product Structure",
+      "rule_id": "DLD2025:6(iii)",
+      "issue": "The product structure does not explicitly mention the inclusion of required details such as APR, monthly repayment obligation, and penal charges in the digital view of loan offers from matching lenders, which is necessary for enabling fair comparison between various offers.",
+      "doc_evidence": "Product: Borrowers list loan requests of ₹10,000 to ₹5,00,000; individual lenders on the platform choose which requests to fund.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:6(iii)] requires that the digital view of loan offers include specific details such as APR, monthly repayment obligation, and penal charges (if applicable) to enable fair comparison between offers. The product feature does not explicitly mention the inclusion of these details in the digital view of loan offers. Therefore, the feature fails to meet the requirement specified in the paragraph."
+    },
+    {
+      "feature": "Product Structure",
+      "rule_id": "DLD2025:6(i)",
+      "issue": "The product structure does not explicitly mention the disclosure of the names of unmatched lenders in the digital view of loan offers.",
+      "doc_evidence": "Product: Borrowers list loan requests of ₹10,000 to ₹5,00,000; individual lenders on the platform choose which requests to fund.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the LSP provide a digital view of all loan offers matching the borrower’s request and also disclose the names of unmatched lenders. The product feature describes a system where borrowers list loan requests and lenders choose which requests to fund, but it does not explicitly mention the disclosure of unmatched lenders. However, the absence of explicit mention does not necessarily mean the feature fails to comply, as the feature may still implicitly or functionally meet the requirement. Since the feature does not confirm or deny whether unmatched lenders are disclosed, the violation claim relies on what is not mentioned, which is not sufficient to conclude a violation."
+    },
+    {
+      "feature": "Product Structure",
+      "rule_id": "DLD2025:8(i)",
+      "issue": "The product structure does not explicitly mention the provision of a Key Fact Statement (KFS) to borrowers as required by RBI.",
+      "doc_evidence": "Product: Borrowers list loan requests of ₹10,000 to ₹5,00,000; individual lenders on the platform choose which requests to fund.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly requires the provision of a Key Fact Statement (KFS) to borrowers. The product feature does not mention the provision of a KFS, and there is no indication that it is provided in any other way. Therefore, the feature fails to comply with the requirement stated in the RBI paragraph."
+    },
+    {
+      "feature": "Product Structure",
+      "rule_id": "DLD2025:8(iv)",
+      "issue": "The product structure does not explicitly mention the maintenance of a website by the RE with details of digital lending products, DLAs, LSPs, customer care, and grievance redressal mechanisms, as required by RBI.",
+      "doc_evidence": "Product: Borrowers list loan requests of ₹10,000 to ₹5,00,000; individual lenders on the platform choose which requests to fund.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a platform where borrowers list loan requests and lenders choose to fund them. This does not indicate that the RE (regulated entity) is maintaining a website with the required details as specified in the RBI paragraph. The feature does not confirm that the RE has a website with the necessary information, nor does it mention the presence of DLAs, LSPs, customer care, or grievance redressal mechanisms on such a website. Therefore, the feature fails to meet the requirements outlined in the RBI paragraph."
+    }
+  ],
+  "summary": "The compliance review of LendCircle: Peer-to-Peer Personal Loans identified several gaps against the RBI's DLD2025 guidelines. A high-risk issue was found under DLD2025:9(ii), where the use of a third-party escrow account contradicts the requirement for direct repayment into the RE’s bank account. Another high-risk issue was identified under DLD2025:17(vi), as the product feature may misrepresent RBI endorsement. Medium-risk issues were found under DLD2025:6(iii), DLD2025:8(i), and DLD2025:8(iv), related to the absence of required disclosure details, Key Fact Statement (KFS), and the lack of a website with necessary information as mandated by RBI.",
+  "trace": {
+    "llm_calls": 20,
+    "prompt_tokens": 12481,
+    "output_tokens": 2386,
+    "llm_seconds": 178.1,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 7,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 27,
+    "retrieved": {
+      "0:Default Loss Guarantee": [
+        "DLD2025:6(iv)",
+        "DLD2025:8(v)",
+        "DLD2025:6(iii)",
+        "DLD2025:10(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:17(v)",
+        "DLD2025:20(iii)",
+        "DLD2025:14(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:9(ii)",
+        "DLD2025:6(ii)",
+        "DLD2025:23(i)",
+        "DLD2025:6(i)",
+        "DLD2025:6"
+      ],
+      "1:Repayment Process": [
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:20(iii)",
+        "DLD2025:19(ii)",
+        "DLD2025:8(ii)",
+        "DLD2025:12(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:6(ii)"
+      ],
+      "2:Marketing Claims": [
+        "DLD2025:6(iv)",
+        "DLD2025:14(i)",
+        "DLD2025:9(i)",
+        "DLD2025:17(vi)",
+        "DLD2025:19(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:20(ii)",
+        "DLD2025:5(vii)",
+        "DLD2025:16(ii)",
+        "DLD2025:21(i)",
+        "DLD2025:17(v)",
+        "DLD2025:6(iii)"
+      ],
+      "3:Data Collection": [
+        "DLD2025:12(i)",
+        "DLD2025:13(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:20(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:14(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:13(iv)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:17(iii)"
+      ],
+      "4:Product Structure": [
+        "DLD2025:8(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(iv)",
+        "DLD2025:6(ii)",
+        "DLD2025:6(i)",
+        "DLD2025:15(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:7(ii)",
+        "DLD2025:5(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(i)",
+        "DLD2025:12(ii)"
+      ]
+    }
+  },
+  "seconds": 178.5
+}

@@ -1,0 +1,124 @@
+{
+  "system": "crew",
+  "doc_id": "P18_clean_card_emi",
+  "status": "reviewed",
+  "findings": [],
+  "candidates": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "Disbursal made into the borrower's account",
+      "doc_evidence": "Konkan Bank credit card holders can convert purchases above ₹2,500 into EMIs of 3 to 24 months inside the bank's app.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a credit card EMI conversion facility, which is unrelated to loan disbursal as specified in the RBI paragraph. The RBI paragraph concerns loan disbursement into the borrower's account or specific exceptions, whereas the feature relates to credit card purchases converted into EMIs, which is a different financial product and process. The feature does not involve loan disbursal to third-party accounts or violate the conditions outlined in the RBI paragraph."
+    }
+  ],
+  "summary": "No gaps were found against the reviewed RBI rules for the product 'CardFlex: EMI Conversion for Credit Card Purchases'.",
+  "trace": {
+    "llm_calls": 15,
+    "prompt_tokens": 10982,
+    "output_tokens": 739,
+    "llm_seconds": 67.3,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 25,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:29(i)",
+        "DLD2025:20(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:29(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:26(i)",
+        "KFS2024:5",
+        "DLD2025:10(i)",
+        "DLD2025:20(ii)"
+      ],
+      "1:regulatory_compliance": [
+        "DLD2025:29(i)",
+        "DLD2025:20(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:20(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:9(i)",
+        "KFS2024:10",
+        "DLD2025:9(iii)",
+        "KFS2024:7",
+        "DLD2025:6(iii)"
+      ],
+      "2:credit_limit_management": [
+        "DLD2025:7(ii)",
+        "DLD2025:8(v)",
+        "DLD2025:6(ii)",
+        "DLD2025:23(ii)",
+        "DLD2025:23(i)",
+        "DLD2025:29(i)",
+        "DLD2025:20(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:5(vii)",
+        "DLD2025:16(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(iv)",
+        "DLD2025:19(iv)",
+        "DLD2025:7(i)"
+      ],
+      "3:data_collection": [
+        "DLD2025:12(i)",
+        "DLD2025:13(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iv)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:29(i)",
+        "DLD2025:17(v)",
+        "DLD2025:14(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:13(iii)",
+        "DLD2025:9(i)"
+      ],
+      "4:grievance_redressal": [
+        "DLD2025:11(ii)",
+        "DLD2025:17(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:11(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:11(iv)",
+        "DLD2025:29(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:17(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:11(iii)",
+        "DLD2025:6(iii)"
+      ],
+      "5:data_storage": [
+        "DLD2025:13(iv)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:13(i)",
+        "DLD2025:17(v)",
+        "DLD2025:29(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:17(ii)",
+        "DLD2025:12(ii)",
+        "DLD2025:12(i)",
+        "DLD2025:17(iv)"
+      ]
+    }
+  },
+  "seconds": 67.6
+}

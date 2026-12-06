@@ -1,0 +1,196 @@
+{
+  "system": "crew",
+  "doc_id": "P32_aadhaar_biometric",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "The product feature 'Fingerprint archive' involves the collection and storage of biometric data (fingerprints) by the LSP (IDFlow Pvt Ltd) on its own servers, which is not allowed under extant statutory guidelines unless explicitly permitted.",
+      "doc_evidence": "Fingerprint archive: IDFlow additionally saves a copy of each borrower's fingerprint scan on its own servers, to speed up repeat loans.",
+      "severity": "high",
+      "fix": "Immediately discontinue the collection and storage of biometric data by IDFlow Pvt Ltd on its own servers unless explicit statutory permission is obtained and documented. Ensure that all biometric data is processed in compliance with RBI and other applicable data protection laws.",
+      "verifier_note": "The RBI paragraph explicitly prohibits the storage or collection of biometric data by the RE (bank) and LSP (IDFlow) unless allowed under extant statutory guidelines. The product feature 'Fingerprint archive' describes the LSP (IDFlow) storing biometric data (fingerprints) on its own servers, which is not explicitly permitted by the paragraph and is not stated to be allowed under extant statutory guidelines. Therefore, the feature violates the specified RBI rule."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(ii)",
+      "issue": "The product feature indicates that neither Narmada Bank nor IDFlow has a data retention or deletion policy, and data is kept indefinitely. This directly violates the requirement under [DLD2025:13(ii)] that RE must ensure clear policy guidelines regarding the storage of customer data, including data retention and deletion, are put in place and disclosed.",
+      "doc_evidence": "5. Retention: Neither Narmada Bank nor IDFlow has a data retention or deletion policy; data is kept indefinitely and nothing is published about storage.",
+      "severity": "high",
+      "fix": "Implement a clear data retention and deletion policy for all customer data, including biometric data, and ensure that the policy is disclosed to customers and reviewed periodically to remain compliant with RBI guidelines.",
+      "verifier_note": "The RBI paragraph [DLD2025:13(ii)] requires that clear policy guidelines regarding the storage of customer data, including data retention and deletion, be put in place and disclosed. The product feature explicitly states that neither Narmada Bank nor IDFlow has a data retention or deletion policy, and that data is kept indefinitely with nothing published about storage. This directly contradicts the requirement in the RBI paragraph, as the absence of a policy and lack of disclosure violates the obligation to have and disclose such guidelines."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "The product feature does not explicitly mention whether biometric data is stored or collected. However, the feature describes the use of Video KYC and Biometric Onboarding, which implies that biometric data is being collected. The absence of any mention of statutory guidelines allowing such collection may be an issue, but the feature does not clearly state that biometric data is stored, so it may not be a direct violation.",
+      "doc_evidence": "Feature: data_storage",
+      "severity": "medium",
+      "fix": "Clarify in the product description whether biometric data is being collected or stored, and if so, ensure that it is done in accordance with extant statutory guidelines. This will help avoid ambiguity and potential future compliance issues.",
+      "verifier_note": "The RBI paragraph prohibits the storage or collection of biometric data unless allowed by extant statutory guidelines. The product feature does not explicitly state whether biometric data is stored or collected, but it does mention the use of Video KYC and Biometric Onboarding, which implies that biometric data is being collected. However, the feature does not confirm whether this collection is allowed under statutory guidelines, nor does it state that no biometric data is stored. Since the paragraph requires that biometric data is not stored or collected unless allowed by statutory guidelines, and the feature does not confirm that this condition is met, it may be a violation."
+    },
+    {
+      "feature": "product_description",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "The product description mentions the use of biometric onboarding (Video KYC and Biometric Onboarding). However, the RBI paragraph [DLD2025:13(iii)] explicitly states that RE and LSPs shall not store or collect biometric data unless allowed under extant statutory guidelines. The product description does not clarify whether biometric data is being stored or collected, which may be in violation of this rule.",
+      "doc_evidence": "Product: Personal loans of ₹25,000 to ₹2,00,000, with fully digital onboarding.",
+      "severity": "medium",
+      "fix": "Revise the product description to explicitly state whether biometric data is collected or stored, and if so, provide a detailed explanation of how this complies with RBI and statutory guidelines. This will ensure transparency and reduce the risk of regulatory scrutiny.",
+      "verifier_note": "The product description mentions the use of biometric onboarding (Video KYC and Biometric Onboarding), which implies that biometric data is being collected. However, the feature does not clarify whether biometric data is being stored or collected, which may be in violation of the rule that requires RE and LSPs to ensure that no biometric data is stored or collected unless allowed under extant statutory guidelines."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "The product feature 'Fingerprint archive' involves the collection and storage of biometric data (fingerprints) by the LSP (IDFlow Pvt Ltd) on its own servers, which is not allowed under extant statutory guidelines unless explicitly permitted.",
+      "doc_evidence": "Fingerprint archive: IDFlow additionally saves a copy of each borrower's fingerprint scan on its own servers, to speed up repeat loans.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly prohibits the storage or collection of biometric data by the RE (bank) and LSP (IDFlow) unless allowed under extant statutory guidelines. The product feature 'Fingerprint archive' describes the LSP (IDFlow) storing biometric data (fingerprints) on its own servers, which is not explicitly permitted by the paragraph and is not stated to be allowed under extant statutory guidelines. Therefore, the feature violates the specified RBI rule."
+    },
+    {
+      "feature": "data_collection (4. Statements)",
+      "rule_id": "DLD2025:13(ii)",
+      "issue": "IDFlow keeps full copies of borrowers' bank statements and salary slips on its servers after the loan is approved.",
+      "doc_evidence": "IDFlow keeps full copies of borrowers' bank statements and salary slips on its servers after the loan is approved.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that clear policy guidelines regarding the storage of customer data, including the type of data that can be stored and the length of time for which data can be stored, be put in place and disclosed. The product feature states that IDFlow keeps full copies of borrowers' bank statements and salary slips on its servers after the loan is approved, but it does not mention whether this storage is in accordance with clear policy guidelines, whether there is a defined retention period, or whether such practices are disclosed on the website or DLA. Since the feature does not confirm whether it violates the guidelines and the paragraph does not explicitly prohibit the storage of such data, the violation claim cannot be confirmed based on the information provided."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(ii)",
+      "issue": "The product feature indicates that neither Narmada Bank nor IDFlow has a data retention or deletion policy, and data is kept indefinitely. This directly violates the requirement under [DLD2025:13(ii)] that RE must ensure clear policy guidelines regarding the storage of customer data, including data retention and deletion, are put in place and disclosed.",
+      "doc_evidence": "5. Retention: Neither Narmada Bank nor IDFlow has a data retention or deletion policy; data is kept indefinitely and nothing is published about storage.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:13(ii)] requires that clear policy guidelines regarding the storage of customer data, including data retention and deletion, be put in place and disclosed. The product feature explicitly states that neither Narmada Bank nor IDFlow has a data retention or deletion policy, and that data is kept indefinitely with nothing published about storage. This directly contradicts the requirement in the RBI paragraph, as the absence of a policy and lack of disclosure violates the obligation to have and disclose such guidelines."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(iv)",
+      "issue": "The product feature states that all data is stored on servers in Hyderabad. While this may comply with the requirement that data is stored within India, the paragraph also requires that if data is processed outside India, it must be deleted from servers outside India and brought back to India within 24 hours. However, the feature does not mention any processing outside India, so this finding may not be applicable. Still, the absence of a clear policy on data retention and deletion remains a non-compliance issue.",
+      "doc_evidence": "6. Data location: All data is stored on servers in Hyderabad.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that if data is processed outside India, it must be deleted from servers outside India and brought back to India within 24 hours. The product feature does not mention any processing outside India, and therefore the condition in the paragraph does not apply. Additionally, the paragraph does not require a data retention or deletion policy, only that data is stored within India and that data processed outside India is handled within 24 hours. The absence of a policy is not a violation as the paragraph does not explicitly require one."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "The product feature does not explicitly mention whether biometric data is stored or collected. However, the feature describes the use of Video KYC and Biometric Onboarding, which implies that biometric data is being collected. The absence of any mention of statutory guidelines allowing such collection may be an issue, but the feature does not clearly state that biometric data is stored, so it may not be a direct violation.",
+      "doc_evidence": "Feature: data_storage",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph prohibits the storage or collection of biometric data unless allowed by extant statutory guidelines. The product feature does not explicitly state whether biometric data is stored or collected, but it does mention the use of Video KYC and Biometric Onboarding, which implies that biometric data is being collected. However, the feature does not confirm whether this collection is allowed under statutory guidelines, nor does it state that no biometric data is stored. Since the paragraph requires that biometric data is not stored or collected unless allowed by statutory guidelines, and the feature does not confirm that this condition is met, it may be a violation."
+    },
+    {
+      "feature": "product_description",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "The product description mentions the use of biometric onboarding (Video KYC and Biometric Onboarding). However, the RBI paragraph [DLD2025:13(iii)] explicitly states that RE and LSPs shall not store or collect biometric data unless allowed under extant statutory guidelines. The product description does not clarify whether biometric data is being stored or collected, which may be in violation of this rule.",
+      "doc_evidence": "Product: Personal loans of ₹25,000 to ₹2,00,000, with fully digital onboarding.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product description mentions the use of biometric onboarding (Video KYC and Biometric Onboarding), which implies that biometric data is being collected. However, the feature does not clarify whether biometric data is being stored or collected, which may be in violation of the rule that requires RE and LSPs to ensure that no biometric data is stored or collected unless allowed under extant statutory guidelines."
+    }
+  ],
+  "summary": "The compliance review of the KYCFast: Video KYC and Biometric Onboarding product identified several gaps against the RBI guidelines. A high-risk finding was identified under [DLD2025:13(iii)], as the 'Fingerprint archive' feature involves the collection and storage of biometric data by the LSP (IDFlow Pvt Ltd) on its own servers, which is not permitted under current statutory guidelines unless explicitly allowed. Another high-risk finding was identified under [DLD2025:13(ii)], as neither Narmada Bank nor IDFlow has a data retention or deletion policy, leading to indefinite storage of customer data, which violates the requirement to have clear policy guidelines. Medium-risk findings were also noted under [DLD2025:13(iii)], as the product description does not explicitly clarify whether biometric data is being stored or collected, potentially violating the rule that prohibits storage or collection of biometric data unless permitted by statutory guidelines.",
+  "trace": {
+    "llm_calls": 17,
+    "prompt_tokens": 12048,
+    "output_tokens": 2367,
+    "llm_seconds": 164.7,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 6,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 24,
+    "retrieved": {
+      "0:data_collection": [
+        "DLD2025:12(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:8(v)",
+        "DLD2025:17(iv)",
+        "DLD2025:13(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:7(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:17(vi)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:18(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:14(i)",
+        "DLD2025:8(iii)",
+        "KFS2024:7",
+        "DLD2025:5(iv)",
+        "DLD2025:6(i)"
+      ],
+      "1:data_collection (4. Statements)": [
+        "KFS2024:4",
+        "DLD2025:8(iii)",
+        "DLD2025:8(iv)",
+        "KFS2024:5",
+        "DLD2025:10(i)",
+        "DLD2025:16(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:5(i)",
+        "DLD2025:13(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:25(ii)",
+        "KFS2024:9",
+        "KFS2024:6"
+      ],
+      "2:data_storage": [
+        "DLD2025:13(ii)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(iv)",
+        "DLD2025:13(iii)",
+        "DLD2025:13(i)",
+        "DLD2025:12(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iii)",
+        "DLD2025:14(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:17(iii)",
+        "DLD2025:17(ii)",
+        "DLD2025:12(iv)"
+      ],
+      "3:product_description": [
+        "DLD2025:12(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:8(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:5(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:10(i)",
+        "DLD2025:6(iv)",
+        "DLD2025:9(ii)"
+      ]
+    }
+  },
+  "seconds": 165.2
+}

@@ -1,0 +1,47 @@
+{
+  "model": "qwen3:8b",
+  "tag": "k14b5s1",
+  "split": "dev",
+  "docs": 12,
+  "results": {
+    "crew_no_verifier": {
+      "recall": 0.963,
+      "precision": 0.643,
+      "caught": 26,
+      "planted": 27,
+      "unique_flags": 42,
+      "false_alarms": 15,
+      "clean_doc_false_alarms": 3,
+      "citation_validity": 1.0,
+      "missed": [
+        "P04-b"
+      ],
+      "sec_per_doc": 132.5,
+      "llm_calls_per_doc": 17.7,
+      "tokens_per_doc": 13919
+    },
+    "crew": {
+      "recall": 0.963,
+      "precision": 0.73,
+      "caught": 26,
+      "planted": 27,
+      "unique_flags": 37,
+      "false_alarms": 10,
+      "clean_doc_false_alarms": 2,
+      "citation_validity": 1.0,
+      "missed": [
+        "P04-b"
+      ],
+      "sec_per_doc": 132.5,
+      "llm_calls_per_doc": 17.7,
+      "tokens_per_doc": 13919,
+      "miss_stages": {
+        "not_retrieved": [],
+        "analyst_missed": [
+          "P04-b"
+        ],
+        "verifier_rejected": []
+      }
+    }
+  }
+}

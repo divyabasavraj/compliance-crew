@@ -1,0 +1,107 @@
+{
+  "system": "crew",
+  "doc_id": "P21_dla_reporting",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "credit bureau reporting",
+      "rule_id": "DLD2025:17(i)",
+      "issue": "The feature indicates that the three partner LSP apps are not reported on the RBI CIMS portal because they belong to the partners. However, the RBI paragraph explicitly requires that the regulated entity (RE) report all DLAs deployed or joined by them, whether their own or those of the LSPs, on the CIMS portal. This includes DLAs of LSPs.",
+      "doc_evidence": "Only the bank's own app, Vasant Loans, has been reported on the RBI CIMS portal. The three partner LSP apps are not reported because they belong to the partners.",
+      "severity": "high",
+      "fix": "Immediately report all DLAs, including those belonging to LSP partners, on the RBI CIMS portal as required by DLD2025:17(i). Coordinate with LSP partners to obtain necessary DLA details and ensure full compliance with RBI reporting requirements.",
+      "verifier_note": "The RBI paragraph explicitly requires that the RE report all DLAs deployed or joined by them, whether their own or those of the LSPs, on the CIMS portal. The product feature states that the three partner LSP apps are not reported because they belong to the partners, which violates the requirement to report all DLAs, including those of LSPs."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "credit bureau reporting",
+      "rule_id": "DLD2025:17(i)",
+      "issue": "The feature indicates that the three partner LSP apps are not reported on the RBI CIMS portal because they belong to the partners. However, the RBI paragraph explicitly requires that the regulated entity (RE) report all DLAs deployed or joined by them, whether their own or those of the LSPs, on the CIMS portal. This includes DLAs of LSPs.",
+      "doc_evidence": "Only the bank's own app, Vasant Loans, has been reported on the RBI CIMS portal. The three partner LSP apps are not reported because they belong to the partners.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly requires that the RE report all DLAs deployed or joined by them, whether their own or those of the LSPs, on the CIMS portal. The product feature states that the three partner LSP apps are not reported because they belong to the partners, which violates the requirement to report all DLAs, including those of LSPs."
+    }
+  ],
+  "summary": "A high-risk compliance gap was identified under [DLD2025:17(i)]. The feature indicates that the three partner LSP apps are not reported on the RBI CIMS portal as they belong to the partners. However, the RBI guidelines explicitly require that the regulated entity (RE) report all DLAs deployed or joined by them, including those of the LSPs, on the CIMS portal. This non-compliance may result in regulatory action and must be addressed immediately.",
+  "trace": {
+    "llm_calls": 12,
+    "prompt_tokens": 7684,
+    "output_tokens": 862,
+    "llm_seconds": 70.1,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 1,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 18,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(v)",
+        "DLD2025:6(iv)",
+        "KFS2024:4",
+        "DLD2025:5(ii)",
+        "KFS2024:7",
+        "DLD2025:8(ii)"
+      ],
+      "1:credit bureau reporting": [
+        "DLD2025:17(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:17(vii)",
+        "DLD2025:17(v)",
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:17(iii)",
+        "DLD2025:27(i)",
+        "DLD2025:17(vi)"
+      ],
+      "2:grievance redressal": [
+        "DLD2025:8(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:11(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:27(ii)",
+        "DLD2025:27(i)",
+        "DLD2025:14(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:17(i)",
+        "DLD2025:11(i)"
+      ],
+      "3:apps": [
+        "DLD2025:9(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:9(iii)",
+        "DLD2025:5(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:27(ii)",
+        "KFS2024:6",
+        "DLD2025:19(iii)",
+        "DLD2025:6",
+        "DLD2025:12(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:5(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(i)",
+        "DLD2025:24(iv)",
+        "DLD2025:17(ii)",
+        "DLD2025:29(i)",
+        "DLD2025:5(iii)"
+      ]
+    }
+  },
+  "seconds": 70.4
+}

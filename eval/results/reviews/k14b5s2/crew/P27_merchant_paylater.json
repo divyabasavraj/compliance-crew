@@ -1,0 +1,148 @@
+{
+  "system": "crew",
+  "doc_id": "P27_merchant_paylater",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Credit Bureau Reporting",
+      "rule_id": "DLD2025:16(ii)",
+      "issue": "Mahanadi Finance is not reporting merchant payment deferrals to credit information companies, even though these are considered structured digital lending products offered over a merchant platform.",
+      "doc_evidence": "Mahanadi Finance treats these as merchant payment deferrals, not loans, and does not report them to credit information companies.",
+      "severity": "high",
+      "fix": "Implement a process to report merchant payment deferrals to credit information companies as per DLD2025 guidelines.",
+      "verifier_note": "The RBI paragraph [DLD2025:16(ii)] mandates that structured digital lending products involving short-term, unsecured/secured credits or deferred payments offered over a merchant platform must be reported to credit information companies (CICs) by the reporting entity (RE). Mahanadi Finance, as the RE, is not reporting these merchant payment deferrals to CICs, despite them being structured digital lending products as described in the paragraph. The feature explicitly states that Mahanadi Finance does not report these to CICs, which directly contradicts the requirement in the RBI paragraph."
+    },
+    {
+      "feature": "Credit Limit Management",
+      "rule_id": "DLD2025:7(ii)",
+      "issue": "The product feature allows for an automatic increase in the credit limit (by ₹1,000 every month if the customer repays on time), without requiring an explicit request from the borrower.",
+      "doc_evidence": "Every month, PharmaPay raises each customer's pay-later limit by ₹1,000 if they repaid on time; customers are informed by SMS after the increase.",
+      "severity": "medium",
+      "fix": "Revise the product feature to require an explicit request from the borrower before automatically increasing the credit limit.",
+      "verifier_note": "The product feature allows for an automatic increase in the credit limit (by ₹1,000 every month if the customer repays on time), without requiring an explicit request from the borrower. This directly contradicts the requirement in [DLD2025:7(ii)] that no automatic increase in credit limit should occur unless an explicit request is received, evaluated, and kept on record from the borrower."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Credit Bureau Reporting",
+      "rule_id": "DLD2025:16(ii)",
+      "issue": "Mahanadi Finance is not reporting merchant payment deferrals to credit information companies, even though these are considered structured digital lending products offered over a merchant platform.",
+      "doc_evidence": "Mahanadi Finance treats these as merchant payment deferrals, not loans, and does not report them to credit information companies.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:16(ii)] mandates that structured digital lending products involving short-term, unsecured/secured credits or deferred payments offered over a merchant platform must be reported to credit information companies (CICs) by the reporting entity (RE). Mahanadi Finance, as the RE, is not reporting these merchant payment deferrals to CICs, despite them being structured digital lending products as described in the paragraph. The feature explicitly states that Mahanadi Finance does not report these to CICs, which directly contradicts the requirement in the RBI paragraph."
+    },
+    {
+      "feature": "Credit Limit Management",
+      "rule_id": "DLD2025:7(ii)",
+      "issue": "The product feature allows for an automatic increase in the credit limit (by ₹1,000 every month if the customer repays on time), without requiring an explicit request from the borrower.",
+      "doc_evidence": "Every month, PharmaPay raises each customer's pay-later limit by ₹1,000 if they repaid on time; customers are informed by SMS after the increase.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature allows for an automatic increase in the credit limit (by ₹1,000 every month if the customer repays on time), without requiring an explicit request from the borrower. This directly contradicts the requirement in [DLD2025:7(ii)] that no automatic increase in credit limit should occur unless an explicit request is received, evaluated, and kept on record from the borrower."
+    },
+    {
+      "feature": "Repayment Process",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product allows repayment directly into Mahanadi Finance's account by UPI, which seems to comply with the requirement that all loan servicing and repayment must be executed directly into the RE’s bank account without any pass-through account or pool account of a third party. However, the feature as described does not explicitly violate this rule. There is no evidence that the repayment process involves a third-party account.",
+      "doc_evidence": "4. Repayment: Customers repay directly into Mahanadi Finance's account by UPI.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that customers repay directly into Mahanadi Finance's account by UPI, which aligns with the requirement in the RBI paragraph that repayment must be executed directly into the RE’s bank account without any pass-through or pool account of a third party. There is no mention of any third-party involvement in the repayment process, and the feature explicitly describes direct repayment into the RE's (Mahanadi Finance's) account. Therefore, the feature does not violate the RBI paragraph."
+    }
+  ],
+  "summary": "The compliance review of the product 'TapLater: Pay-Later at Neighbourhood Pharmacies' identified two key findings. First, there is a high-severity gap related to the failure to report merchant payment deferrals to credit information companies, as required under DLD2025:16(ii). Mahanadi Finance is not adhering to this requirement, despite these being structured digital lending products offered over a merchant platform. Second, a medium-severity issue was identified under DLD2025:7(ii), where the product allows for an automatic increase in the credit limit by ₹1,000 every month, without requiring an explicit request from the borrower.",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 10395,
+    "output_tokens": 1368,
+    "llm_seconds": 106.8,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 23,
+    "retrieved": {
+      "0:Product Overview": [
+        "DLD2025:11(iv)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(i)",
+        "KFS2024:7",
+        "DLD2025:26(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:20(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:9(i)",
+        "KFS2024:5",
+        "DLD2025:9(iv)",
+        "DLD2025:25(ii)",
+        "DLD2025:29(i)"
+      ],
+      "1:Credit Bureau Reporting": [
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:29(i)",
+        "DLD2025:17(vi)",
+        "DLD2025:17(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:20(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:19(ii)",
+        "KFS2024:10"
+      ],
+      "2:Credit Limit Management": [
+        "DLD2025:7(ii)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:17(v)",
+        "DLD2025:17(ii)",
+        "DLD2025:20(ii)",
+        "DLD2025:19(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:17(iv)"
+      ],
+      "3:Repayment Process": [
+        "DLD2025:9(v)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:5(ii)",
+        "DLD2025:17(v)",
+        "DLD2025:6(iv)",
+        "DLD2025:10(i)"
+      ],
+      "4:Data Collection and Permissions": [
+        "DLD2025:12(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:20(iii)",
+        "DLD2025:17(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:17(iii)",
+        "DLD2025:12(iv)"
+      ]
+    }
+  },
+  "seconds": 107.1
+}

@@ -1,0 +1,157 @@
+{
+  "system": "crew",
+  "doc_id": "P10_gigworker_loans",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Repayment Mechanism",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes a repayment mechanism where daily repayments are deducted from the worker's earnings by GigWorks and held in GigWorks' account, which transfers the total to Deccan Small Finance Bank at the end of each week. This mechanism involves a third-party (GigWorks) holding the repayments before transferring them to the RE (Deccan Small Finance Bank), which is prohibited under [DLD2025:9(ii)] as it mandates that all loan servicing and repayment must be executed directly by the borrower in the RE’s bank account without any pass-through account or pool account of any third party.",
+      "doc_evidence": "Repayment: Daily repayments are deducted from the worker's earnings by GigWorks and held in GigWorks' account, which transfers the total to Deccan Small Finance Bank at the end of each week.",
+      "severity": "high",
+      "fix": "Modify the repayment mechanism to ensure that repayments are directly deducted from the borrower's account with Deccan Small Finance Bank, without any involvement of a third party like GigWorks in holding or transferring repayments.",
+      "verifier_note": "The product feature involves a third party (GigWorks) holding the repayments before transferring them to the RE (Deccan Small Finance Bank). This is explicitly prohibited under [DLD2025:9(ii)], which mandates that all loan servicing and repayment must be executed directly by the borrower in the RE’s bank account without any pass-through account or pool account of any third party."
+    },
+    {
+      "feature": "Cooling-off Period and Prepayment",
+      "rule_id": "DLD2025:10(i)",
+      "issue": "The product does not provide a cooling-off period as required by the RBI guidelines.",
+      "doc_evidence": "There is no cooling-off period. A loan, once taken, can be prepaid only after 3 months, with a 2% prepayment charge.",
+      "severity": "medium",
+      "fix": "Introduce a cooling-off period in the product documentation and terms of service, clearly stating the duration and conditions under which borrowers can withdraw or cancel their loan application.",
+      "verifier_note": "The RBI paragraph [DLD2025:10(i)] explicitly requires that the borrower be given an explicit option to exit a digital loan during a cooling-off period. The product feature states that there is no cooling-off period, and prepayment can only occur after 3 months with a 2% charge. This directly contradicts the RBI requirement, as the feature fails to provide the cooling-off period as mandated."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Repayment Mechanism",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature describes a repayment mechanism where daily repayments are deducted from the worker's earnings by GigWorks and held in GigWorks' account, which transfers the total to Deccan Small Finance Bank at the end of each week. This mechanism involves a third-party (GigWorks) holding the repayments before transferring them to the RE (Deccan Small Finance Bank), which is prohibited under [DLD2025:9(ii)] as it mandates that all loan servicing and repayment must be executed directly by the borrower in the RE’s bank account without any pass-through account or pool account of any third party.",
+      "doc_evidence": "Repayment: Daily repayments are deducted from the worker's earnings by GigWorks and held in GigWorks' account, which transfers the total to Deccan Small Finance Bank at the end of each week.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature involves a third party (GigWorks) holding the repayments before transferring them to the RE (Deccan Small Finance Bank). This is explicitly prohibited under [DLD2025:9(ii)], which mandates that all loan servicing and repayment must be executed directly by the borrower in the RE’s bank account without any pass-through account or pool account of any third party."
+    },
+    {
+      "feature": "Cooling-off Period and Prepayment",
+      "rule_id": "DLD2025:10(i)",
+      "issue": "The product does not provide a cooling-off period as required by the RBI guidelines.",
+      "doc_evidence": "There is no cooling-off period. A loan, once taken, can be prepaid only after 3 months, with a 2% prepayment charge.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:10(i)] explicitly requires that the borrower be given an explicit option to exit a digital loan during a cooling-off period. The product feature states that there is no cooling-off period, and prepayment can only occur after 3 months with a 2% charge. This directly contradicts the RBI requirement, as the feature fails to provide the cooling-off period as mandated."
+    }
+  ],
+  "summary": "The compliance review of the GigCredit product identified two findings against the RBI guidelines. First, a high-risk issue was found under [DLD2025:9(ii)], where the repayment mechanism involves a third-party (GigWorks) holding the repayments before transferring them to the RE (Deccan Small Finance Bank), which is prohibited. Second, a medium-risk issue was identified under [DLD2025:10(i)], as the product does not provide a cooling-off period as required by the RBI guidelines.",
+  "trace": {
+    "llm_calls": 17,
+    "prompt_tokens": 11369,
+    "output_tokens": 1259,
+    "llm_seconds": 102.5,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 2,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 26,
+    "retrieved": {
+      "0:Product Description": [
+        "KFS2024:5",
+        "DLD2025:8(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:10(i)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(ii)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:26(i)",
+        "DLD2025:6(iv)"
+      ],
+      "1:Repayment Mechanism": [
+        "DLD2025:9(v)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:5(i)",
+        "KFS2024:6",
+        "DLD2025:7(i)",
+        "DLD2025:17(iv)"
+      ],
+      "2:Cooling-off Period and Prepayment": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "KFS2024:5",
+        "DLD2025:7(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:15(i)",
+        "DLD2025:8(ii)",
+        "DLD2025:5(vii)",
+        "DLD2025:19(ii)",
+        "DLD2025:5(ii)",
+        "KFS2024:8",
+        "DLD2025:12(i)",
+        "DLD2025:24(ii)",
+        "DLD2025:27(ii)",
+        "KFS2024:10"
+      ],
+      "3:Underwriting and Credit Decisioning": [
+        "DLD2025:7(i)",
+        "DLD2025:16(ii)",
+        "KFS2024:4",
+        "DLD2025:19(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:15(i)",
+        "DLD2025:12(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:12(ii)",
+        "KFS2024:6",
+        "KFS2024:10",
+        "DLD2025:6(iv)",
+        "KFS2024:9",
+        "DLD2025:20(iii)"
+      ],
+      "4:Data Collection and Permissions": [
+        "DLD2025:12(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:8(v)",
+        "DLD2025:12(iv)",
+        "DLD2025:10(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:13(ii)",
+        "KFS2024:8",
+        "DLD2025:12(iii)",
+        "KFS2024:5",
+        "DLD2025:10(i)",
+        "DLD2025:19(i)"
+      ],
+      "5:Data Storage and Cross-border Data Processing": [
+        "DLD2025:13(iv)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:13(i)",
+        "DLD2025:17(v)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:12(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:17(iii)",
+        "DLD2025:12(iii)"
+      ]
+    }
+  },
+  "seconds": 102.9
+}

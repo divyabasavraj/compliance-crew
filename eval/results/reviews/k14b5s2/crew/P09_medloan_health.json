@@ -1,0 +1,165 @@
+{
+  "system": "crew",
+  "doc_id": "P09_medloan_health",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "apr_and_charges",
+      "rule_id": "KFS2024:7",
+      "issue": "The product feature states that the health insurance premium is collected separately and is not included in the APR, which contradicts the requirement that charges recovered by the RE on behalf of third-party service providers (such as insurance charges) shall form part of the APR and be disclosed separately.",
+      "doc_evidence": "The APR shown in the KFS covers interest and processing fee. Health insurance premium, which is mandatory and recovered by Arogya Finance on behalf of the insurer, is collected separately and is not included in the APR.",
+      "severity": "high",
+      "fix": "Revise the product feature disclosure to include insurance charges as part of the APR and ensure they are disclosed separately in accordance with KFS2024:7.",
+      "verifier_note": "The RBI paragraph explicitly states that charges recovered from borrowers by REs on behalf of third-party service providers (such as insurance charges) shall form part of the APR and be disclosed separately. The product feature claims that health insurance premium is collected separately and is not included in the APR, which directly contradicts this requirement. Therefore, the feature does not comply with the RBI paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "HealthPay Systems stores a full copy of each borrower's medical records, bank statements, and credit bureau report on its own servers. This exceeds the minimal data that may be stored by the LSP, which is limited to basic information such as name, address, and contact details.",
+      "doc_evidence": "Data storage at LSP: HealthPay Systems keeps a full copy of each borrower's medical records, bank statements and credit bureau report on its own servers to speed up repeat loans.",
+      "severity": "high",
+      "fix": "Immediately implement data minimization practices by ceasing to store full copies of medical records, bank statements, and credit bureau reports, and limit storage to only basic information as permitted by DLD2025:13(i).",
+      "verifier_note": "The RBI paragraph explicitly prohibits LSPs from storing personal information of borrowers except for some basic minimal data (such as name, address, and contact details). The product feature describes HealthPay Systems storing full copies of medical records, bank statements, and credit bureau reports, which are not considered basic minimal data as defined in the paragraph. This is a clear violation of the stated requirement."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The loan is paid directly into the hospital's bank account against the final bill.",
+      "doc_evidence": "The loan is paid directly into the hospital's bank account against the final bill.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph allows disbursal directly into the bank account of the end-beneficiary for specific end use. In this case, the hospital is the end-beneficiary, and the loan is being disbursed directly into its bank account, which is consistent with the exception provided in the paragraph."
+    },
+    {
+      "feature": "apr_and_charges",
+      "rule_id": "KFS2024:7",
+      "issue": "The product feature states that the health insurance premium is collected separately and is not included in the APR, which contradicts the requirement that charges recovered by the RE on behalf of third-party service providers (such as insurance charges) shall form part of the APR and be disclosed separately.",
+      "doc_evidence": "The APR shown in the KFS covers interest and processing fee. Health insurance premium, which is mandatory and recovered by Arogya Finance on behalf of the insurer, is collected separately and is not included in the APR.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly states that charges recovered from borrowers by REs on behalf of third-party service providers (such as insurance charges) shall form part of the APR and be disclosed separately. The product feature claims that health insurance premium is collected separately and is not included in the APR, which directly contradicts this requirement. Therefore, the feature does not comply with the RBI paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "HealthPay Systems stores a full copy of each borrower's medical records, bank statements, and credit bureau report on its own servers. This exceeds the minimal data that may be stored by the LSP, which is limited to basic information such as name, address, and contact details.",
+      "doc_evidence": "Data storage at LSP: HealthPay Systems keeps a full copy of each borrower's medical records, bank statements and credit bureau report on its own servers to speed up repeat loans.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly prohibits LSPs from storing personal information of borrowers except for some basic minimal data (such as name, address, and contact details). The product feature describes HealthPay Systems storing full copies of medical records, bank statements, and credit bureau reports, which are not considered basic minimal data as defined in the paragraph. This is a clear violation of the stated requirement."
+    }
+  ],
+  "summary": "The compliance review of the MedLoan: Hospital Bill Financing product identified two high-priority findings. First, the product feature incorrectly states that health insurance premiums are collected separately and excluded from the APR, which violates the requirement that such charges must be included in the APR and disclosed separately. Second, HealthPay Systems is storing more data than permitted, retaining full copies of medical records, bank statements, and credit bureau reports, which exceeds the minimal data storage limits allowed for LSPs. These findings indicate non-compliance with RBI guidelines KFS2024:7 and DLD2025:13(i), respectively.",
+  "trace": {
+    "llm_calls": 18,
+    "prompt_tokens": 11864,
+    "output_tokens": 1350,
+    "llm_seconds": 112.3,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 27,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:17(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:20(i)",
+        "DLD2025:5(i)",
+        "DLD2025:11(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:24(ii)",
+        "DLD2025:10(i)",
+        "KFS2024:7"
+      ],
+      "1:product_description": [
+        "KFS2024:5",
+        "DLD2025:8(ii)",
+        "DLD2025:29(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:9(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:10(ii)",
+        "DLD2025:23(ii)",
+        "DLD2025:25(ii)"
+      ],
+      "2:apr_and_charges": [
+        "KFS2024:7",
+        "KFS2024:6",
+        "DLD2025:6(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:10(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:8(ii)",
+        "KFS2024:8",
+        "DLD2025:10(i)",
+        "KFS2024:10",
+        "KFS2024:9",
+        "DLD2025:23(ii)"
+      ],
+      "3:data_storage": [
+        "DLD2025:13(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:13(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:9(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:16(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:17(v)",
+        "DLD2025:8(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:6(iii)"
+      ],
+      "4:cooling_off_period": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:26(i)",
+        "KFS2024:5",
+        "DLD2025:11(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "KFS2024:7",
+        "KFS2024:6",
+        "DLD2025:27(ii)",
+        "DLD2025:9(iv)"
+      ],
+      "5:data_collection_and_consent": [
+        "DLD2025:12(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(ii)",
+        "KFS2024:7",
+        "DLD2025:13(i)",
+        "DLD2025:8(v)",
+        "DLD2025:13(iii)",
+        "DLD2025:21(i)"
+      ]
+    }
+  },
+  "seconds": 112.7
+}

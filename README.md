@@ -2,7 +2,7 @@
 
 A multi-agent system that reviews an Indian fintech product document **before launch**. It finds gaps against the RBI Digital Lending Directions 2025 and the KFS circular 2024, and writes a cited report. A security layer sits around it, so an uploaded document or an outside agent cannot steer the review or leak personal data.
 
-Runs fully locally on Qwen3 8B (Ollama); the best measured setup is Qwen3 14B on Kaggle's free GPUs (0.90 recall, 0.79 precision on held-out docs). Cost: ₹0.
+Runs fully locally on Qwen3 8B (Ollama); the best measured setup is Qwen3 14B on Kaggle's free GPUs (0.90 recall, 0.79 precision on held-out docs; over 5 repeat runs, 0.89 ± 0.03 recall and 0.76 ± 0.05 precision). Cost: ₹0.
 
 **Demo:** https://huggingface.co/spaces/Divya52/compliance-crew. Browse the real crew reviews of all 32 benchmark docs, each finding marked against the answer key, or run the security check on your own PDF. The check runs this repo's Python guard code in your browser, so nothing is uploaded.
 
@@ -83,6 +83,20 @@ Run on Kaggle (free, 2× T4, one GPU per model) so both models share the hardwar
 | v2 depth (k=5, cap 10) | 0.81 (22/27) | 0.78 (32/41) | 0.51 / 0.44 |
 | middle (k=10, cap 14) | 0.85 (23/27) | 0.76 (31/41) | 0.50 / 0.52 |
 | v3 depth (k=10, cap 24) | 0.78 (21/27) | 0.83 (34/41) | 0.45 / 0.48 |
+
+**How much of this is noise? Six repeat runs of 14B v3** (Kaggle, same code, all 32 docs). One rerun at temperature 0 like the run above, and five at temperature 0.7 (Qwen3's recommended setting) with seeds 1–5:
+
+| 14B v3 run | Test recall | Test precision | Test false alarms | Dev recall | Dev precision |
+|---|---|---|---|---|---|
+| Original (above) | 0.90 (37/41) | 0.79 | 10 | 0.96 (26/27) | 0.79 |
+| Rerun, temperature 0 | 0.90 (37/41) | 0.70 | 16 | 1.00 (27/27) | 0.76 |
+| 5 sampled runs, mean ± SD | **0.89 ± 0.03** | **0.76 ± 0.05** | 12 (7–15) | 0.94 ± 0.04 | 0.75 ± 0.07 |
+| 5 sampled runs, range | 0.85–0.93 (35–38/41) | 0.71–0.84 | | 0.89–1.00 | 0.71–0.88 |
+
+- **Recall holds up**: 35–38 of 41 in every run, so 0.90 is typical. A difference of 1–2 violations between two single runs is noise, as suspected.
+- **Precision of 0.79 was on the lucky side.** Expect about 0.76, with 7–16 false alarms on the 20 test docs.
+- **Greedy decoding wasn't reproducible across runs.** The temperature-0 rerun found the same 37 violations but raised 16 false alarms instead of 10. The review code was identical. The Kaggle script installs the latest Ollama each run (0.40.15 this time; the earlier version wasn't recorded), so an Ollama update or GPU arithmetic could explain it. Next time: pin the Ollama version.
+- The 8B rows above are single runs, so their differences of a few violations are within this noise too.
 
 - Honesty note: k=10 was chosen from test-split ranks (dev was already 27/27 at k=5 and could not tell k values apart), so v3 test numbers are "test, retrieval tuned on it". Dev is the regression check.
 

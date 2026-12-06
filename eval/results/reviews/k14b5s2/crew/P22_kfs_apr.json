@@ -1,0 +1,165 @@
+{
+  "system": "crew",
+  "doc_id": "P22_kfs_apr",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Annual Percentage Rate (APR) Disclosure",
+      "rule_id": "KFS2024:6",
+      "issue": "The product feature does not include an amortisation schedule of the loan over the loan tenor as required by the RBI.",
+      "doc_evidence": "No amortisation schedule is provided.",
+      "severity": "medium",
+      "fix": "Include an amortisation schedule in the product feature to ensure compliance with RBI guidelines on APR disclosure.",
+      "verifier_note": "The RBI paragraph [KFS2024:6] explicitly requires the KFS to include an amortisation schedule of the loan over the loan tenor. The product feature states that 'No amortisation schedule is provided,' which directly fails to meet this requirement."
+    },
+    {
+      "feature": "Loan Agreement and Key Facts Statement (KFS) Content",
+      "rule_id": "KFS2024:9",
+      "issue": "The KFS is not included as a summary box in the loan agreement.",
+      "doc_evidence": "The KFS is a separate screen in the app and is not reproduced in the agreement.",
+      "severity": "medium",
+      "fix": "Integrate the Key Facts Statement (KFS) as a summary box within the loan agreement to enhance transparency and compliance.",
+      "verifier_note": "The RBI paragraph requires that the KFS be included as a summary box in the loan agreement. The product feature states that the KFS is a separate screen in the app and is not reproduced in the agreement. Therefore, the feature does not comply with the requirement stated in the paragraph."
+    },
+    {
+      "feature": "KFS Validity and Proposal Management",
+      "rule_id": "KFS2024:5",
+      "issue": "The product feature states that each KFS has a validity period of 3 working days. However, this paragraph requires that the validity period of the KFS be at least three working days for loans with a tenor of seven days or more, and one working day for loans with a tenor of less than seven days. The product feature does not specify the loan tenor and unconditionally assigns a three-working-day validity period, which may be non-compliant for loans with a tenor of less than seven days.",
+      "doc_evidence": "4. KFS validity: Each KFS has a unique proposal number and stays valid for 3 working days.",
+      "severity": "medium",
+      "fix": "Revise the product feature to specify the loan tenor and assign validity periods for KFS based on the loan tenor as required by RBI.",
+      "verifier_note": "The product feature states that each KFS has a validity period of 3 working days, without specifying the loan tenor. The RBI paragraph requires a validity period of at least 3 working days for loans with a tenor of seven days or more, and a validity period of 1 working day for loans with a tenor of less than seven days. Since the product feature unconditionally assigns a 3-working-day validity period, it may be non-compliant for loans with a tenor of less than seven days."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Annual Percentage Rate (APR) Disclosure",
+      "rule_id": "KFS2024:6",
+      "issue": "The product feature does not include an amortisation schedule of the loan over the loan tenor as required by the RBI.",
+      "doc_evidence": "No amortisation schedule is provided.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [KFS2024:6] explicitly requires the KFS to include an amortisation schedule of the loan over the loan tenor. The product feature states that 'No amortisation schedule is provided,' which directly fails to meet this requirement."
+    },
+    {
+      "feature": "Loan Agreement and Key Facts Statement (KFS) Content",
+      "rule_id": "KFS2024:9",
+      "issue": "The KFS is not included as a summary box in the loan agreement.",
+      "doc_evidence": "The KFS is a separate screen in the app and is not reproduced in the agreement.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the KFS be included as a summary box in the loan agreement. The product feature states that the KFS is a separate screen in the app and is not reproduced in the agreement. Therefore, the feature does not comply with the requirement stated in the paragraph."
+    },
+    {
+      "feature": "KFS Validity and Proposal Management",
+      "rule_id": "KFS2024:5",
+      "issue": "The product feature states that each KFS has a validity period of 3 working days. However, this paragraph requires that the validity period of the KFS be at least three working days for loans with a tenor of seven days or more, and one working day for loans with a tenor of less than seven days. The product feature does not specify the loan tenor and unconditionally assigns a three-working-day validity period, which may be non-compliant for loans with a tenor of less than seven days.",
+      "doc_evidence": "4. KFS validity: Each KFS has a unique proposal number and stays valid for 3 working days.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that each KFS has a validity period of 3 working days, without specifying the loan tenor. The RBI paragraph requires a validity period of at least 3 working days for loans with a tenor of seven days or more, and a validity period of 1 working day for loans with a tenor of less than seven days. Since the product feature unconditionally assigns a 3-working-day validity period, it may be non-compliant for loans with a tenor of less than seven days."
+    }
+  ],
+  "summary": "The compliance review of the HomeFix Loans: Key Facts Statement Design identified three medium severity findings. First, the product feature does not include an amortisation schedule of the loan over the loan tenor as required by RBI rule KFS2024:6. Second, the Key Facts Statement (KFS) is not included as a summary box in the loan agreement, violating RBI rule KFS2024:9. Third, the product feature unconditionally assigns a three-working-day validity period for the KFS without specifying the loan tenor, which may be non-compliant for loans with a tenor of less than seven days, as per RBI rule KFS2024:5.",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 10536,
+    "output_tokens": 1300,
+    "llm_seconds": 103.3,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 23,
+    "retrieved": {
+      "0:Loan Product Details": [
+        "KFS2024:5",
+        "DLD2025:8(iii)",
+        "DLD2025:5(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:9(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:17(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:17(vi)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:20(iii)"
+      ],
+      "1:Annual Percentage Rate (APR) Disclosure": [
+        "KFS2024:6",
+        "KFS2024:7",
+        "DLD2025:10(ii)",
+        "DLD2025:6(iii)",
+        "KFS2024:8",
+        "DLD2025:10(i)",
+        "DLD2025:17(v)",
+        "DLD2025:17(vi)",
+        "DLD2025:27(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "KFS2024:5",
+        "DLD2025:9(iv)",
+        "DLD2025:13(iv)",
+        "KFS2024:10",
+        "DLD2025:8(i)"
+      ],
+      "2:Loan Agreement and Key Facts Statement (KFS) Content": [
+        "KFS2024:9",
+        "KFS2024:4",
+        "KFS2024:5",
+        "DLD2025:5(i)",
+        "KFS2024:8",
+        "DLD2025:8(i)",
+        "KFS2024:10",
+        "DLD2025:16(i)",
+        "DLD2025:17(v)",
+        "DLD2025:6",
+        "DLD2025:6(iii)",
+        "KFS2024:7",
+        "KFS2024:6",
+        "DLD2025:26(ii)",
+        "DLD2025:5(iii)"
+      ],
+      "3:KFS Validity and Proposal Management": [
+        "KFS2024:5",
+        "KFS2024:4",
+        "DLD2025:27(ii)",
+        "KFS2024:9",
+        "DLD2025:8(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:16(i)",
+        "KFS2024:6",
+        "KFS2024:7",
+        "DLD2025:6(iii)",
+        "DLD2025:27(i)",
+        "KFS2024:10"
+      ],
+      "4:Cooling-off Period and Cancellation Policy": [
+        "DLD2025:10(ii)",
+        "DLD2025:10(i)",
+        "KFS2024:5",
+        "KFS2024:7",
+        "DLD2025:11(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:26(i)",
+        "DLD2025:13(iv)",
+        "KFS2024:8",
+        "KFS2024:10",
+        "DLD2025:8(i)"
+      ]
+    }
+  },
+  "seconds": 103.6
+}

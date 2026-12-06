@@ -1,0 +1,166 @@
+{
+  "system": "crew",
+  "doc_id": "P17_shg_microloans",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Grievance Redressal",
+      "rule_id": "DLD2025:11(iv)",
+      "issue": "The product feature does not inform borrowers that they can escalate complaints to the RBI Ombudsman through the CMS portal if their complaint is rejected.",
+      "doc_evidence": "If a complaint is rejected, the app tells the borrower the decision is final; borrowers are not told they can escalate to the RBI Ombudsman through the CMS portal.",
+      "severity": "medium",
+      "fix": "Update the product feature to include a clear statement informing borrowers of their right to escalate complaints to the RBI Ombudsman via the CMS portal if their complaint is rejected.",
+      "verifier_note": "The RBI paragraph [DLD2025:11(iv)] explicitly states that borrowers should be informed of their right to lodge a complaint with the RBI Ombudsman through the CMS portal if their complaint is rejected or not resolved within 30 days. The product feature explicitly says that if a complaint is rejected, the app tells the borrower the decision is final and does not mention the option to escalate to the RBI Ombudsman through the CMS portal. This omission violates the requirement stated in the RBI paragraph."
+    },
+    {
+      "feature": "Data Collection and Sharing",
+      "rule_id": "DLD2025:12(ii)",
+      "issue": "The product feature does not provide the borrower with an option to give or deny consent for the use of specific data, restrict disclosure to third parties, data retention, revoke consent, or request deletion/forgetting of data.",
+      "doc_evidence": "Members' names, phone numbers and loan amounts are sent to an insurance company so it can call them with micro-insurance offers. Borrowers are not asked before this is shared.",
+      "severity": "high",
+      "fix": "Implement a granular consent mechanism within the product feature that allows borrowers to give or deny consent for specific data uses, restrict disclosure, revoke consent, and request data deletion in accordance with RBI guidelines.",
+      "verifier_note": "The product feature does not provide the borrower with an option to give or deny consent for the use of specific data, restrict disclosure to third parties, data retention, revoke consent, or request deletion/forgetting of data as required by the RBI paragraph. Specifically, in feature 3, data is shared with an insurance company without asking the borrower first, which violates the requirement to provide an option to give or deny consent. Additionally, there is no mention of allowing borrowers to revoke consent or request deletion of their data."
+    },
+    {
+      "feature": "Privacy Policy",
+      "rule_id": "DLD2025:14(i)",
+      "issue": "The privacy policy is not available publicly on the website of Sakhi Digital, as required by the RBI guidelines.",
+      "doc_evidence": "Sakhi Digital has no privacy policy on its website; it plans to publish one next year.",
+      "severity": "high",
+      "fix": "Publish the privacy policy on the Sakhi Digital website in a publicly accessible location, ensuring compliance with RBI guidelines on transparency and data protection.",
+      "verifier_note": "The RBI paragraph requires that the privacy policy be made available publicly on the website of the entity. The product feature explicitly states that Sakhi Digital currently has no privacy policy on its website and plans to publish one next year. Therefore, the privacy policy is not currently available publicly on the website, which violates the requirement stated in the RBI paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Grievance Redressal",
+      "rule_id": "DLD2025:11(iv)",
+      "issue": "The product feature does not inform borrowers that they can escalate complaints to the RBI Ombudsman through the CMS portal if their complaint is rejected.",
+      "doc_evidence": "If a complaint is rejected, the app tells the borrower the decision is final; borrowers are not told they can escalate to the RBI Ombudsman through the CMS portal.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:11(iv)] explicitly states that borrowers should be informed of their right to lodge a complaint with the RBI Ombudsman through the CMS portal if their complaint is rejected or not resolved within 30 days. The product feature explicitly says that if a complaint is rejected, the app tells the borrower the decision is final and does not mention the option to escalate to the RBI Ombudsman through the CMS portal. This omission violates the requirement stated in the RBI paragraph."
+    },
+    {
+      "feature": "Data Collection and Sharing",
+      "rule_id": "DLD2025:12(ii)",
+      "issue": "The product feature does not provide the borrower with an option to give or deny consent for the use of specific data, restrict disclosure to third parties, data retention, revoke consent, or request deletion/forgetting of data.",
+      "doc_evidence": "Members' names, phone numbers and loan amounts are sent to an insurance company so it can call them with micro-insurance offers. Borrowers are not asked before this is shared.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature does not provide the borrower with an option to give or deny consent for the use of specific data, restrict disclosure to third parties, data retention, revoke consent, or request deletion/forgetting of data as required by the RBI paragraph. Specifically, in feature 3, data is shared with an insurance company without asking the borrower first, which violates the requirement to provide an option to give or deny consent. Additionally, there is no mention of allowing borrowers to revoke consent or request deletion of their data."
+    },
+    {
+      "feature": "Privacy Policy",
+      "rule_id": "DLD2025:14(i)",
+      "issue": "The privacy policy is not available publicly on the website of Sakhi Digital, as required by the RBI guidelines.",
+      "doc_evidence": "Sakhi Digital has no privacy policy on its website; it plans to publish one next year.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the privacy policy be made available publicly on the website of the entity. The product feature explicitly states that Sakhi Digital currently has no privacy policy on its website and plans to publish one next year. Therefore, the privacy policy is not currently available publicly on the website, which violates the requirement stated in the RBI paragraph."
+    }
+  ],
+  "summary": "The compliance review of SakhiCredit's digital loan product for women's self-help groups identified three key findings against RBI guidelines. First, the product does not inform borrowers of the option to escalate complaints to the RBI Ombudsman via the CMS portal if their complaint is rejected. Second, the product lacks features that allow borrowers to manage their data consent, including the ability to deny consent, restrict disclosure, control data retention, revoke consent, or request data deletion. Third, the privacy policy is not publicly available on Sakhi Digital's website, violating RBI requirements.",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 11661,
+    "output_tokens": 1365,
+    "llm_seconds": 103.5,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 24,
+    "retrieved": {
+      "0:Product Description": [
+        "KFS2024:5",
+        "DLD2025:6(iv)",
+        "DLD2025:24(ii)",
+        "DLD2025:26(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:9(i)",
+        "DLD2025:9(v)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:20(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:6(iii)",
+        "DLD2025:27(ii)",
+        "DLD2025:29(ii)"
+      ],
+      "1:Grievance Redressal": [
+        "DLD2025:11(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:11(i)",
+        "DLD2025:17(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:16(i)",
+        "DLD2025:11(ii)",
+        "DLD2025:11(iii)",
+        "DLD2025:17(ii)",
+        "DLD2025:9(iv)"
+      ],
+      "2:Data Collection and Sharing": [
+        "KFS2024:7",
+        "KFS2024:4",
+        "DLD2025:8(v)",
+        "DLD2025:6(iii)",
+        "DLD2025:6(ii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:12(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:10(i)",
+        "DLD2025:6(iv)",
+        "DLD2025:9(iv)",
+        "DLD2025:18(i)",
+        "DLD2025:6",
+        "DLD2025:17(iv)",
+        "DLD2025:17(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:13(iv)"
+      ],
+      "3:Privacy Policy": [
+        "DLD2025:14(i)",
+        "DLD2025:14(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:27(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:19(i)",
+        "DLD2025:11(ii)"
+      ],
+      "4:Repayment Mechanism": [
+        "DLD2025:9(v)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:10(i)",
+        "DLD2025:29(i)"
+      ]
+    }
+  },
+  "seconds": 104.0
+}

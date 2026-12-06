@@ -1,0 +1,145 @@
+{
+  "system": "crew",
+  "doc_id": "P16_edu_marketplace",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature describes that the course fee is paid by the lender directly into the training institute's bank account. This is a third-party account, and the RBI directive explicitly prohibits disbursal to third-party accounts, including LSPs, except as provided for in the Directions. This feature does not fall under any of the exceptions mentioned in the paragraph.",
+      "doc_evidence": "The course fee is paid by the lender directly into the training institute's bank account.",
+      "severity": "high",
+      "fix": "Revise the product feature to ensure that loan disbursements are made directly to the borrower's account, in compliance with RBI guidelines. Any payments to third parties must be explicitly permitted under the exceptions outlined in the Directions.",
+      "verifier_note": "The product feature describes a disbursal to the training institute's bank account, which is a third-party account. The RBI paragraph explicitly prohibits disbursal to third-party accounts, including LSPs, except under specific exceptions. The feature does not mention any of the exceptions provided in the paragraph (e.g., statutory mandates, co-lending transactions, or disbursals for specific end use directly to the end-beneficiary). Therefore, the feature violates the RBI directive."
+    },
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:6(ii)",
+      "issue": "The mechanism used by the LSP to match borrowers with lenders is not consistently applied for similarly placed borrowers, and the rules are not documented.",
+      "doc_evidence": "Which lenders are shown depends on a rule set the sales team adjusts weekly. Borrowers with the same profile may see different lenders on different days, and the rules are not written down anywhere.",
+      "severity": "medium",
+      "fix": "Document and standardize the rules used by the LSP for matching borrowers with lenders, ensuring consistent application across all similarly situated borrowers.",
+      "verifier_note": "The RBI paragraph requires that the LSP follow a consistent approach for similarly placed borrowers and that any mechanism and changes to it be properly documented. The product feature indicates that borrowers with the same profile may see different lenders on different days, which suggests inconsistency. Additionally, the rules are not written down anywhere, violating the requirement for proper documentation."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "Upskill Credit is storing more than just basic minimal data (such as name, address, contact details) of borrowers on its own servers. Specifically, it is retaining bank statements, salary slips, and credit bureau reports, which are not considered basic minimal data as per the RBI guidelines.",
+      "doc_evidence": "5. Data storage: Upskill Credit keeps borrowers' bank statements, salary slips and credit bureau reports on its own servers for three years to improve its matching models.",
+      "severity": "medium",
+      "fix": "Review and limit the data stored by Upskill Credit to only basic minimal data as defined by RBI guidelines. Remove or anonymize sensitive data such as bank statements, salary slips, and credit bureau reports.",
+      "verifier_note": "The RBI paragraph explicitly prohibits the storage of personal information beyond basic minimal data (such as name, address, contact details) by LSPs. The product feature describes the storage of bank statements, salary slips, and credit bureau reports, which are not considered basic minimal data. This directly violates the RBI guideline that restricts storage to only essential data for operational purposes."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "disbursal",
+      "rule_id": "DLD2025:9(i)",
+      "issue": "The product feature describes that the course fee is paid by the lender directly into the training institute's bank account. This is a third-party account, and the RBI directive explicitly prohibits disbursal to third-party accounts, including LSPs, except as provided for in the Directions. This feature does not fall under any of the exceptions mentioned in the paragraph.",
+      "doc_evidence": "The course fee is paid by the lender directly into the training institute's bank account.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a disbursal to the training institute's bank account, which is a third-party account. The RBI paragraph explicitly prohibits disbursal to third-party accounts, including LSPs, except under specific exceptions. The feature does not mention any of the exceptions provided in the paragraph (e.g., statutory mandates, co-lending transactions, or disbursals for specific end use directly to the end-beneficiary). Therefore, the feature violates the RBI directive."
+    },
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:6(ii)",
+      "issue": "The mechanism used by the LSP to match borrowers with lenders is not consistently applied for similarly placed borrowers, and the rules are not documented.",
+      "doc_evidence": "Which lenders are shown depends on a rule set the sales team adjusts weekly. Borrowers with the same profile may see different lenders on different days, and the rules are not written down anywhere.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that the LSP follow a consistent approach for similarly placed borrowers and that any mechanism and changes to it be properly documented. The product feature indicates that borrowers with the same profile may see different lenders on different days, which suggests inconsistency. Additionally, the rules are not written down anywhere, violating the requirement for proper documentation."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "Upskill Credit is storing more than just basic minimal data (such as name, address, contact details) of borrowers on its own servers. Specifically, it is retaining bank statements, salary slips, and credit bureau reports, which are not considered basic minimal data as per the RBI guidelines.",
+      "doc_evidence": "5. Data storage: Upskill Credit keeps borrowers' bank statements, salary slips and credit bureau reports on its own servers for three years to improve its matching models.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly prohibits the storage of personal information beyond basic minimal data (such as name, address, contact details) by LSPs. The product feature describes the storage of bank statements, salary slips, and credit bureau reports, which are not considered basic minimal data. This directly violates the RBI guideline that restricts storage to only essential data for operational purposes."
+    }
+  ],
+  "summary": "The compliance review of the SkillLoan product identified three key findings. First, a high-risk issue was found under DLD2025:9(i), where the product feature allows direct disbursement of course fees into a third-party account, which violates RBI guidelines unless under specified exceptions. Second, a medium-risk issue was identified under DLD2025:6(ii), as the LSP's matching mechanism is not consistently applied and lacks proper documentation. Third, a medium-risk issue was found under DLD2025:13(i), where Upskill Credit is retaining non-basic minimal data such as bank statements and credit bureau reports, which is not permitted under RBI guidelines.",
+  "trace": {
+    "llm_calls": 14,
+    "prompt_tokens": 9261,
+    "output_tokens": 1296,
+    "llm_seconds": 100.8,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 20,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:17(vi)",
+        "DLD2025:10(ii)",
+        "DLD2025:11(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:6(ii)",
+        "DLD2025:6(iv)"
+      ],
+      "1:data_collection": [
+        "DLD2025:6(iii)",
+        "DLD2025:6(i)",
+        "DLD2025:6(iv)",
+        "DLD2025:10(ii)",
+        "DLD2025:6(ii)",
+        "DLD2025:7(i)",
+        "DLD2025:9(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:24(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:20(iii)",
+        "DLD2025:8(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:23(ii)",
+        "KFS2024:5",
+        "DLD2025:6",
+        "DLD2025:8(v)",
+        "KFS2024:4"
+      ],
+      "2:data_collection (3. Offer display)": [
+        "DLD2025:6(iii)",
+        "KFS2024:6",
+        "DLD2025:6(iv)",
+        "KFS2024:7",
+        "DLD2025:6(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "KFS2024:8",
+        "DLD2025:9(iv)",
+        "DLD2025:10(i)",
+        "DLD2025:6(ii)",
+        "DLD2025:7(i)"
+      ],
+      "3:data_storage": [
+        "DLD2025:13(iv)",
+        "DLD2025:13(ii)",
+        "KFS2024:5",
+        "DLD2025:8(iii)",
+        "DLD2025:16(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:12(iv)",
+        "DLD2025:17(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(iv)",
+        "KFS2024:7"
+      ]
+    }
+  },
+  "seconds": 101.1
+}

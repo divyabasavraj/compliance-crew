@@ -1,0 +1,142 @@
+{
+  "system": "crew",
+  "doc_id": "P05_facefin_biometric",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "Storage of biometric data",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "high",
+      "fix": "Implement secure, encrypted storage solutions within India for all biometric data, and ensure compliance with Section 13(iii) of DLD2025 by storing biometric data only on servers located in India.",
+      "verifier_note": "The product feature explicitly states that FaceFin stores each customer's face template and fingerprint data on its servers. This directly contradicts the RBI paragraph [DLD2025:13(iii)], which prohibits the storage or collection of biometric data unless allowed under extant statutory guidelines. The feature does not mention any exception or statutory allowance for storing biometric data, and thus violates the paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(iv)",
+      "issue": "Data is stored outside India and not brought back within 24 hours of processing.",
+      "doc_evidence": "3. Data hosting: Our analytics and core lending systems run on a cloud provider's Singapore data centre, chosen for lower cost. A copy of the data is synced to India every quarter.",
+      "severity": "high",
+      "fix": "Ensure that all data processed outside India is brought back within 24 hours, and store it securely within India. Maintain logs and audit trails to demonstrate compliance with DLD2025:13(iv).",
+      "verifier_note": "The product feature states that data is stored in a Singapore data centre and a copy is synced to India every quarter. This means that data is stored outside India and not brought back within 24 hours of processing, which violates the requirement in the RBI paragraph that data processed outside India must be deleted from servers outside India and brought back to India within 24 hours of processing."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "Storage of biometric data",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature explicitly states that FaceFin stores each customer's face template and fingerprint data on its servers. This directly contradicts the RBI paragraph [DLD2025:13(iii)], which prohibits the storage or collection of biometric data unless allowed under extant statutory guidelines. The feature does not mention any exception or statutory allowance for storing biometric data, and thus violates the paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(iv)",
+      "issue": "Data is stored outside India and not brought back within 24 hours of processing.",
+      "doc_evidence": "3. Data hosting: Our analytics and core lending systems run on a cloud provider's Singapore data centre, chosen for lower cost. A copy of the data is synced to India every quarter.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that data is stored in a Singapore data centre and a copy is synced to India every quarter. This means that data is stored outside India and not brought back within 24 hours of processing, which violates the requirement in the RBI paragraph that data processed outside India must be deleted from servers outside India and brought back to India within 24 hours of processing."
+    }
+  ],
+  "summary": "The compliance review of the product 'FaceFin: One-Look Personal Loans' identified two high-priority findings. First, there is a gap in the storage of biometric data as per [DLD2025:13(iii)]. Second, the data is stored outside India and not brought back within 24 hours of processing, which violates [DLD2025:13(iv)]. These findings require immediate attention to ensure compliance with the reviewed RBI rules.",
+  "trace": {
+    "llm_calls": 15,
+    "prompt_tokens": 9694,
+    "output_tokens": 1183,
+    "llm_seconds": 94.8,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 2,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 23,
+    "retrieved": {
+      "0:data_collection": [
+        "DLD2025:13(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:13(iv)",
+        "DLD2025:7(i)",
+        "DLD2025:7(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:12(i)",
+        "KFS2024:4",
+        "KFS2024:6",
+        "DLD2025:9(i)",
+        "KFS2024:7"
+      ],
+      "1:data_storage": [
+        "DLD2025:13(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:13(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:5(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:8(iii)"
+      ],
+      "2:consent_controls": [
+        "DLD2025:12(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:14(ii)",
+        "DLD2025:13(iv)",
+        "DLD2025:13(iii)",
+        "DLD2025:8(iv)"
+      ],
+      "3:privacy_policy": [
+        "DLD2025:14(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:12(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:13(i)",
+        "DLD2025:15(i)",
+        "DLD2025:13(iii)",
+        "DLD2025:13(iv)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:12(i)",
+        "DLD2025:8(iii)"
+      ],
+      "4:product_description": [
+        "DLD2025:6(iv)",
+        "KFS2024:5",
+        "DLD2025:12(ii)",
+        "DLD2025:16(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:9(i)",
+        "DLD2025:14(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:6(iii)"
+      ]
+    }
+  },
+  "seconds": 95.1
+}

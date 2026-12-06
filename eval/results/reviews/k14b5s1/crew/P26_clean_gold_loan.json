@@ -1,0 +1,126 @@
+{
+  "system": "crew",
+  "doc_id": "P26_clean_gold_loan",
+  "status": "reviewed",
+  "findings": [],
+  "candidates": [
+    {
+      "feature": "Data Collection and Storage",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "The product feature states that AurumTech stores only name, phone and loan reference; all other data is stored by the bank on servers in India. However, RBI's [DLD2025:13(i)] explicitly states that LSPs engaged by the RE should not store personal information of borrowers except for some basic minimal data (e.g., name, address, contact details) required for their operations. The feature implies that AurumTech (the LSP) is storing only minimal data, but it does not clarify whether this is in compliance with the RE’s responsibility for data privacy and security, which should be ensured by the RE.",
+      "doc_evidence": "The app takes a one-time selfie for KYC with consent. AurumTech stores only name, phone and loan reference; all other data is stored by the bank on servers in India.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature states that AurumTech (the LSP) stores only name, phone, and loan reference, which aligns with the RBI's requirement for LSPs to store only basic minimal data such as name, address, and contact details. The feature also mentions that other data is stored by the bank on servers in India, which suggests that the RE (likely the bank) is maintaining responsibility for data privacy and security. The paragraph does not explicitly prohibit this arrangement, and the feature does not violate the stated requirements of [DLD2025:13(i)]."
+    }
+  ],
+  "summary": "No gaps were found against the reviewed RBI rules for the product 'GoldNow: Digital Top-up on Existing Gold Loans'.",
+  "trace": {
+    "llm_calls": 15,
+    "prompt_tokens": 10778,
+    "output_tokens": 901,
+    "llm_seconds": 78.1,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 6,
+      "gap_analyst": 6,
+      "verifier": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 25,
+    "retrieved": {
+      "0:Product Description": [
+        "KFS2024:5",
+        "DLD2025:6(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:23(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:17(ii)",
+        "DLD2025:5(ii)",
+        "DLD2025:29(i)",
+        "DLD2025:26(ii)",
+        "KFS2024:4",
+        "DLD2025:7(i)",
+        "DLD2025:27(ii)"
+      ],
+      "1:Disbursal and Repayment": [
+        "DLD2025:9(v)",
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:5(i)",
+        "DLD2025:6",
+        "DLD2025:14(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:10(i)",
+        "DLD2025:8(iv)",
+        "KFS2024:7"
+      ],
+      "2:Know Your Facts Sheet (KFS)": [
+        "KFS2024:6",
+        "KFS2024:5",
+        "KFS2024:9",
+        "KFS2024:4",
+        "KFS2024:7",
+        "DLD2025:6(iii)",
+        "DLD2025:6",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:8(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:9(ii)",
+        "KFS2024:8"
+      ],
+      "3:Data Collection and Storage": [
+        "DLD2025:12(i)",
+        "DLD2025:13(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:13(i)",
+        "DLD2025:15(i)",
+        "DLD2025:10(ii)"
+      ],
+      "4:Cooling-off Period": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "DLD2025:26(i)",
+        "KFS2024:5",
+        "DLD2025:11(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:16(ii)",
+        "DLD2025:5(ii)",
+        "KFS2024:7",
+        "KFS2024:6",
+        "DLD2025:13(iv)",
+        "DLD2025:9(iv)"
+      ],
+      "5:Grievance Redressal": [
+        "DLD2025:11(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:11(i)",
+        "KFS2024:7",
+        "KFS2024:6",
+        "DLD2025:8(iv)",
+        "DLD2025:17(v)",
+        "KFS2024:8",
+        "KFS2024:4",
+        "KFS2024:5",
+        "DLD2025:17(iv)",
+        "KFS2024:9"
+      ]
+    }
+  },
+  "seconds": 78.4
+}

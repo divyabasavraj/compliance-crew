@@ -1,0 +1,159 @@
+{
+  "system": "crew",
+  "doc_id": "P05_facefin_biometric",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "Storage of biometric data",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "high",
+      "fix": "Implement secure, encrypted storage solutions within India for biometric data, and ensure compliance with the Data Localization requirements under the Digital Lending Guidelines (DLD2025).",
+      "verifier_note": "The product feature explicitly states that FaceFin stores biometric data (face template and fingerprint data) on its servers. The RBI paragraph [DLD2025:13(iii)] prohibits the storage or collection of biometric data unless allowed under extant statutory guidelines. Since the feature does not mention that the storage is allowed under such guidelines, it violates the RBI paragraph."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "Storage of non-minimal personal data by LSP",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "medium",
+      "fix": "Review and limit the collection of non-minimal personal data by the LSP, ensuring that only data necessary for the lending process is stored, and obtain explicit consent from borrowers.",
+      "verifier_note": "The product feature describes the storage of face template and fingerprint data, which are not considered 'basic minimal data' as defined in the RBI paragraph. Additionally, the feature collects and stores information such as age, occupation, employer, and monthly income, which are not minimal and are not necessary for the operations or service within the scope of the RE-LSP agreement. These data points are not explicitly allowed under the paragraph, and the responsibility for data privacy and security is assigned to the RE, not the LSP. Therefore, the feature violates the RBI paragraph by storing non-minimal personal data."
+    },
+    {
+      "feature": "Data Storage and Hosting",
+      "rule_id": "DLD2025:13(iv)",
+      "issue": "Data is stored outside India and not brought back within 24 hours of processing.",
+      "doc_evidence": "3. Data hosting: Our analytics and core lending systems run on a cloud provider's Singapore data centre, chosen for lower cost. A copy of the data is synced to India every quarter.",
+      "severity": "high",
+      "fix": "Ensure that all data processing occurs within India, and if data must be processed outside India, it must be brought back within 24 hours, with appropriate safeguards and compliance mechanisms in place.",
+      "verifier_note": "The feature states that data is stored in Singapore and synced to India every quarter. This means that data is stored outside India for extended periods (every quarter, which is every 3 months), and not brought back within 24 hours of processing as required by the RBI paragraph. The paragraph explicitly requires that data processed outside India must be deleted from servers outside India and brought back to India within 24 hours of processing. The feature does not meet this requirement."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "Storage of biometric data",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature explicitly states that FaceFin stores biometric data (face template and fingerprint data) on its servers. The RBI paragraph [DLD2025:13(iii)] prohibits the storage or collection of biometric data unless allowed under extant statutory guidelines. Since the feature does not mention that the storage is allowed under such guidelines, it violates the RBI paragraph."
+    },
+    {
+      "feature": "Data Collection",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "Storage of non-minimal personal data by LSP",
+      "doc_evidence": "Face login: To make login fast and secure, FaceFin stores each customer's face template and fingerprint data on its servers and uses them for every login and loan approval.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes the storage of face template and fingerprint data, which are not considered 'basic minimal data' as defined in the RBI paragraph. Additionally, the feature collects and stores information such as age, occupation, employer, and monthly income, which are not minimal and are not necessary for the operations or service within the scope of the RE-LSP agreement. These data points are not explicitly allowed under the paragraph, and the responsibility for data privacy and security is assigned to the RE, not the LSP. Therefore, the feature violates the RBI paragraph by storing non-minimal personal data."
+    },
+    {
+      "feature": "Data Storage and Hosting",
+      "rule_id": "DLD2025:13(iv)",
+      "issue": "Data is stored outside India and not brought back within 24 hours of processing.",
+      "doc_evidence": "3. Data hosting: Our analytics and core lending systems run on a cloud provider's Singapore data centre, chosen for lower cost. A copy of the data is synced to India every quarter.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature states that data is stored in Singapore and synced to India every quarter. This means that data is stored outside India for extended periods (every quarter, which is every 3 months), and not brought back within 24 hours of processing as required by the RBI paragraph. The paragraph explicitly requires that data processed outside India must be deleted from servers outside India and brought back to India within 24 hours of processing. The feature does not meet this requirement."
+    }
+  ],
+  "summary": "The compliance review of FaceFin: One-Look Personal Loans identified three key findings against the RBI guidelines. A high-risk issue was found regarding the storage of biometric data under DLD2025:13(iii). A medium-risk issue was identified concerning the storage of non-minimal personal data by the LSP under DLD2025:13(i). Additionally, a high-risk issue was noted as data is stored outside India and not brought back within 24 hours of processing, as per DLD2025:13(iv).",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 10057,
+    "output_tokens": 1331,
+    "llm_seconds": 104.7,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 24,
+    "retrieved": {
+      "0:Data Collection": [
+        "DLD2025:13(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:8(iv)",
+        "DLD2025:13(iv)",
+        "DLD2025:7(i)",
+        "DLD2025:7(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:14(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:8(iii)",
+        "DLD2025:12(i)",
+        "KFS2024:4",
+        "KFS2024:6",
+        "DLD2025:9(i)",
+        "KFS2024:7"
+      ],
+      "1:Data Storage and Hosting": [
+        "DLD2025:13(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:13(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:15(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:5(ii)"
+      ],
+      "2:Consent Controls and Data Management": [
+        "DLD2025:12(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:12(iv)",
+        "DLD2025:13(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iv)",
+        "DLD2025:14(ii)",
+        "DLD2025:13(iii)"
+      ],
+      "3:Privacy Policy and Transparency": [
+        "DLD2025:14(ii)",
+        "DLD2025:13(ii)",
+        "DLD2025:12(ii)",
+        "DLD2025:14(i)",
+        "DLD2025:13(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:8(iii)"
+      ],
+      "4:Loan Product and Terms": [
+        "DLD2025:6(iv)",
+        "KFS2024:5",
+        "DLD2025:12(ii)",
+        "DLD2025:16(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:8(iv)",
+        "DLD2025:12(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:14(i)",
+        "DLD2025:9(v)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:6(iii)"
+      ]
+    }
+  },
+  "seconds": 105.1
+}

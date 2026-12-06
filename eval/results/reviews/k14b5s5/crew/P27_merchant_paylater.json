@@ -1,0 +1,147 @@
+{
+  "system": "crew",
+  "doc_id": "P27_merchant_paylater",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "Credit Bureau Reporting",
+      "rule_id": "DLD2025:16(ii)",
+      "issue": "Mahanadi Finance does not report merchant payment deferrals to credit information companies, even though the RBI requires that structured digital lending products offered over a merchant platform involving deferred payments must be reported to CICs by the RE.",
+      "doc_evidence": "Credit bureau reporting: Mahanadi Finance treats these as merchant payment deferrals, not loans, and does not report them to credit information companies.",
+      "severity": "high",
+      "fix": "Implement a system to report all merchant payment deferrals to credit information companies (CICs) as mandated by RBI under DLD2025:16(ii).",
+      "verifier_note": "The RBI paragraph [DLD2025:16(ii)] explicitly requires that structured digital lending products involving deferred payments must be reported to CICs by the RE. The product feature states that Mahanadi Finance does not report these deferrals as loans to credit information companies. This directly contradicts the RBI requirement, as the feature fails to comply with the obligation to report such products to CICs."
+    },
+    {
+      "feature": "Credit Limit Management",
+      "rule_id": "DLD2025:7(ii)",
+      "issue": "The product feature allows for an automatic increase in the credit limit (₹1,000 per month) if the customer repays on time, without requiring an explicit request from the borrower.",
+      "doc_evidence": "Every month, PharmaPay raises each customer's pay-later limit by ₹1,000 if they repaid on time; customers are informed by SMS after the increase.",
+      "severity": "medium",
+      "fix": "Introduce a process requiring explicit borrower consent before any automatic credit limit increase, ensuring compliance with RBI guidelines under DLD2025:7(ii).",
+      "verifier_note": "The product feature describes an automatic increase in the credit limit based on the customer repaying on time, without requiring an explicit request from the borrower. This directly contradicts the RBI paragraph [DLD2025:7(ii)], which explicitly prohibits automatic increases in credit limits unless an explicit request is received, evaluated, and kept on record from the borrower."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "Credit Bureau Reporting",
+      "rule_id": "DLD2025:16(ii)",
+      "issue": "Mahanadi Finance does not report merchant payment deferrals to credit information companies, even though the RBI requires that structured digital lending products offered over a merchant platform involving deferred payments must be reported to CICs by the RE.",
+      "doc_evidence": "Credit bureau reporting: Mahanadi Finance treats these as merchant payment deferrals, not loans, and does not report them to credit information companies.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:16(ii)] explicitly requires that structured digital lending products involving deferred payments must be reported to CICs by the RE. The product feature states that Mahanadi Finance does not report these deferrals as loans to credit information companies. This directly contradicts the RBI requirement, as the feature fails to comply with the obligation to report such products to CICs."
+    },
+    {
+      "feature": "Credit Limit Management",
+      "rule_id": "DLD2025:7(ii)",
+      "issue": "The product feature allows for an automatic increase in the credit limit (₹1,000 per month) if the customer repays on time, without requiring an explicit request from the borrower.",
+      "doc_evidence": "Every month, PharmaPay raises each customer's pay-later limit by ₹1,000 if they repaid on time; customers are informed by SMS after the increase.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes an automatic increase in the credit limit based on the customer repaying on time, without requiring an explicit request from the borrower. This directly contradicts the RBI paragraph [DLD2025:7(ii)], which explicitly prohibits automatic increases in credit limits unless an explicit request is received, evaluated, and kept on record from the borrower."
+    },
+    {
+      "feature": "Repayment Process",
+      "rule_id": "DLD2025:9(ii)",
+      "issue": "The product feature allows repayment directly into Mahanadi Finance's account by UPI, which is compliant with the requirement that all loan servicing and repayment is executed by the borrower directly in the RE’s bank account without any pass-through account or pool account of any third party.",
+      "doc_evidence": "4. Repayment: Customers repay directly into Mahanadi Finance's account by UPI.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature describes a repayment method where customers pay directly into Mahanadi Finance's account using UPI. This aligns with the RBI paragraph's requirement that all loan servicing and repayment be executed directly into the RE’s bank account without any pass-through or pool account of a third party. The feature does not involve any third-party accounts, and the method of repayment (UPI) is a direct transaction. Therefore, the feature complies with the regulation."
+    }
+  ],
+  "summary": "The compliance review of the product 'TapLater: Pay-Later at Neighbourhood Pharmacies' identified two findings against RBI guidelines. A high-severity issue was found under [DLD2025:16(ii)], where Mahanadi Finance does not report merchant payment deferrals to credit information companies, despite the RBI's requirement for structured digital lending products on merchant platforms involving deferred payments to be reported by the RE. A medium-severity issue was identified under [DLD2025:7(ii)], as the product allows for an automatic increase in the credit limit (₹1,000 per month) upon timely repayment without an explicit request from the borrower.",
+  "trace": {
+    "llm_calls": 16,
+    "prompt_tokens": 10372,
+    "output_tokens": 1320,
+    "llm_seconds": 97.7,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 5,
+      "gap_analyst": 5,
+      "verifier": 3,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 23,
+    "retrieved": {
+      "0:Product Description": [
+        "DLD2025:11(iv)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(i)",
+        "KFS2024:7",
+        "DLD2025:26(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:9(i)",
+        "KFS2024:5",
+        "DLD2025:9(iv)",
+        "DLD2025:25(ii)",
+        "DLD2025:29(i)"
+      ],
+      "1:Credit Bureau Reporting": [
+        "DLD2025:16(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:29(i)",
+        "DLD2025:17(vi)",
+        "DLD2025:17(iii)",
+        "DLD2025:17(v)",
+        "KFS2024:10",
+        "DLD2025:20(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:19(ii)"
+      ],
+      "2:Credit Limit Management": [
+        "DLD2025:7(ii)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:5(ii)",
+        "DLD2025:17(ii)",
+        "DLD2025:20(ii)",
+        "DLD2025:19(iii)",
+        "DLD2025:26(i)",
+        "DLD2025:17(iv)"
+      ],
+      "3:Repayment Process": [
+        "DLD2025:9(v)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(i)",
+        "DLD2025:9(iv)",
+        "DLD2025:9(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:17(v)",
+        "DLD2025:6(iv)",
+        "DLD2025:10(i)"
+      ],
+      "4:Data Collection": [
+        "DLD2025:12(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:12(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:14(i)",
+        "DLD2025:17(iv)",
+        "DLD2025:15(i)",
+        "DLD2025:8(iii)",
+        "DLD2025:17(iii)",
+        "DLD2025:12(iv)"
+      ]
+    }
+  },
+  "seconds": 98.2
+}

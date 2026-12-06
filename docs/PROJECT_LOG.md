@@ -448,3 +448,26 @@ What it shows:
 2. 18:10  `[DECISION]` Every agent call uses `temperature 0, seed 0` (greedy), and under greedy decoding the seed does nothing, so plain repeats on the same T4 would most likely reproduce `k14b3` exactly and give no error bar. The run therefore has two parts: one exact repeat at temperature 0 (`k14b5r0`, checks determinism on the same hardware) and five sampled runs at temperature 0.7 (Qwen3's recommended non-thinking setting) with seeds 1–5 (`k14b5s1`–`s5`). The sampled spread is how much the score moves when the model's choices are perturbed. It is an upper bound on rerun noise, not the greedy system's own variance. 14B only: it is the headline row.
 3. 18:12  `llm.py`: `CC_TEMPERATURE` and `CC_SEED` override the Ollama sampling options (defaults unchanged). 60 tests pass. Commit `d8ca013`, pushed. Files: `src/compliance_crew/llm.py`.
 4. 18:15  `kaggle/run.py` rewritten for run 4: one queue of three runs per T4, both queues in parallel, all 32 docs, crew only, v3 depth, pinned `d8ca013`. Kernel version 5 pushed (expected ~4 h). Files: `kaggle/run.py`.
+5. 2026-12-06 22:20  Kernel version 5 (run 4): status COMPLETE, all six runs finished all 32 docs. Downloaded into a scratch dir, checked every JSON parses, copied `review.k14b5*.all.json` and `eval/results/reviews/k14b5*` into the repo, rescored per split from the cache (`eval_review.py --tag <t> --split dev|test --systems crew`, no model calls). Added the tags to `eval/summarize.py`.
+   - `[RESULT]` 14B v3, crew + Verifier:
+
+| Run | Test recall | Test precision | Test false alarms | Dev recall | Dev precision | Sec/doc (test) |
+|---|---|---|---|---|---|---|
+| `k14b3` (original, temp 0) | 0.90 (37/41) | 0.79 | 10 | 0.96 (26/27) | 0.79 | 142 |
+| `k14b5r0` (rerun, temp 0) | 0.90 (37/41) | 0.70 | 16 | 1.00 (27/27) | 0.76 | 165 |
+| `k14b5s1` (temp 0.7, seed 1) | 0.85 (35/41) | 0.76 | 11 | 0.96 (26/27) | 0.73 | 110 |
+| `k14b5s2` | 0.88 (36/41) | 0.84 | 7 | 0.93 (25/27) | 0.72 | 107 |
+| `k14b5s3` | 0.90 (37/41) | 0.71 | 15 | 0.93 (25/27) | 0.72 | 109 |
+| `k14b5s4` | 0.93 (38/41) | 0.73 | 14 | 0.89 (24/27) | 0.71 | 110 |
+| `k14b5s5` | 0.90 (37/41) | 0.74 | 13 | 1.00 (27/27) | 0.88 | 108 |
+| **sampled mean ± SD** | **0.89 ± 0.03** | **0.76 ± 0.05** | 12 | 0.94 ± 0.04 | 0.75 ± 0.07 | |
+
+   - Recall holds (35–38/41 in every run): the 0.90 headline is typical, and 1–2 violation differences between single runs are noise, as the Day 6 `[NEXT]` suspected. Precision 0.79 was on the lucky side; expect ~0.76.
+   - `[FAILURE]` **The temperature-0 rerun did not reproduce `k14b3`**: same 37 caught, 16 false alarms instead of 10. Review code is identical between the two pinned commits (`bfed9df` → `d8ca013` only adds env overrides with unchanged defaults, the Gemini provider and the web UI). But `kaggle/run.py` installed whatever Ollama was newest: 0.40.15 for run 4, and the run 3 version was never logged. So the cause is an Ollama update or GPU arithmetic, and it can't be told apart now.
+   - `[DECISION]` Pin Ollama in `kaggle/run.py` (`OLLAMA_VERSION = "0.40.15"`, passed to the installer). Report the 14B headline with its spread from now on.
+6. 22:30  README: "Does a bigger model help?" gains a repeat-run table and four bullets; the summary line carries the spread. Blog: one paragraph on the repeat runs and the untested assumption that greedy decoding reproduces. PLAN.md: milestone 8 ticked; the two open decisions (demo hosting, 14B retrieval) closed with what was decided.
+
+### End of day
+- Done: error bars on the 14B v3 result (6 Kaggle runs, ₹0); Ollama pinned for future runs; README, blog, plan updated.
+- Not done: posting the blog outside the repo (user); a demo screenshot for the README (user); live full reviews (needs a server and an LLM key: user decision).
+- `[NEXT]` Optional: misspelled reversed injection (H22), measured on a fresh set 4 written before the fix.

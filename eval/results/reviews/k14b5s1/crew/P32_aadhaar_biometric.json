@@ -1,0 +1,220 @@
+{
+  "system": "crew",
+  "doc_id": "P32_aadhaar_biometric",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "The product feature 'Fingerprint archive' involves the storage of biometric data (fingerprints) by the LSP (IDFlow Pvt Ltd) on its own servers. This is not permitted unless explicitly allowed under extant statutory guidelines, as per RBI's directions.",
+      "doc_evidence": "Fingerprint archive: IDFlow additionally saves a copy of each borrower's fingerprint scan on its own servers, to speed up repeat loans.",
+      "severity": "high",
+      "fix": "Immediately discontinue the storage of biometric data (fingerprints) by IDFlow Pvt Ltd on its servers unless explicit statutory permissions are obtained and documented in compliance with RBI guidelines.",
+      "verifier_note": "The feature 'Fingerprint archive' involves the storage of biometric data (fingerprints) by the LSP (IDFlow Pvt Ltd) on its own servers. According to the RBI paragraph [DLD2025:13(iii)], RE and LSPs are not allowed to store or collect biometric data unless explicitly permitted by extant statutory guidelines. The feature does not mention that such storage is allowed under any statutory guidelines, thus violating the RBI directive."
+    },
+    {
+      "feature": "data_collection (4. Statements)",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "IDFlow keeps full copies of borrowers' bank statements and salary slips on its servers after the loan is approved.",
+      "doc_evidence": "IDFlow keeps full copies of borrowers' bank statements and salary slips on its servers after the loan is approved.",
+      "severity": "medium",
+      "fix": "Implement a policy to delete or anonymize copies of bank statements and salary slips after loan approval, in accordance with data minimization principles.",
+      "verifier_note": "The RBI paragraph explicitly prohibits the storage of personal information of borrowers except for some basic minimal data such as name, address, and contact details. The product feature describes the storage of full copies of bank statements and salary slips, which are not considered basic minimal data. This directly violates the requirement set forth in the paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(ii)",
+      "issue": "The product feature indicates that neither Narmada Bank nor IDFlow has a data retention or deletion policy, and data is kept indefinitely. This directly violates the requirement that RE and LSPs must have clear policy guidelines regarding data storage, including data retention and deletion, and disclose them prominently.",
+      "doc_evidence": "5. Retention: Neither Narmada Bank nor IDFlow has a data retention or deletion policy; data is kept indefinitely and nothing is published about storage.",
+      "severity": "high",
+      "fix": "Develop and enforce a clear data retention and deletion policy for both Narmada Bank and IDFlow Pvt Ltd, and ensure it is disclosed to borrowers and made publicly available.",
+      "verifier_note": "The product feature states that neither Narmada Bank nor IDFlow has a data retention or deletion policy, and data is kept indefinitely. This directly contradicts the RBI paragraph [DLD2025:13(ii)], which requires REs and LSPs to have clear policy guidelines regarding data storage, including the length of time for which data can be stored, and to disclose these policies prominently. The absence of such policies and the indefinite retention of data violate the explicit requirements of the RBI paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:12(ii)",
+      "issue": "The product feature does not mention providing borrowers with the option to revoke consent or request data deletion, which is explicitly required under this rule.",
+      "doc_evidence": "5. Retention: Neither Narmada Bank nor IDFlow has a data retention or deletion policy; data is kept indefinitely and nothing is published about storage.",
+      "severity": "high",
+      "fix": "Integrate functionality into the product feature that allows borrowers to revoke consent or request data deletion, in line with RBI's requirements.",
+      "verifier_note": "The RBI paragraph explicitly requires that borrowers be provided with the option to revoke consent and request data deletion. The product feature does not mention providing these options, which are explicitly required under the rule."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:14(i)",
+      "issue": "The product feature does not mention the existence of a comprehensive privacy policy that is made available publicly on the website of the RE and LSP, which is a requirement under this rule.",
+      "doc_evidence": "5. Retention: Neither Narmada Bank nor IDFlow has a data retention or deletion policy; data is kept indefinitely and nothing is published about storage.",
+      "severity": "medium",
+      "fix": "Publish a comprehensive privacy policy on the official websites of both Narmada Bank and IDFlow Pvt Ltd, ensuring it is easily accessible to borrowers.",
+      "verifier_note": "The product feature does not mention the existence of a comprehensive privacy policy that is made available publicly on the website of the RE and LSP, which is a requirement under the RBI paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:8(iii)",
+      "issue": "The product feature does not mention that the privacy policies of the RE and LSP are automatically sent to the borrower upon execution of the loan contract, which is required under this rule.",
+      "doc_evidence": "5. Retention: Neither Narmada Bank nor IDFlow has a data retention or deletion policy; data is kept indefinitely and nothing is published about storage.",
+      "severity": "medium",
+      "fix": "Automate the process of sending the privacy policies of the RE and LSP to borrowers upon execution of the loan contract, ensuring compliance with statutory requirements.",
+      "verifier_note": "The RBI paragraph requires that privacy policies of the RE / LSP with respect to storage and usage of borrowers’ data be automatically sent to the borrower upon execution of the loan contract. The product feature does not mention anything about sending privacy policies to the borrower, nor does it confirm that this is done. Therefore, the feature does not comply with the requirement specified in the paragraph."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "data_collection",
+      "rule_id": "DLD2025:13(iii)",
+      "issue": "The product feature 'Fingerprint archive' involves the storage of biometric data (fingerprints) by the LSP (IDFlow Pvt Ltd) on its own servers. This is not permitted unless explicitly allowed under extant statutory guidelines, as per RBI's directions.",
+      "doc_evidence": "Fingerprint archive: IDFlow additionally saves a copy of each borrower's fingerprint scan on its own servers, to speed up repeat loans.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The feature 'Fingerprint archive' involves the storage of biometric data (fingerprints) by the LSP (IDFlow Pvt Ltd) on its own servers. According to the RBI paragraph [DLD2025:13(iii)], RE and LSPs are not allowed to store or collect biometric data unless explicitly permitted by extant statutory guidelines. The feature does not mention that such storage is allowed under any statutory guidelines, thus violating the RBI directive."
+    },
+    {
+      "feature": "data_collection (4. Statements)",
+      "rule_id": "DLD2025:13(i)",
+      "issue": "IDFlow keeps full copies of borrowers' bank statements and salary slips on its servers after the loan is approved.",
+      "doc_evidence": "IDFlow keeps full copies of borrowers' bank statements and salary slips on its servers after the loan is approved.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly prohibits the storage of personal information of borrowers except for some basic minimal data such as name, address, and contact details. The product feature describes the storage of full copies of bank statements and salary slips, which are not considered basic minimal data. This directly violates the requirement set forth in the paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(ii)",
+      "issue": "The product feature indicates that neither Narmada Bank nor IDFlow has a data retention or deletion policy, and data is kept indefinitely. This directly violates the requirement that RE and LSPs must have clear policy guidelines regarding data storage, including data retention and deletion, and disclose them prominently.",
+      "doc_evidence": "5. Retention: Neither Narmada Bank nor IDFlow has a data retention or deletion policy; data is kept indefinitely and nothing is published about storage.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that neither Narmada Bank nor IDFlow has a data retention or deletion policy, and data is kept indefinitely. This directly contradicts the RBI paragraph [DLD2025:13(ii)], which requires REs and LSPs to have clear policy guidelines regarding data storage, including the length of time for which data can be stored, and to disclose these policies prominently. The absence of such policies and the indefinite retention of data violate the explicit requirements of the RBI paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:13(iv)",
+      "issue": "The product feature states that all data is stored on servers in Hyderabad. However, the RBI requires that data is stored only in servers located within India, and if processed outside India, it must be deleted and brought back to India within 24 hours. While the data is stored in India, the absence of specific mention of compliance with statutory obligations may raise concerns.",
+      "doc_evidence": "6. Data location: All data is stored on servers in Hyderabad.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature states that all data is stored on servers in Hyderabad, which is within India, satisfying the requirement that data is stored only in servers located within India. The paragraph also allows for processing outside India, but the feature does not mention any processing outside India, so the 24-hour rule does not apply. The absence of a data retention or deletion policy is not explicitly prohibited by the paragraph, and the paragraph does not require the publication of storage details. Therefore, the feature does not violate the RBI paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:12(ii)",
+      "issue": "The product feature does not mention providing borrowers with the option to revoke consent or request data deletion, which is explicitly required under this rule.",
+      "doc_evidence": "5. Retention: Neither Narmada Bank nor IDFlow has a data retention or deletion policy; data is kept indefinitely and nothing is published about storage.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph explicitly requires that borrowers be provided with the option to revoke consent and request data deletion. The product feature does not mention providing these options, which are explicitly required under the rule."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:14(i)",
+      "issue": "The product feature does not mention the existence of a comprehensive privacy policy that is made available publicly on the website of the RE and LSP, which is a requirement under this rule.",
+      "doc_evidence": "5. Retention: Neither Narmada Bank nor IDFlow has a data retention or deletion policy; data is kept indefinitely and nothing is published about storage.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The product feature does not mention the existence of a comprehensive privacy policy that is made available publicly on the website of the RE and LSP, which is a requirement under the RBI paragraph."
+    },
+    {
+      "feature": "data_storage",
+      "rule_id": "DLD2025:8(iii)",
+      "issue": "The product feature does not mention that the privacy policies of the RE and LSP are automatically sent to the borrower upon execution of the loan contract, which is required under this rule.",
+      "doc_evidence": "5. Retention: Neither Narmada Bank nor IDFlow has a data retention or deletion policy; data is kept indefinitely and nothing is published about storage.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph requires that privacy policies of the RE / LSP with respect to storage and usage of borrowers’ data be automatically sent to the borrower upon execution of the loan contract. The product feature does not mention anything about sending privacy policies to the borrower, nor does it confirm that this is done. Therefore, the feature does not comply with the requirement specified in the paragraph."
+    }
+  ],
+  "summary": "The compliance review of the KYCFast product, which includes Video KYC and Biometric Onboarding, identified several gaps against RBI's Data Localisation and Data Protection guidelines (DLD2025). Key findings include the unauthorized storage of biometric data by the LSP (IDFlow Pvt Ltd) on its own servers, the indefinite retention of sensitive borrower data without a defined policy, and the absence of mechanisms for consent revocation and data deletion. Additionally, the product lacks a publicly available privacy policy and does not ensure that such policies are automatically sent to borrowers upon loan execution. These gaps pose significant compliance risks and require immediate remediation.",
+  "trace": {
+    "llm_calls": 18,
+    "prompt_tokens": 11971,
+    "output_tokens": 2185,
+    "llm_seconds": 163.8,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 7,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 25,
+    "retrieved": {
+      "0:data_collection": [
+        "DLD2025:12(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:16(i)",
+        "DLD2025:8(v)",
+        "DLD2025:17(iv)",
+        "DLD2025:13(iv)",
+        "DLD2025:8(iv)",
+        "DLD2025:7(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:9(v)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(ii)",
+        "DLD2025:18(i)",
+        "DLD2025:12(iii)",
+        "DLD2025:14(i)",
+        "DLD2025:8(iii)",
+        "KFS2024:7",
+        "DLD2025:5(iv)",
+        "DLD2025:6(i)"
+      ],
+      "1:data_collection (4. Statements)": [
+        "KFS2024:4",
+        "DLD2025:8(iii)",
+        "DLD2025:8(iv)",
+        "KFS2024:5",
+        "DLD2025:10(i)",
+        "DLD2025:13(ii)",
+        "DLD2025:13(i)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:9(i)",
+        "DLD2025:25(ii)",
+        "KFS2024:9",
+        "DLD2025:13(iv)",
+        "KFS2024:6"
+      ],
+      "2:data_storage": [
+        "DLD2025:13(ii)",
+        "DLD2025:12(ii)",
+        "DLD2025:13(iv)",
+        "DLD2025:13(iii)",
+        "DLD2025:13(i)",
+        "DLD2025:12(i)",
+        "DLD2025:14(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:17(v)",
+        "DLD2025:17(iii)",
+        "DLD2025:17(ii)",
+        "DLD2025:12(iv)"
+      ],
+      "3:product_description": [
+        "DLD2025:12(iv)",
+        "DLD2025:12(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:8(i)",
+        "DLD2025:6(iii)",
+        "DLD2025:15(i)",
+        "DLD2025:13(iii)",
+        "DLD2025:12(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:5(ii)",
+        "DLD2025:5(i)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iv)",
+        "DLD2025:10(i)",
+        "DLD2025:6(iv)",
+        "DLD2025:9(ii)"
+      ]
+    }
+  },
+  "seconds": 164.1
+}

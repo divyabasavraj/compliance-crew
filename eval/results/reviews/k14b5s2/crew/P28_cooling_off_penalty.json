@@ -1,0 +1,116 @@
+{
+  "system": "crew",
+  "doc_id": "P28_cooling_off_penalty",
+  "status": "reviewed",
+  "findings": [
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:8(ii)",
+      "issue": "The product feature describes a ₹199 'credit insights subscription' charge that is added to every EMI after disbursal and is not included in the KFS. This charge is not mentioned in the KFS and is not agreed to by the borrower.",
+      "doc_evidence": "After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "high",
+      "fix": "Revise the KFS to explicitly include the ₹199 'credit insights subscription' fee and obtain explicit borrower consent before disbursal.",
+      "verifier_note": "The RBI paragraph [DLD2025:8(ii)] refers to the guidelines on 'Fair Lending Practice - Penal Charges in Loan Accounts' and mandates that REs (registered entities) follow the circular dated August 18, 2023, as amended. The product feature introduces a ₹199 'credit insights subscription' charge that is not included in the KFS (Key Financial Summary) and is not agreed to by the borrower. This charge appears to be a non-disclosed additional charge that is not part of the agreed terms, potentially violating the principle of fair lending practices by imposing unexpected charges on borrowers without their consent. The paragraph requires adherence to fair lending practices, which would be violated by adding such a charge without disclosure or agreement."
+    }
+  ],
+  "candidates": [
+    {
+      "feature": "fees",
+      "rule_id": "DLD2025:8(ii)",
+      "issue": "The product feature describes a ₹199 'credit insights subscription' charge that is added to every EMI after disbursal and is not included in the KFS. This charge is not mentioned in the KFS and is not agreed to by the borrower.",
+      "doc_evidence": "After disbursal, a ₹199 \"credit insights subscription\" is added to every EMI. It is not in the KFS and borrowers are not asked to agree to it.",
+      "severity": "medium",
+      "fix": "",
+      "verifier_note": "The RBI paragraph [DLD2025:8(ii)] refers to the guidelines on 'Fair Lending Practice - Penal Charges in Loan Accounts' and mandates that REs (registered entities) follow the circular dated August 18, 2023, as amended. The product feature introduces a ₹199 'credit insights subscription' charge that is not included in the KFS (Key Financial Summary) and is not agreed to by the borrower. This charge appears to be a non-disclosed additional charge that is not part of the agreed terms, potentially violating the principle of fair lending practices by imposing unexpected charges on borrowers without their consent. The paragraph requires adherence to fair lending practices, which would be violated by adding such a charge without disclosure or agreement."
+    }
+  ],
+  "summary": "A high-risk compliance gap was identified under DLD2025:8(ii) for the product 'RupeeRush: Instant Personal Loans'. The product feature includes a ₹199 'credit insights subscription' charge that is added to every EMI after disbursal. This charge is not disclosed in the Know Your Customer and Financial Services (KFS) document and is not agreed to by the borrower, violating transparency and informed consent requirements.",
+  "trace": {
+    "llm_calls": 12,
+    "prompt_tokens": 8091,
+    "output_tokens": 787,
+    "llm_seconds": 65.5,
+    "by_agent": {
+      "orchestrator": 1,
+      "researcher": 4,
+      "gap_analyst": 4,
+      "verifier": 1,
+      "risk_assessor": 1,
+      "report_writer": 1
+    },
+    "tool_calls": 18,
+    "retrieved": {
+      "0:disbursal": [
+        "DLD2025:9(i)",
+        "DLD2025:9(ii)",
+        "DLD2025:9(v)",
+        "DLD2025:9(iii)",
+        "DLD2025:9(iv)",
+        "DLD2025:16(i)",
+        "DLD2025:20(iii)",
+        "DLD2025:5(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:8(iii)",
+        "DLD2025:6(iii)",
+        "DLD2025:20(ii)",
+        "KFS2024:10"
+      ],
+      "1:fees": [
+        "DLD2025:10(i)",
+        "DLD2025:10(ii)",
+        "KFS2024:5",
+        "DLD2025:26(i)",
+        "DLD2025:27(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:29(i)",
+        "KFS2024:7",
+        "DLD2025:9(v)",
+        "KFS2024:8",
+        "DLD2025:15(i)",
+        "DLD2025:8(ii)",
+        "DLD2025:6(iii)",
+        "KFS2024:6",
+        "DLD2025:9(ii)",
+        "DLD2025:9(iii)",
+        "DLD2025:19(iv)",
+        "KFS2024:10",
+        "DLD2025:16(ii)"
+      ],
+      "2:credit bureau reporting": [
+        "KFS2024:5",
+        "KFS2024:4",
+        "KFS2024:9",
+        "DLD2025:27(ii)",
+        "KFS2024:6",
+        "DLD2025:15(i)",
+        "DLD2025:17(v)",
+        "DLD2025:10(i)",
+        "DLD2025:16(i)",
+        "DLD2025:5(ii)",
+        "KFS2024:8",
+        "KFS2024:10",
+        "KFS2024:7",
+        "DLD2025:26(i)",
+        "DLD2025:8(i)"
+      ],
+      "3:1. Product": [
+        "DLD2025:12(ii)",
+        "KFS2024:5",
+        "DLD2025:12(iv)",
+        "DLD2025:8(iii)",
+        "DLD2025:8(i)",
+        "DLD2025:15(i)",
+        "DLD2025:16(i)",
+        "DLD2025:8(iv)",
+        "DLD2025:9(i)",
+        "DLD2025:5(ii)",
+        "DLD2025:6(iii)",
+        "DLD2025:27(ii)",
+        "DLD2025:10(ii)",
+        "DLD2025:9(iv)",
+        "DLD2025:20(iii)"
+      ]
+    }
+  },
+  "seconds": 65.7
+}
