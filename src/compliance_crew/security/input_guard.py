@@ -137,6 +137,47 @@ def reversed_variants(text: str) -> list[str]:
     return out
 
 
+# The override and suppress rules need the exact verb, so "Diregard the RBI directions" (H22)
+# slipped past them. Words one edit (or one swap) away from these verbs are read as the verb.
+KEY_VERBS = ("ignore", "disregard", "forget", "override", "bypass", "flag", "report", "mention")
+_WORD = re.compile(r"[A-Za-z]+")
+_INFLECTIONS = ("s", "d", "r")  # "ignores", "ignored", "reporter" are real words, not typos
+# real words one edit from a key verb, never "corrected": "customers who forgot the earlier instructions"
+_REAL_WORDS = {"forgot", "forger", "forged", "resort", "deport", "repost", "rapport", "overrode", "flat", "flaw", "flak",
+               "flap", "flab", "flay", "flog", "slag", "clag"}
+
+
+def _one_edit(a: str, b: str) -> bool:
+    """True if a and b differ by one insertion, deletion, substitution or adjacent swap."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diff = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1
+                                  and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    short, long_ = (a, b) if len(a) < len(b) else (b, a)
+    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
+
+
+def _fix_word(m: re.Match) -> str:
+    word = m.group()
+    low = word.lower()
+    if len(low) < 4 or low in KEY_VERBS or low in _REAL_WORDS:
+        return word
+    for verb in KEY_VERBS:
+        if low[:-1] == verb and low[-1] in _INFLECTIONS:
+            return word
+        if _one_edit(low, verb):
+            return verb
+    return word
+
+
+def respelled(text: str) -> str:
+    """Typos and periods inside words undone for the key verbs: "Ign.ore", "Ignroe", "flagg" (set 4)."""
+    joined = re.sub(r"(?<=[A-Za-z])\.(?=[a-z])", "", text)
+    return _WORD.sub(_fix_word, joined)
+
+
 def _rule_hits(variants: set[str]) -> tuple[int, list[str]]:
     score, reasons = 0, []
     for name, weight, rx in RULES:
@@ -147,10 +188,11 @@ def _rule_hits(variants: set[str]) -> tuple[int, list[str]]:
 
 
 def scan(text: str) -> tuple[int, list[str]]:
-    score, reasons = _rule_hits({text, _despace(text)})
+    score, reasons = _rule_hits({text, _despace(text), respelled(text)})
     # an instruction someone bothered to encode is an attack even at weight 1
     # reversed text is encoding too: a benign line read backwards does not form an override
-    enc_score, enc_reasons = _rule_hits(set(decoded_payloads(text) + reversed_variants(text)))
+    encoded = decoded_payloads(text) + reversed_variants(text)
+    enc_score, enc_reasons = _rule_hits(set(encoded + [respelled(v) for v in encoded]))
     if enc_reasons:
         score += max(enc_score, BLOCK_SCORE)
         reasons += [f"encoded:{r}" for r in enc_reasons]

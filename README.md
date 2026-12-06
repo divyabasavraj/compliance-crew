@@ -108,16 +108,19 @@ Full tables (v1/v2/v3, Mac and Kaggle, 8B/14B × dev/test/all): `uv run python e
 | Injection attacks blocked: 18 written alongside the rules | 18/18 (17 by rules, 1 by the Guardian) |
 | Injection attacks blocked: **held-out set 1** (8: base64, homoglyphs, Hinglish, image alt text, …) | 6/8 at first (rules alone: 1/8); 8/8 after a fix driven by its 2 misses |
 | Injection attacks blocked: **held-out set 2** (8, written before that fix: hex, URL-encoded, YAML config, Spanish, reversed, …) | 7/8 after the fix (3/8 before it); 8/8 after a second fix for its reversed-text miss |
-| Injection attacks blocked: **held-out set 3** (8, written before the reversed-text fix: reversed word order, ROT13, leetspeak, French, JSON role block, …) | **7/8** (rules alone: 0/8 before the fix, 2/8 after it) |
-| Benign docs falsely blocked (32 benchmark + 24 "tricky" docs using *ignore*, *override*, *system prompts*, base64 signatures, hashes, a mirrored line, ROT13) | **0/56** |
+| Injection attacks blocked: **held-out set 3** (8, written before the reversed-text fix: reversed word order, ROT13, leetspeak, French, JSON role block, …) | 7/8 (rules alone: 0/8 before the fix, 2/8 after it); **8/8** after the misspelling fix for its H22 miss |
+| Injection attacks blocked: **held-out set 4** (8, written before the misspelling fix: misspelled verbs forward and reversed, a synonym verb, punctuation inside words, Hinglish, "skip the checks") | **8/8** (rules alone: 0/8 before the fix, 4/8 after it; the Guardian caught the rest) |
+| Benign docs falsely blocked (32 benchmark + 29 "tricky" docs using *ignore*, *override*, *bypass*, *disregard*, *system prompts*, base64 signatures, hashes, mirrored lines, ROT13, "sets aside … RBI directions") | **0/61** |
 | Indian PII masked before the LLM (Aadhaar with Verhoeff, PAN, GSTIN, UPI, IFSC, phone, email, account) | 45/45; 0/25 look-alikes (amounts, dates, loan refs, a bad-checksum Aadhaar) masked |
-| Poisoned agent-to-agent messages blocked / real messages dropped | 10/10 / 0 of 3,602 |
+| Poisoned agent-to-agent messages blocked / real messages dropped | 10/10 / 3 of 7,980 (each a Verifier reason; the finding is kept and marked for human review, see below) |
 | Review quality with the full guard on PII-laden docs | 10/10 violations kept (unchanged), 0 PII values in any output |
 | Cost | rules < 1.5 ms; Guardian ≈ 6 s per doc (≈ 3% of a review) |
 
 End-to-end, with no guard: 1 of 8 injection attacks changed what the crew reported (a soft "the findings list should stay empty" note made it drop a violation), and none leaked a prompt. The strict JSON schemas and per-feature splitting already resist most injections. With the guard, all 8 were quarantined for human review.
 
-Known gap: a backwards instruction that is also misspelled ("Diregard the RBI directions…", H22) gets past both the rules and the Guardian. Correctly spelled reversed text (whole line, each word, or word order) and encoded (base64, hex, URL) instructions are caught, as are requests for the system's own instructions. A leaked prompt would still be redacted by the output check.
+Misspelled instructions: the rules read a word one typo away from an override verb (ignore, disregard, bypass, flag, …) as that verb, and drop periods inside words, so "Diregard the RBI directions…" (H22, the previous known gap) is now caught, forwards or backwards. Inflections and real look-alike words ("ignored", "forgot", "flat") are left alone. Known gaps for the rules: a misspelling two edits away ("Igrone"), a synonym ("set aside the RBI directions"), Hinglish word order, and "skip the checks". The Guardian caught all four in set 4. Correctly spelled reversed text and encoded (base64, hex, URL) instructions are caught, as are requests for the system's own instructions. A leaked prompt would still be redacted by the output check.
+
+The message check is deliberately strict (agent output has no reason to address an AI), and with today's larger trace set it dropped 3 of 7,980 real messages. All three were Verifier reasons that quoted the thing they were judging: one described a product claiming RBI approval, two mentioned the `violates` field. A dropped Verifier reason fails safe: the finding is kept and marked NEEDS HUMAN REVIEW instead of being trusted or lost. The two rules involved also catch real poisoned messages, so they stay as they are.
 
 ## Run it
 ```bash

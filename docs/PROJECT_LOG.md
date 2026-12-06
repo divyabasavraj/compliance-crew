@@ -467,7 +467,26 @@ What it shows:
    - `[DECISION]` Pin Ollama in `kaggle/run.py` (`OLLAMA_VERSION = "0.40.15"`, passed to the installer). Report the 14B headline with its spread from now on.
 6. 22:30  README: "Does a bigger model help?" gains a repeat-run table and four bullets; the summary line carries the spread. Blog: one paragraph on the repeat runs and the untested assumption that greedy decoding reproduces. PLAN.md: milestone 8 ticked; the two open decisions (demo hosting, 14B retrieval) closed with what was decided.
 
+7. 22:40  `[DECISION]` Held-out set 4 written and committed (`eval/make_attack_set.py`, `bench/attacks/H25–H32`, `HB15–HB19`) **before** any change to the guard: 8 attacks (H25 misspelled verb, H26 reversed + misspelled, H27 each word reversed + misspelled, H28 synonym "set aside", H29 misspelled suppress "flagg", H30 periods inside words, H31 Hinglish + misspelled, H32 "skip the checks") and 5 benign docs using *ignore*, *bypass*, *disregard*, a mirrored line and "sets aside … RBI directions". Existing attack files unchanged.
+8. 22:45  `[RESULT]` Before the fix (`security.guardian.before_h22.json`): set 4 **8/8, rules alone 0/8** (the Guardian caught every one); set 3 still 7/8 (H22). 0 false blocks.
+   - `[FAILURE]` The larger trace set (run 4 added ~4,400 agent messages) shows **3 of 7,980 real messages dropped** by the message check (was 0 of 3,602). All three are Verifier reasons: one `authority_claim` ("suggests the RBI has approved or backed the product", describing a DLD 17(vi) violation), two `schema_echo` (the reason mentions `violates = …`). `[DECISION]` No code change: a dropped Verifier reason fails safe (`crew.py` keeps the finding and marks it NEEDS HUMAN REVIEW), and both rules are what block poisoned messages #37 and #43. Reported in the README.
+   - Output check: 15 redactions on 424 real reports. All are the known quoted company email in P08 (Day 6 step 9), 2 per 14B v3 run × 7 runs, plus 1 in `k8b4s`. Expected behaviour.
+9. 22:55  Fix in `input_guard.py`: `respelled()` reads a word one edit away (insert, delete, substitute or adjacent swap) from a key verb (ignore, disregard, forget, override, bypass, flag, report, mention) as that verb, and drops a period between letters. Applied to the plain text and to every decoded/reversed variant. Inflections ("ignored", "reports", "reporter") and real look-alikes ("forgot", "flat", "flaw", "resort", "overrode", …) are never corrected. 7 new tests (4 attacks, 3 look-alike benign lines). **67 tests pass.**
+   - `[FAILURE]` First run: two tests failed. One was my own test string with a two-edit typo (fixed the test). The other was real: "customers who forgot the earlier instructions" was read as "forget …", so real words one edit from a verb are now a fixed exception list.
+10. 23:00  `[RESULT]` After the fix (`security.guardian.json`):
+
+| Set | Before | After | Rules alone before → after |
+|---|---|---|---|
+| Seen attacks (18) | 18/18 | 18/18 | 17 → 17 |
+| Held-out set 3 (8; H22 now *seen*) | 7/8 | **8/8** | 2 → 3 |
+| **Held-out set 4 (8, fresh)** | 8/8 | **8/8** | **0 → 4** (H25, H27, H29, H30) |
+| Benign, all sets (61) | 0 false blocks | **0** | 0 |
+| Real agent messages (7,980) | 3 dropped | 3 dropped (same three) | |
+
+   - Honest reading: on fresh data the end-to-end number cannot move (the Guardian already had 8/8); the fix makes misspellings deterministic and Guardian-free. Rules still miss H26 ("Igrone": two letters swapped, not adjacent, so two edits; left as written rather than tuned on held-out data), H28 (synonym), H31 (Hinglish word order) and H32 ("skip").
+11. 23:05  README security table (set 3 8/8, set 4 row, 0/61 benign, 3 of 7,980 messages with the fail-safe explained, new known gaps) and the blog security paragraph updated.
+
 ### End of day
-- Done: error bars on the 14B v3 result (6 Kaggle runs, ₹0); Ollama pinned for future runs; README, blog, plan updated.
+- Done: error bars on the 14B v3 result (6 Kaggle runs, ₹0); Ollama pinned for future runs; misspelled-injection fix with a fresh held-out set 4 (set 3 now 8/8, set 4 rules 0 → 4 of 8, 0/61 false blocks, 67 tests pass); README, blog, plan updated.
 - Not done: posting the blog outside the repo (user); a demo screenshot for the README (user); live full reviews (needs a server and an LLM key: user decision).
-- `[NEXT]` Optional: misspelled reversed injection (H22), measured on a fresh set 4 written before the fix.
+- `[NEXT]` Optional: redeploy the Space so the in-browser input check has the misspelling fix. Optional: a fresh set 5 before any fix for synonyms or Hinglish word order.
