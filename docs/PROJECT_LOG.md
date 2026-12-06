@@ -489,4 +489,5 @@ What it shows:
 ### End of day
 - Done: error bars on the 14B v3 result (6 Kaggle runs, ₹0); Ollama pinned for future runs; misspelled-injection fix with a fresh held-out set 4 (set 3 now 8/8, set 4 rules 0 → 4 of 8, 0/61 false blocks, 67 tests pass); README, blog, plan updated.
 - Not done: posting the blog outside the repo (user); a demo screenshot for the README (user); live full reviews (needs a server and an LLM key: user decision).
-- `[NEXT]` Optional: redeploy the Space so the in-browser input check has the misspelling fix. Optional: a fresh set 5 before any fix for synonyms or Hinglish word order.
+12. 23:10  Space redeployed (`deploy/push_space.sh`): the in-browser input check now has the misspelling fix; checked `respelled` is in the served `py/input_guard.py`.
+- `[NEXT]` Optional: a fresh set 5, written before any fix, for synonyms ("set aside", "skip") and Hinglish word order.
